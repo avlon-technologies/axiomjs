@@ -1,9 +1,10 @@
 # Runs the same checks as `npm run verify`, and keeps the results of every test for this exact commit.
 # `continuum conformance report --tests-from ci` downloads them: it looks for an artifact named "junit" that
 # holds junit.xml, and takes a failed step for a test failure only if the step's name contains "test".
+# The Continuum workflow calls this one, so that a commit has a single run with both the gate and the results.
 name: Tests
 
-on: push
+on: workflow_call
 
 permissions:
   contents: read
@@ -13,7 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # For a pull request, the commit itself rather than its merge with the base branch.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - uses: actions/setup-node@v7
         with:

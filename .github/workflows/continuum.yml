@@ -38,6 +38,12 @@ on:
   pull_request:
 
 jobs:
+  # Added by hand; keep it when "continuum install" writes this file again. The tests run as part of this workflow
+  # because "continuum conformance report --tests-from ci" reads one successful run per commit, whichever comes first.
+  tests:
+    name: Tests
+    uses: ./.github/workflows/tests.yml
+
   architecture:
     name: Architecture gate
     runs-on: ubuntu-latest
