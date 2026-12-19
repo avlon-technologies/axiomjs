@@ -3,7 +3,7 @@
   "normative": false,
   "note": "An architecture RECOVERY SESSION: an evidence-backed attempt to recover the architecture of one repository at one revision. Not accepted architecture, not the ecosystem model, not a development package, and not proof that the recovered model is correct.",
   "session": {
-    "lifecycleState": "compiled",
+    "lifecycleState": "exported",
     "verificationState": "unchecked",
     "note": "lifecycleState is DERIVED from what the session holds and is recomputed on every status; verificationState is awarded by `recovery verify` only. `verified` is deliberately not a state here — it is an evidence status a verifier awards, and an author must never be able to reach it."
   },
@@ -223,6 +223,18 @@
   "export": {
     "continuum-recovery-export-history": "continuum-recovery-export-history/1",
     "note": "Append-only. An export is an event; a retraction is another event naming the one it retracts. Nothing here is rewritten, and which export is ACTIVE is derived from this plus the authored digest — never recorded.",
-    "entries": []
+    "entries": [
+      {
+        "sequence": 1,
+        "previous": null,
+        "kind": "export",
+        "at": "2026-12-19",
+        "precision": "date",
+        "path": "continuum/exports/axiom/2026-12-19-11c7dcb",
+        "authoredDigest": "sha256:02bf795b7d25c56301f1d9d3d00cb57ba92d3aa629aa9b2e011e3d29ac91d02d",
+        "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+        "files": 17
+      }
+    ]
   }
 }
