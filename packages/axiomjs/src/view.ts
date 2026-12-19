@@ -12,6 +12,8 @@ export type Content = Node | Block;
 
 /** Something that can be placed in a template: the result of `html`, `each()` or a component call. */
 export abstract class View {
+  /** Makes the type nominal, so that other values are rejected where a view is expected. */
+  protected declare readonly nominal: true;
   /** @internal */
   abstract create(owner: Owner): Block;
 }

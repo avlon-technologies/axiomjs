@@ -9,7 +9,7 @@ Shared application state is a first-class Redux-inspired capability. Developers 
 ## Example
 
 ```ts
-import { store, computed, component, html } from "axiom";
+import { store, computed, component, html } from "axiomjs";
 
 const cart = store({
   state: { items: [] as { id: string; quantity: number }[] },

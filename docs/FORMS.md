@@ -9,7 +9,7 @@ Developers build accessible forms with typed values, validation and submission l
 ## Example
 
 ```ts
-import { component, html, form, bind } from "axiom";
+import { component, html, form, bind } from "axiomjs";
 
 const ProfileForm = component(() => {
   const profile = form({

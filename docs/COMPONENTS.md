@@ -9,7 +9,7 @@ Developers express an application as reusable UI units with typed inputs, local 
 ## Example
 
 ```ts
-import { component, html, state } from "axiom";
+import { component, html, state } from "axiomjs";
 
 type Props = { label: string; onChange: (value: number) => void };
 

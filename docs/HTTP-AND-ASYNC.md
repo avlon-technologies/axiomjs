@@ -9,7 +9,7 @@ Developers build API-backed applications with explicit, predictable loading, suc
 ## Example
 
 ```ts
-import { component, html, resource, when, each } from "axiom";
+import { component, html, resource, when, each } from "axiomjs";
 
 const Products = component(() => {
   const products = resource(async ({ signal }) => {

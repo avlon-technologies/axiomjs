@@ -18,9 +18,10 @@
     "test:unit": "vitest run --project unit",
     "test:browser": "vitest run --project browser",
     "test:e2e": "playwright test",
+    "check:docs": "node scripts/check-docs.mjs",
     "size": "node scripts/size.mjs",
     "bench": "node scripts/bench.mjs",
-    "verify": "npm run build && npm run typecheck && npm run test && npm run size"
+    "verify": "npm run build && npm run typecheck && npm run check:docs && npm run size && npm run test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

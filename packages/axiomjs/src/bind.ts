@@ -90,7 +90,15 @@ export class Control extends Reaction implements EventListenerObject {
     if (this.disposed) return;
     const binding = this.#binding!;
     if (type === "blur") {
-      binding.touch?.();
+      if (!binding.touch) return;
+      if (!document.querySelector(":active")) return binding.touch();
+      // A message that appears while a button is pressed can move the button and lose the click.
+      const released = new AbortController();
+      const touch = () => {
+        released.abort();
+        setTimeout(() => this.disposed || binding.touch!());
+      };
+      for (const end of ["pointerup", "pointercancel"]) addEventListener(end, touch, { capture: true, signal: released.signal });
       return;
     }
     if (type === "compositionstart") this.#composing = true;

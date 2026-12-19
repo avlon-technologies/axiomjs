@@ -11,3 +11,4 @@ playwright-report/
 .vitest-attachments/
 __screenshots__/
 *.tsbuildinfo
+.docs-check/

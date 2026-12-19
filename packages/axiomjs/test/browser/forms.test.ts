@@ -54,6 +54,24 @@ it("shows a message after leaving a field", async () => {
   expect(find("p").textContent).toBe("Required");
 });
 
+it("does not lose a click to a message that appears when the field is left", async () => {
+  const submit = vi.fn();
+  const f = form({ initial: { name: "" }, validate: (v) => ({ name: v.name ? undefined : "Required" }), submit });
+  const { find } = render(component(() => () => html`
+    <form @submit=${f.submit} novalidate>
+      <input bind:value=${f.field("name")}>
+      <p style=${f.errors.name ? "height: 200px" : "height: 0"}>${f.errors.name}</p>
+      <button>Save</button>
+    </form>
+  `));
+  find("input").focus();
+  await userEvent.click(find("button"));
+  await vi.waitFor(() => expect(f.errors.name).toBe("Required"));
+  // Only a submission attempt moves focus back to the invalid field.
+  await vi.waitFor(() => expect(document.activeElement).toBe(find("input")));
+  expect(submit).not.toHaveBeenCalled();
+});
+
 it("aborts a pending resource when its component is removed", async () => {
   const s = state({ show: true });
   let signal!: AbortSignal;

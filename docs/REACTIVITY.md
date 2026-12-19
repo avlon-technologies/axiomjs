@@ -9,7 +9,7 @@ A developer changes reactive state, and all dependent views and derived values b
 ## Example
 
 ```ts
-import { state, computed, effect, component, html } from "axiom";
+import { state, computed, effect, component, html } from "axiomjs";
 
 const CartSummary = component(() => {
   const item = state({ quantity: 2, unitPrice: 15 });

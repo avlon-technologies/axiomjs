@@ -30,7 +30,7 @@ package.json
 Illustrative entry point:
 
 ```ts
-import { mount } from "axiom";
+import { mount } from "axiomjs";
 import App from "./App";
 
 const dispose = mount(App, document.querySelector("#app")!);
