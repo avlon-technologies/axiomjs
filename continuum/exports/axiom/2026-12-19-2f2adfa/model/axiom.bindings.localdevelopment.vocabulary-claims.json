@@ -1,0 +1,48 @@
+{
+  "adl-json": "adl-json/1.0",
+  "vocabulary-claims": {
+    "vocabulary": "axiom.bindings.localdevelopment",
+    "version": "2f2adfa514f11b16028da46208014f90770e83cd",
+    "technologies": {
+      "es-module-package": {
+        "claims": [],
+        "configuration": {
+          "build": "atom",
+          "target": "atom"
+        }
+      },
+      "vite-static-site": {
+        "claims": [],
+        "configuration": {
+          "server": "atom",
+          "port": "atom"
+        }
+      },
+      "web-storage": {
+        "claims": [],
+        "configuration": {
+          "default": "atom",
+          "format": "atom"
+        }
+      },
+      "in-page-callback": {
+        "claims": [],
+        "configuration": {
+          "delivery": "atom"
+        }
+      },
+      "fetch-api": {
+        "claims": [],
+        "configuration": {
+          "transport": "atom"
+        }
+      },
+      "history-api": {
+        "claims": [],
+        "configuration": {
+          "events": "atom"
+        }
+      }
+    }
+  }
+}
