@@ -1,0 +1,40 @@
+{
+  "continuum-gap": "continuum-gap/1",
+  "note": "One gap, from the record that first stated it. \"origin\" is never edited. Each later decision is APPENDED to \"dispositions\" (continuum gap record); the last one is the gap's status, and none replaces an earlier one.",
+  "id": "G-013",
+  "title": null,
+  "origin": {
+    "kind": "recovery-acceptance",
+    "architecture": {
+      "state": "adopted",
+      "by": "the first checkpoint this acceptance recorded"
+    },
+    "export": {
+      "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+      "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+      "repository": "github.com/avlon-technologies/axiomjs",
+      "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+    },
+    "gap": "G-013",
+    "state": "needs-evidence",
+    "acceptance": {
+      "disposition": null,
+      "reason": null
+    },
+    "stated": {
+      "id": "G-013",
+      "state": "needs-evidence",
+      "nature": "insufficient-evidence",
+      "gap": "Undoing a denied back step is not shown for entries whose place the router cannot know.",
+      "detail": "By reading only, not probed. An application that calls location.replace with another fragment, or a jump within the page while no outlet is mounted, makes an entry the router cannot tell from an ordinary jump, so a later denial could be undone by the wrong distance. Ordinary and repeated jumps are tested. Closing it: a test of each case, or a documented limit.",
+      "elements": [
+        "::Axiom.Framework.Routing.Router",
+        "::Axiom.Framework.Routing.GuardsDecideFirst"
+      ],
+      "evidence": [
+        "packages/axiomjs/src/router.ts:145-159"
+      ]
+    }
+  },
+  "dispositions": []
+}

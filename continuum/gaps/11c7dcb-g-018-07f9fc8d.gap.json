@@ -1,0 +1,42 @@
+{
+  "continuum-gap": "continuum-gap/1",
+  "note": "One gap, from the record that first stated it. \"origin\" is never edited. Each later decision is APPENDED to \"dispositions\" (continuum gap record); the last one is the gap's status, and none replaces an earlier one.",
+  "id": "G-018",
+  "title": null,
+  "origin": {
+    "kind": "recovery-acceptance",
+    "architecture": {
+      "state": "adopted",
+      "by": "the first checkpoint this acceptance recorded"
+    },
+    "export": {
+      "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+      "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+      "repository": "github.com/avlon-technologies/axiomjs",
+      "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+    },
+    "gap": "G-018",
+    "state": "unknown",
+    "acceptance": {
+      "disposition": "defer",
+      "reason": "Known violation, not resolved; left to the separate scheduler redesign initiative (docs/SCHEDULER-REDESIGN.md)"
+    },
+    "stated": {
+      "id": "G-018",
+      "state": "unknown",
+      "nature": "contradiction",
+      "gap": "A loop in one application can stop an effect of another for good, or take an error from its handler, although UC05 promises isolated errors and independent applications.",
+      "detail": "All applications in a page share one update loop and its limits. Measured in three engines (verification/known-limits.txt): an effect that reads a computed value and waits when the loops of another application are stopped was reported as stopped and did not run again after later changes; so was the effect of a newly created child that reads only plain state, because it was stopped before its first run and so reads nothing yet; after an onError loop in one application, an error of another in the same update reached the page and not its own onError. An endless update in one application (G-017) also stops all others. Views kept up in the cases measured. Severity: high for the lost effect, which is permanent; moderate for the misdirected error. The requirement has no satisfies or verifies edge. Closing it: docs/SCHEDULER-REDESIGN.md.",
+      "elements": [
+        "::Axiom.Framework.ComponentComposition.IndependentApplications"
+      ],
+      "evidence": [
+        "docs/USE-CASES.md:16",
+        "packages/axiomjs/src/reactive.ts:313-353",
+        "packages/axiomjs/src/reactive.ts:409-425",
+        "docs/SCHEDULER-REDESIGN.md:13-22"
+      ]
+    }
+  },
+  "dispositions": []
+}

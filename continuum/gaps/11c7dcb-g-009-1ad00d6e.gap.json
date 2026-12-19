@@ -1,0 +1,42 @@
+{
+  "continuum-gap": "continuum-gap/1",
+  "note": "One gap, from the record that first stated it. \"origin\" is never edited. Each later decision is APPENDED to \"dispositions\" (continuum gap record); the last one is the gap's status, and none replaces an earlier one.",
+  "id": "G-009",
+  "title": null,
+  "origin": {
+    "kind": "recovery-acceptance",
+    "architecture": {
+      "state": "adopted",
+      "by": "the first checkpoint this acceptance recorded"
+    },
+    "export": {
+      "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+      "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+      "repository": "github.com/avlon-technologies/axiomjs",
+      "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+    },
+    "gap": "G-009",
+    "state": "unknown",
+    "acceptance": {
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model"
+    },
+    "stated": {
+      "id": "G-009",
+      "state": "unknown",
+      "nature": "unresolved-question",
+      "gap": "Errors of guards, store observers and persistence go to the page, not to the error handler of the application.",
+      "detail": "Documented behaviour, but with several applications in one page such an error cannot be attributed to one of them. Whether that is intended for the isolation promised by UC05 is not stated. Closing it: an owner ruling.",
+      "elements": [
+        "::Axiom.Framework.ReactiveCore.FailuresStayLocal",
+        "::Axiom.Framework.ComponentComposition.IndependentApplications"
+      ],
+      "evidence": [
+        "docs/GUIDE.md:381",
+        "packages/axiomjs/src/router.ts:223-227",
+        "packages/axiomjs/src/store.ts:167-185"
+      ]
+    }
+  },
+  "dispositions": []
+}

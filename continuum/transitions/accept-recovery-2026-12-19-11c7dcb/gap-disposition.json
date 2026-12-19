@@ -1,0 +1,176 @@
+{
+  "continuum-recovery-acceptance": "continuum-recovery-acceptance/1",
+  "note": "Every gap the recovery recorded, and what acceptance did with it. A disposition records which side a human chose; it never closes a gap.",
+  "states": [
+    "needs-evidence",
+    "unknown",
+    "deferred",
+    "out-of-scope",
+    "not-architectural",
+    "rejected"
+  ],
+  "blocking": [
+    "unknown"
+  ],
+  "dispositions": [
+    "recovered",
+    "accepted",
+    "defer"
+  ],
+  "gaps": [
+    {
+      "id": "G-017",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Known violation, not resolved; left to the separate scheduler redesign initiative (docs/SCHEDULER-REDESIGN.md)",
+      "closed": false
+    },
+    {
+      "id": "G-018",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Known violation, not resolved; left to the separate scheduler redesign initiative (docs/SCHEDULER-REDESIGN.md)",
+      "closed": false
+    },
+    {
+      "id": "G-003",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-004",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-005",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-007",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-008",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-009",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-010",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-012",
+      "title": null,
+      "state": "not-architectural",
+      "carried": true,
+      "open": false,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-013",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-016",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-014",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-015",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    }
+  ]
+}

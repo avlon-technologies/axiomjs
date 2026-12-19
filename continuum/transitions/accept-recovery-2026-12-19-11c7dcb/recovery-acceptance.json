@@ -1,0 +1,455 @@
+{
+  "continuum-recovery-acceptance": "continuum-recovery-acceptance/1",
+  "normative": false,
+  "note": "An ACCEPTANCE: the act of making a recovery's architecture authoritative. It records what was accepted and against what. It is not proof that the recovered architecture is correct.",
+  "mode": "initialize",
+  "label": null,
+  "recordedAt": null,
+  "recordedAtPrecision": null,
+  "recovery": {
+    "repository": "github.com/avlon-technologies/axiomjs",
+    "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+    "recoveredAt": "2026-12-19",
+    "recoveredAtPrecision": "date",
+    "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+    "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+    "verificationState": "reproducible"
+  },
+  "provenance": {
+    "treeDirty": false,
+    "treeDirtyDetail": null,
+    "dirtyAccepted": false
+  },
+  "base": null,
+  "layout": {
+    "manifest": "model/axiom.adl-manifest.json",
+    "semanticDir": "model",
+    "shape": "model",
+    "transitional": false,
+    "resolvedFrom": "the canonical layout — there is no package spec here to resolve one from",
+    "preferred": "model"
+  },
+  "changeSet": null,
+  "result": null,
+  "bindingsInvalidated": [],
+  "bindings": {
+    "ok": true,
+    "documents": [
+      "model/local-development.adl-binding.json"
+    ],
+    "digests": {
+      "::Axiom.LocalDevelopment": "sha256:db52694ce9d13f6fc7ba6c181ee51a62182739ed084849b50e8b84942076c352"
+    },
+    "environments": [
+      {
+        "environment": "::Axiom.LocalDevelopment",
+        "coverage": {
+          "state": "partial",
+          "bound": 9,
+          "unbound": [
+            "::Axiom.Framework.AsyncData.Resources",
+            "::Axiom.Framework.Diagnostics.History",
+            "::Axiom.Framework.Diagnostics.Inspector",
+            "::Axiom.Framework.FormManagement.Forms",
+            "::Axiom.Framework.ReactiveCore.Controls",
+            "::Axiom.Framework.ReactiveCore.Reactivity",
+            "::Axiom.Framework.ReactiveCore.Rendering",
+            "::Axiom.Framework.ReactiveCore.Templates",
+            "::Axiom.Framework.StateManagement.Persistence",
+            "::Axiom.Framework.StateManagement.Store",
+            "::Axiom.ReferenceApplications.Examples.AdminDashboard",
+            "::Axiom.ReferenceApplications.Examples.Counter",
+            "::Axiom.ReferenceApplications.Examples.ExampleKit",
+            "::Axiom.ReferenceApplications.Examples.ProductCatalogue",
+            "::Axiom.ReferenceApplications.Examples.Todo"
+          ]
+        },
+        "bindings": [
+          {
+            "id": "dc7f7acb-0093-47f8-9247-dee882899bcb",
+            "technology": "vite-static-site",
+            "element": "::Axiom.AdminDashboardSite"
+          },
+          {
+            "id": "e283be4d-67cf-4e6f-84e4-801bb3c9457d",
+            "technology": "es-module-package",
+            "element": "::Axiom.AxiomjsPackage"
+          },
+          {
+            "id": "fe8e51d8-5b4d-4ed0-a762-1dc5500e85ad",
+            "technology": "vite-static-site",
+            "element": "::Axiom.CounterSite"
+          },
+          {
+            "id": "a04725d2-cdb0-485c-94e3-53aba9c88e3c",
+            "technology": "fetch-api",
+            "element": "::Axiom.Framework.AsyncData.HttpClient"
+          },
+          {
+            "id": "08141917-af58-43a6-b98c-83bf5b93fd2d",
+            "technology": "history-api",
+            "element": "::Axiom.Framework.Routing.Router"
+          },
+          {
+            "id": "67a853d5-a773-4bbd-afb0-20bb4aa92e42",
+            "technology": "in-page-callback",
+            "element": "::Axiom.Framework.StateManagement.ActionRecorded"
+          },
+          {
+            "id": "84119ab0-ee69-4f98-83db-647bff697506",
+            "technology": "web-storage",
+            "element": "::Axiom.Framework.StateManagement.SavedState"
+          },
+          {
+            "id": "6c1c47ec-e227-4d81-ac05-06f42045aa61",
+            "technology": "vite-static-site",
+            "element": "::Axiom.ProductCatalogueSite"
+          },
+          {
+            "id": "32146397-d976-4454-830e-2900c66b63a9",
+            "technology": "vite-static-site",
+            "element": "::Axiom.TodoSite"
+          }
+        ]
+      }
+    ]
+  },
+  "conformance": {
+    "recorded": true,
+    "current": true,
+    "stale": [],
+    "status": "CONTRADICTED",
+    "context": "greenfield",
+    "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+    "model": {
+      "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+      "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d"
+    },
+    "assessedBy": "continuum-cli 0.62.0",
+    "contradictions": [
+      {
+        "source": "gaps",
+        "what": "requirement IndependentApplications contradicted",
+        "subject": "::Axiom.Framework.ComponentComposition.IndependentApplications"
+      },
+      {
+        "source": "gaps",
+        "what": "requirement ConsistentUpdates contradicted",
+        "subject": "::Axiom.Framework.ReactiveState.ConsistentUpdates"
+      }
+    ],
+    "commitments": {
+      "total": 59,
+      "established": 0
+    },
+    "levels": {
+      "over": "subjects",
+      "subjects": 59,
+      "distribution": {
+        "L0": 57,
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "withheld": {
+        "contradicted": 2
+      },
+      "rubrics": [
+        "continuum-claim-rubric/4"
+      ],
+      "overall": null,
+      "overallUnset": "2 contradicted without a level"
+    },
+    "limits": "It assesses a recovered candidate that nobody has accepted. It is not conformance to an accepted architecture, and it says nothing about fidelity to any original intent.",
+    "statement": "CONTRADICTED: the implementation contradicts this candidate (2 contradictions).",
+    "outcome": {
+      "expected": "CONFORMS",
+      "achieved": false,
+      "statement": "GREENFIELD OUTCOME NOT ACHIEVED: the expected outcome is CONFORMS and the assessment is CONTRADICTED. A violation is remedied in the implementation, never by weakening what was intended."
+    },
+    "note": "Shown, and not a condition. This acceptance does not say the implementation conforms, and a violation recorded here is still a violation after it."
+  },
+  "gaps": [
+    {
+      "id": "G-017",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Known violation, not resolved; left to the separate scheduler redesign initiative (docs/SCHEDULER-REDESIGN.md)",
+      "closed": false
+    },
+    {
+      "id": "G-018",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Known violation, not resolved; left to the separate scheduler redesign initiative (docs/SCHEDULER-REDESIGN.md)",
+      "closed": false
+    },
+    {
+      "id": "G-003",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-004",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-005",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-007",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-008",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-009",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-010",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-012",
+      "title": null,
+      "state": "not-architectural",
+      "carried": true,
+      "open": false,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-013",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-016",
+      "title": null,
+      "state": "unknown",
+      "carried": true,
+      "open": true,
+      "required": true,
+      "disposition": "defer",
+      "reason": "Not decided yet; does not prevent relying on the rest of the model",
+      "closed": false
+    },
+    {
+      "id": "G-014",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    },
+    {
+      "id": "G-015",
+      "title": null,
+      "state": "needs-evidence",
+      "carried": true,
+      "open": true,
+      "required": false,
+      "disposition": null,
+      "reason": null,
+      "closed": false
+    }
+  ],
+  "verified": null,
+  "startingState": {
+    "note": "The destination held an untouched starting state — the one root system installation creates, asserting nothing. Accepting onto it is an initialization (continuum-cli ADR-0007). Its identity is the identity the export's root system carries, so nothing was re-identified.",
+    "identity": "bdc634ac-0f45-4b45-8285-6bb90f7aa613",
+    "changeState": "sha256:cf61fd9439b42b65b638d97a6dc2323434c1509409ef1fb0b7cd13a0196a31ef",
+    "established": [
+      {
+        "row": "nothing-authoritative-to-overwrite",
+        "observed": "no package spec, built package, ledger, history or binding document; one manifest and one document"
+      },
+      {
+        "row": "no-governance-obligation",
+        "observed": "no pending transition package; no workflow fact binds an undisposed transition or a state"
+      },
+      {
+        "row": "no-architectural-claim",
+        "observed": "one root system (Axiom) with identity bdc634ac-0f45-4b45-8285-6bb90f7aa613, no members and no description"
+      },
+      {
+        "row": "installer-form",
+        "observed": "the manifest and the document equal what the installer generates for this name and identity"
+      },
+      {
+        "row": "installation-recorded",
+        "observed": "the installation record is present"
+      }
+    ],
+    "replaced": [
+      "model/axiom.adl-manifest.json",
+      "model/axiom.adl"
+    ]
+  },
+  "acceptedBy": {
+    "note": "IDENTITY PROVENANCE: the authenticated identity of the session that performed this act, where one was presented. It is not evidence that a person reviewed anything, and not a statement of architectural authority.",
+    "identity": {
+      "kind": "user",
+      "issuer": "https://login.microsoftonline.com/f7ef9e19-20fa-47ac-91dd-47890978afe8/v2.0",
+      "subject": "2605c7a8-5120-4edb-98cc-76d563601c0f",
+      "via": "bearer"
+    }
+  },
+  "proposal": "sha256:84c8268f05fd6e1fefceba6ce649f6406d01f3c9cf5ac3dcd3bb77a85c65914b",
+  "authority": {
+    "note": "THE AUTHORITY THIS APPLY RESTED ON: nobody was at a terminal, and the act was permitted by a grant in the decision space that governs this repository, held by the identity this Host authenticated. It is authorization of a credential, not evidence that a person read the proposal.",
+    "proposal": "sha256:84c8268f05fd6e1fefceba6ce649f6406d01f3c9cf5ac3dcd3bb77a85c65914b",
+    "recordedBy": {
+      "note": "IDENTITY PROVENANCE: the authenticated identity of the session that performed this act, where one was presented. It is not evidence that a person reviewed anything, and not a statement of architectural authority.",
+      "identity": {
+        "kind": "user",
+        "issuer": "https://login.microsoftonline.com/f7ef9e19-20fa-47ac-91dd-47890978afe8/v2.0",
+        "subject": "2605c7a8-5120-4edb-98cc-76d563601c0f",
+        "via": "bearer"
+      }
+    },
+    "authorization": {
+      "space": "sha256:aa9659300de2ed48921eb1827a77a2f986e8d1a749374752c80494df27d828d6",
+      "action": "accept",
+      "grant": "owner",
+      "rules": []
+    }
+  },
+  "review": {
+    "note": "FOUR DIFFERENT THINGS, and this member records only the first. (1) A review OCCURRED: an actor other than the author says so, in a self-attested record. (2) Whether that review ENDORSED or REJECTED the recovered model is in its recorded outcome, which is free text Continuum does not read: this member never states an endorsement, and a review recorded here may have found the model wrong. (3) The owner ACCEPTING the model is the acceptance this record belongs to, and an owner may accept against a review's findings. (4) Whether the implementation CONFORMS to the model is established by none of these. A waiver is a decision to accept with no review recorded.",
+    "establishes": "that a review by a second actor is recorded, or that its absence was waived",
+    "doesNotEstablish": [
+      "that the review endorsed the model",
+      "that the review was adequate",
+      "that the reviewer is who the record says",
+      "that the review was of this model's content rather than of an earlier one at the same commit",
+      "implementation conformance"
+    ],
+    "outcomeRead": false,
+    "attestation": "self-attested",
+    "independentReview": {
+      "recorded": true,
+      "actor": "A separate Claude agent, started and briefed by the author; it did not write the model",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+      "outcome": "The model can be relied on as a description of the code and its known violations, with one correction that matters; the code does not meet AC06 and UC05, and CONTRADICTED is the honest status. One moderate finding (an effect stopped before its first run is lost too) and three minor ones."
+    },
+    "waiver": null,
+    "activities": [
+      {
+        "activity": "semantic-review",
+        "recorded": true,
+        "actors": [
+          "Claude Code (Claude Opus 5.5), the author of this recovery"
+        ],
+        "revisions": [
+          "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+        ]
+      },
+      {
+        "activity": "code-comparison",
+        "recorded": true,
+        "actors": [
+          "Claude Code (Claude Opus 5.5), the author of this recovery"
+        ],
+        "revisions": [
+          "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+        ]
+      },
+      {
+        "activity": "independent-review",
+        "recorded": true,
+        "actors": [
+          "A separate Claude agent, started and briefed by the author; it did not write the model"
+        ],
+        "revisions": [
+          "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+          "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+          "94342655e298c6d9abcb0c9e77f24ca5700340cf",
+          "ca0b83b7ce98099620a0d20b7cb05aa27ed25457",
+          "925bc288a134ffac04595d6b0bc21c9fe3f74c7c"
+        ]
+      },
+      {
+        "activity": "clean-checkout-verification",
+        "recorded": true,
+        "actors": [
+          "Claude Code (Claude Opus 5.5), the author of this recovery"
+        ],
+        "revisions": [
+          "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+        ]
+      }
+    ]
+  }
+}

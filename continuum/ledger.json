@@ -1,0 +1,62 @@
+{
+  "continuum-ledger": "continuum-ledger/1",
+  "package": null,
+  "current": 1,
+  "entries": [
+    {
+      "sequence": 1,
+      "previous": null,
+      "label": "recovery accepted",
+      "kind": "semantic",
+      "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+      "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+      "semantic": {
+        "manifest": "model/axiom.adl-manifest.json",
+        "resolvedFrom": "stated by the caller"
+      },
+      "bindingDigests": {
+        "::Axiom.LocalDevelopment": "sha256:db52694ce9d13f6fc7ba6c181ee51a62182739ed084849b50e8b84942076c352"
+      },
+      "claimsDigests": {
+        "axiom.bindings.localdevelopment 11c7dcbb42298e8cc7eda03713797ee9bd39e90c": "sha256:3966bbd4e6a20762dbf294958e4b65e465deae6886be51cbfec7f90d4d24bc22"
+      },
+      "recorded": "history/0001",
+      "recordedAt": "2026-12-19",
+      "origin": {
+        "kind": "recovery-acceptance",
+        "note": "This state was ESTABLISHED BY ACCEPTING a sealed recovery export, not by copying recovered bytes into the model folder. The acceptance record below pins the export attestation that verification reproduced; re-verify the export against it to check this claim rather than trusting it.",
+        "acceptance": "transitions/accept-recovery-2026-12-19-11c7dcb/recovery-acceptance.json",
+        "recovery": {
+          "repository": "github.com/avlon-technologies/axiomjs",
+          "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+          "recoveredAt": "2026-12-19",
+          "exportAttestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+          "verificationState": "reproducible",
+          "treeDirty": false,
+          "dirtyAccepted": false
+        },
+        "gaps": {
+          "carried": 14,
+          "open": 13
+        },
+        "acceptedBy": {
+          "note": "IDENTITY PROVENANCE: the authenticated identity of the session that performed this act, where one was presented. It is not evidence that a person reviewed anything, and not a statement of architectural authority.",
+          "identity": {
+            "kind": "user",
+            "issuer": "https://login.microsoftonline.com/f7ef9e19-20fa-47ac-91dd-47890978afe8/v2.0",
+            "subject": "2605c7a8-5120-4edb-98cc-76d563601c0f",
+            "via": "bearer"
+          }
+        },
+        "startingState": {
+          "identity": "bdc634ac-0f45-4b45-8285-6bb90f7aa613",
+          "changeState": "sha256:cf61fd9439b42b65b638d97a6dc2323434c1509409ef1fb0b7cd13a0196a31ef",
+          "replaced": [
+            "model/axiom.adl-manifest.json",
+            "model/axiom.adl"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "continuum-gap": "continuum-gap/1",
+  "note": "One gap, from the record that first stated it. \"origin\" is never edited. Each later decision is APPENDED to \"dispositions\" (continuum gap record); the last one is the gap's status, and none replaces an earlier one.",
+  "id": "G-017",
+  "title": null,
+  "origin": {
+    "kind": "recovery-acceptance",
+    "architecture": {
+      "state": "adopted",
+      "by": "the first checkpoint this acceptance recorded"
+    },
+    "export": {
+      "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+      "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+      "repository": "github.com/avlon-technologies/axiomjs",
+      "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+    },
+    "gap": "G-017",
+    "state": "unknown",
+    "acceptance": {
+      "disposition": "defer",
+      "reason": "Known violation, not resolved; left to the separate scheduler redesign initiative (docs/SCHEDULER-REDESIGN.md)"
+    },
+    "stated": {
+      "id": "G-017",
+      "state": "unknown",
+      "nature": "contradiction",
+      "gap": "Some cycles hang the page, although AC06 says that cycles do not hang the browser.",
+      "detail": "The update loop limits only rounds of effects and rounds in which an onError ran. Measured in Chromium, Firefox and WebKit (verification/known-limits.txt): updates caused by the setup or cleanup of a keyed child, by a ref, or by a listener for the page's error event, alone or together with onError, ran until the cap of the test (3,000); so did effects that each create two effects (200,000) and list entries that each add two (20,000). An effect that changes its own state through a resolved promise, or through a resource, ran 5,000 times, the cap, before a timer of 0 ms fired. Each needs such a mistake in the application. Severity: high where it occurs, because the whole page stops responding. A limit that covered more causes (925bc28) froze views that had done nothing wrong and was rolled back. The requirement keeps the wording of AC06 and has no satisfies or verifies edge. Closing it: the separate initiative in docs/SCHEDULER-REDESIGN.md.",
+      "elements": [
+        "::Axiom.Framework.ReactiveState.ConsistentUpdates"
+      ],
+      "evidence": [
+        "docs/ACCEPTANCE-CRITERIA.md:16",
+        "docs/REACTIVITY.md:37",
+        "packages/axiomjs/src/reactive.ts:313-353",
+        "docs/SCHEDULER-REDESIGN.md:13-22"
+      ]
+    }
+  },
+  "dispositions": []
+}

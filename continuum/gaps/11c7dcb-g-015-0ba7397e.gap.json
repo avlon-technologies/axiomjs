@@ -1,0 +1,41 @@
+{
+  "continuum-gap": "continuum-gap/1",
+  "note": "One gap, from the record that first stated it. \"origin\" is never edited. Each later decision is APPENDED to \"dispositions\" (continuum gap record); the last one is the gap's status, and none replaces an earlier one.",
+  "id": "G-015",
+  "title": null,
+  "origin": {
+    "kind": "recovery-acceptance",
+    "architecture": {
+      "state": "adopted",
+      "by": "the first checkpoint this acceptance recorded"
+    },
+    "export": {
+      "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+      "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+      "repository": "github.com/avlon-technologies/axiomjs",
+      "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+    },
+    "gap": "G-015",
+    "state": "needs-evidence",
+    "acceptance": {
+      "disposition": null,
+      "reason": null
+    },
+    "stated": {
+      "id": "G-015",
+      "state": "needs-evidence",
+      "nature": "insufficient-evidence",
+      "gap": "Node.js 22, the lowest version the repository promises, is not exercised.",
+      "detail": "The README and package.json promise Node.js 22 or later. CI uses 24, and so did the recorded run. Closing it: a CI job on Node.js 22, or a higher stated minimum.",
+      "elements": [
+        "::Axiom.Framework.ApplicationDevelopment.ReproducibleSetup"
+      ],
+      "evidence": [
+        "README.md:104",
+        "package.json:5",
+        ".github/workflows/tests.yml"
+      ]
+    }
+  },
+  "dispositions": []
+}

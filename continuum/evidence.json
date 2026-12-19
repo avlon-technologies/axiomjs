@@ -1,0 +1,1429 @@
+{
+  "continuum-evidence": "continuum-evidence/1",
+  "normative": false,
+  "package": "axiom",
+  "seededFrom": {
+    "note": "Seeded by recovery acceptance from the citations of the accepted export. The export keeps its own evidence file unchanged, as testimony; THIS file is the one to maintain. Nothing here is anchored or verified: run `continuum evidence refresh` to anchor the citations, and `continuum evidence check` to judge them.",
+    "exportFile": "evidence.json",
+    "exportFileSha256": "sha256:f3408bc6130276ae3dffed6fd97ce30a78e35164ebdab3ec79011450720f9a25",
+    "exportAttestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+    "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
+  },
+  "elements": {
+    "bdc634ac-0f45-4b45-8285-6bb90f7aa613": {
+      "name": "::Axiom",
+      "kind": "System",
+      "citations": [
+        "README.md:1-7",
+        "packages/axiomjs/package.json:1-17",
+        "packages/axiomjs/src/index.ts:1-19"
+      ]
+    },
+    "b6edc640-9069-47b9-a6a0-7735dd7ef1f0": {
+      "name": "::Axiom.AdminDashboardSite",
+      "kind": "Deployable",
+      "citations": [
+        "examples/admin-dashboard/package.json:5-9",
+        "examples/admin-dashboard/src/main.ts",
+        "docs/GUIDE.md:280"
+      ]
+    },
+    "030a1b3d-c0d2-4fe7-8fb3-c344f52b6608": {
+      "name": "::Axiom.ApplicationDeveloper",
+      "kind": "Actor",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:13-14"
+      ]
+    },
+    "2af40061-45b4-459f-9592-f6c4d97967d4": {
+      "name": "::Axiom.ApplicationUser",
+      "kind": "Actor",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:9"
+      ]
+    },
+    "3ed0d3bd-27a9-4e97-a723-e3056092f061": {
+      "name": "::Axiom.AsyncSuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/unit/async.test.ts:11-322"
+      ]
+    },
+    "726d40e5-27a5-450c-a7c2-e5b23b4a4250": {
+      "name": "::Axiom.AxiomjsPackage",
+      "kind": "Deployable",
+      "citations": [
+        "packages/axiomjs/package.json:1-17",
+        "packages/axiomjs/tsconfig.build.json"
+      ]
+    },
+    "2976b18c-76e9-4545-8847-9c47e8662ddf": {
+      "name": "::Axiom.BindingSuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/browser/binding.test.ts:9-417"
+      ]
+    },
+    "5a0ab585-a03e-4831-99ba-79d5b2b04b8d": {
+      "name": "::Axiom.CatalogueScenarios",
+      "kind": "Test",
+      "citations": [
+        "tests/e2e/catalog.spec.ts:5-128"
+      ]
+    },
+    "c764e9c5-d5ae-4af1-9f39-e8fe5ed09094": {
+      "name": "::Axiom.CodingAgent",
+      "kind": "Actor",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:15"
+      ]
+    },
+    "696569e2-ae25-4e4b-bbbd-01f642e570bd": {
+      "name": "::Axiom.ComponentSuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/browser/components.test.ts:18-433"
+      ]
+    },
+    "72f8de96-4813-4cff-b2d9-41534f1c32a8": {
+      "name": "::Axiom.CounterScenarios",
+      "kind": "Test",
+      "citations": [
+        "tests/e2e/counter.spec.ts:1-31",
+        "playwright.config.ts:6-17"
+      ]
+    },
+    "d4ffc9b2-0ab8-46be-bac0-019202fe34e4": {
+      "name": "::Axiom.CounterSite",
+      "kind": "Deployable",
+      "citations": [
+        "examples/counter/package.json:5-9",
+        "examples/counter/src/main.ts"
+      ]
+    },
+    "5a4cbfe9-edef-4b1f-b88f-f0b715640ede": {
+      "name": "::Axiom.DashboardScenarios",
+      "kind": "Test",
+      "citations": [
+        "tests/e2e/admin.spec.ts:16-161"
+      ]
+    },
+    "45900201-a266-40e0-9fed-5fd4bc0fe395": {
+      "name": "::Axiom.FormSuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/browser/forms.test.ts:6-94"
+      ]
+    },
+    "7b32d77d-baec-475c-8cc1-4a481b78f249": {
+      "name": "::Axiom.Framework",
+      "kind": "Domain",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:5-7",
+        "packages/axiomjs/src/index.ts:1-19"
+      ]
+    },
+    "af49478d-0b13-464a-b63b-98091b6295c1": {
+      "name": "::Axiom.Framework.ApplicationDevelopment",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:23",
+        "package.json:7-25"
+      ]
+    },
+    "fff44084-8555-4fb4-ade9-75a37f3d0e97": {
+      "name": "::Axiom.Framework.ApplicationDevelopment.ReproducibleSetup",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:11",
+        "package.json:7-25",
+        "README.md:102-116"
+      ]
+    },
+    "6d070f60-46e9-438d-a8b2-5fadc958956b": {
+      "name": "::Axiom.Framework.ApplicationDevelopment.TypedMistakesAreReported",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:12",
+        "packages/axiomjs/src/view.ts:118-119",
+        "packages/axiomjs/src/store.ts:7-26",
+        "packages/axiomjs/test/types/api.ts:1-118"
+      ]
+    },
+    "143f5aa2-438b-4b22-aa74-08951ecacf92": {
+      "name": "::Axiom.Framework.ApplicationDiagnostics",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:31",
+        "packages/axiomjs/src/devtools.ts:9-36",
+        "packages/axiomjs/src/devtools.ts:106-128"
+      ]
+    },
+    "806b9a92-4525-4da9-8699-62db9e7d4cd7": {
+      "name": "::Axiom.Framework.ApplicationDiagnostics.ObservableActions",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:23",
+        "packages/axiomjs/src/store.ts:167-227",
+        "packages/axiomjs/src/reactive.ts:409-427",
+        "packages/axiomjs/test/unit/store.test.ts:220-244"
+      ]
+    },
+    "2faed74e-8542-427d-b894-31fc1920a35e": {
+      "name": "::Axiom.Framework.ApplicationDiagnostics.SafeReplay",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:35",
+        "packages/axiomjs/src/devtools.ts:51-104",
+        "packages/axiomjs/test/unit/store.test.ts:276-330"
+      ]
+    },
+    "384e6358-1483-48c3-8545-c37d2026db15": {
+      "name": "::Axiom.Framework.ApplicationDiagnostics.SeparableTools",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:31",
+        "packages/axiomjs/src/devtools.ts:38-162",
+        "docs/GUIDE.md:379-414",
+        "packages/axiomjs/test/unit/store.test.ts:265-274",
+        "tests/e2e/todo.spec.ts:99-105",
+        "tests/e2e/admin.spec.ts:135-145"
+      ]
+    },
+    "3d7f1036-b316-44d7-90a3-98835ba61b86": {
+      "name": "::Axiom.Framework.AsyncData",
+      "kind": "BoundedContext",
+      "citations": [
+        "packages/axiomjs/src/index.ts:17-19",
+        "docs/HTTP-AND-ASYNC.md"
+      ]
+    },
+    "8e22bb13-ab57-47c1-b0f2-5fa722de9648": {
+      "name": "::Axiom.Framework.AsyncData.FailuresAreDistinguished",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/http.ts:29-51",
+        "packages/axiomjs/src/http.ts:65-131",
+        "packages/axiomjs/test/unit/async.test.ts:130-163"
+      ]
+    },
+    "20a4d634-d427-408c-84e2-1b30400bdf9d": {
+      "name": "::Axiom.Framework.AsyncData.HttpClient",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/http.ts:5-131"
+      ]
+    },
+    "ef709080-4c07-4fe3-be49-f2e0746b35be": {
+      "name": "::Axiom.Framework.AsyncData.HttpClient.HttpApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:19"
+      ]
+    },
+    "1d458580-3278-454f-bad6-1cd6d779a99d": {
+      "name": "::Axiom.Framework.AsyncData.HttpClient.HttpApi.CreateHttp",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/http.ts:53-65"
+      ]
+    },
+    "63438e0e-18f0-4b16-98e5-bf19b732e4e6": {
+      "name": "::Axiom.Framework.AsyncData.LatestLoadWins",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/resource.ts:28-86",
+        "packages/axiomjs/test/unit/async.test.ts:29-97"
+      ]
+    },
+    "79b3cc7b-21dd-4664-af81-d47cf6aab73d": {
+      "name": "::Axiom.Framework.AsyncData.RequestsAreNeverRepeated",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/http.ts:65-131",
+        "IMPLEMENTATION-REPORT.md:127",
+        "packages/axiomjs/test/unit/async.test.ts:165-176"
+      ]
+    },
+    "b5eb66d6-4824-4774-8116-ee378c89827a": {
+      "name": "::Axiom.Framework.AsyncData.Resources",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/resource.ts:3-86"
+      ]
+    },
+    "c93a5b99-fe9b-48c4-b1df-57c566bce920": {
+      "name": "::Axiom.Framework.AsyncData.Resources.ResourceApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:18"
+      ]
+    },
+    "bad4560d-2696-4f10-8811-b4fd954986fb": {
+      "name": "::Axiom.Framework.AsyncData.Resources.ResourceApi.CreateResource",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/resource.ts:28-86"
+      ]
+    },
+    "2795c6f8-b8dd-49ae-ae2b-439226e1f542": {
+      "name": "::Axiom.Framework.AsynchronousData",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:30",
+        "packages/axiomjs/src/resource.ts:3-20",
+        "packages/axiomjs/src/http.ts:5-63"
+      ]
+    },
+    "709d7aa0-c08a-4888-ab22-fa44fdec2ed0": {
+      "name": "::Axiom.Framework.AsynchronousData.NoStaleData",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:30",
+        "packages/axiomjs/src/resource.ts:28-86",
+        "packages/axiomjs/src/http.ts:65-131",
+        "packages/axiomjs/test/unit/async.test.ts:12-65",
+        "packages/axiomjs/test/unit/async.test.ts:125-176",
+        "tests/e2e/catalog.spec.ts:64-74"
+      ]
+    },
+    "f6ebe939-4086-4725-b511-2a6aa5d02951": {
+      "name": "::Axiom.Framework.CompactDelivery",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:32",
+        "docs/DESIGN-PRINCIPLES.md:89-94"
+      ]
+    },
+    "9ca5c3b6-fd12-40a8-bad7-84b1f9c4a192": {
+      "name": "::Axiom.Framework.CompactDelivery.AccessibleInteraction",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:26",
+        "packages/axiomjs/src/bind.ts:48-128",
+        "packages/axiomjs/src/view.ts:268-348",
+        "packages/axiomjs/test/browser/binding.test.ts:173-221",
+        "tests/e2e/counter.spec.ts:23-29",
+        "tests/e2e/todo.spec.ts:84-97"
+      ]
+    },
+    "2d8ea816-1c8e-4401-91a3-6a76d37da25c": {
+      "name": "::Axiom.Framework.CompactDelivery.CoreSizeBudget",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:24",
+        "docs/DESIGN-PRINCIPLES.md:89",
+        "scripts/size.mjs:8-32",
+        "scripts/size.mjs:73"
+      ]
+    },
+    "bae1382a-bc31-4a03-9dd9-13d2c64fd3fb": {
+      "name": "::Axiom.Framework.CompactDelivery.NoRuntimeDependencies",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:25",
+        "docs/DESIGN-PRINCIPLES.md:90",
+        "packages/axiomjs/package.json:1-17",
+        "scripts/size.mjs:66-70"
+      ]
+    },
+    "450f11d1-31ec-42b0-9483-16990fa46e39": {
+      "name": "::Axiom.Framework.CompactDelivery.UnusedModulesAreAbsent",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:32",
+        "packages/axiomjs/src/index.ts:1-19",
+        "scripts/size.mjs:34-54",
+        "scripts/size.mjs:71-72"
+      ]
+    },
+    "65674ca5-35a0-4b8d-b256-ef2560939ded": {
+      "name": "::Axiom.Framework.ComponentComposition",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:24",
+        "packages/axiomjs/src/view.ts:118-188"
+      ]
+    },
+    "9b73bbce-6fab-42ea-9bc4-cbd6303563cf": {
+      "name": "::Axiom.Framework.ComponentComposition.CleanLifecycle",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:14",
+        "packages/axiomjs/src/reactive.ts:219-267",
+        "packages/axiomjs/src/view.ts:108-114",
+        "packages/axiomjs/test/browser/components.test.ts:92-145"
+      ]
+    },
+    "fe90bcfb-f63e-4208-92b8-caa4452a65c3": {
+      "name": "::Axiom.Framework.ComponentComposition.IndependentApplications",
+      "kind": "Requirement",
+      "citations": [
+        "docs/USE-CASES.md:16",
+        "docs/ACCEPTANCE-CRITERIA.md:34",
+        "packages/axiomjs/src/view.ts:372-399",
+        "packages/axiomjs/test/browser/instances.test.ts:8-28",
+        "packages/axiomjs/test/browser/components.test.ts:211-358"
+      ]
+    },
+    "dd1cae1d-2076-4f70-ab57-a57f3f75d48b": {
+      "name": "::Axiom.Framework.ComponentComposition.IndependentComposition",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:13",
+        "packages/axiomjs/src/view.ts:135-188",
+        "packages/axiomjs/test/browser/components.test.ts:18-34"
+      ]
+    },
+    "9ad6f3c9-1ba7-43ec-ac53-7b346128ccb9": {
+      "name": "::Axiom.Framework.DataBinding",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:27",
+        "packages/axiomjs/src/template.ts:119-294",
+        "packages/axiomjs/src/bind.ts:14-128"
+      ]
+    },
+    "1cf7eaf0-785d-407b-83bd-f9b0d10cf0ec": {
+      "name": "::Axiom.Framework.DataBinding.HostileValuesDoNotExecute",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:22",
+        "packages/axiomjs/src/template.ts:36-38",
+        "packages/axiomjs/src/template.ts:119-177",
+        "packages/axiomjs/src/template.ts:302-328",
+        "packages/axiomjs/test/browser/binding.test.ts:310-394",
+        "packages/axiomjs/test/browser/binding.test.ts:396-411"
+      ]
+    },
+    "7d092b95-9ce9-4a79-92af-62f7daaf3704": {
+      "name": "::Axiom.Framework.DataBinding.StableIdentity",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:21",
+        "packages/axiomjs/src/view.ts:268-341",
+        "packages/axiomjs/test/browser/binding.test.ts:223-274",
+        "packages/axiomjs/test/browser/binding.test.ts:288-307"
+      ]
+    },
+    "78b70205-f7e1-4d05-98b8-1f9275cc337a": {
+      "name": "::Axiom.Framework.DataBinding.TwoWayAgreement",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:20",
+        "packages/axiomjs/src/template.ts:240-282",
+        "packages/axiomjs/src/bind.ts:14-128",
+        "packages/axiomjs/test/browser/binding.test.ts:100-171"
+      ]
+    },
+    "8531f824-fbc9-4557-a51b-d9c24ad091cb": {
+      "name": "::Axiom.Framework.Diagnostics",
+      "kind": "BoundedContext",
+      "citations": [
+        "packages/axiomjs/package.json:9-12",
+        "packages/axiomjs/src/devtools.ts:1-8"
+      ]
+    },
+    "8365d941-a452-48c8-92ab-6129fc80b8dd": {
+      "name": "::Axiom.Framework.Diagnostics.History",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:9-104"
+      ]
+    },
+    "fcc5eed5-5e90-40ad-a2d3-13b708df1fb9": {
+      "name": "::Axiom.Framework.Diagnostics.History.HistoryApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:24-51"
+      ]
+    },
+    "6406c068-783f-43ff-a5dd-8716793819d5": {
+      "name": "::Axiom.Framework.Diagnostics.History.HistoryApi.CreateHistory",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:51-104"
+      ]
+    },
+    "1fd2da6a-705e-4602-8815-b336ef4d3099": {
+      "name": "::Axiom.Framework.Diagnostics.Inspector",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:106-162"
+      ]
+    },
+    "257fd41f-7028-4121-89f0-c338bea9f6b3": {
+      "name": "::Axiom.Framework.Diagnostics.Inspector.InspectorApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:121-130"
+      ]
+    },
+    "8fc00086-d139-4f75-91e2-c14da462f9ce": {
+      "name": "::Axiom.Framework.Diagnostics.Inspector.InspectorApi.Inspect",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:130-162"
+      ]
+    },
+    "d8530b28-5ed6-4975-ae57-3019a00657b1": {
+      "name": "::Axiom.Framework.Diagnostics.OneInspectorAtATime",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:130-133",
+        "packages/axiomjs/test/browser/components.test.ts:404-432"
+      ]
+    },
+    "4b1ee5ff-0840-4d0d-ac62-e20cfb7c3b4c": {
+      "name": "::Axiom.Framework.Diagnostics.RecordingIsOptIn",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:9-83",
+        "docs/GUIDE.md:411",
+        "packages/axiomjs/test/unit/store.test.ts:265-296"
+      ]
+    },
+    "c8991748-b39c-491c-9301-954f8c6cb2a1": {
+      "name": "::Axiom.Framework.Diagnostics.ReplayUsesACopy",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:71-104",
+        "docs/GUIDE.md:412",
+        "packages/axiomjs/test/unit/store.test.ts:276-296",
+        "packages/axiomjs/test/unit/store.test.ts:317-330"
+      ]
+    },
+    "9c4b26f1-6a86-4b9a-b937-d7fce41ece52": {
+      "name": "::Axiom.Framework.FormHandling",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:29",
+        "packages/axiomjs/src/form.ts:8-48"
+      ]
+    },
+    "132c192c-931e-4c77-ba44-cc0ce84a95b3": {
+      "name": "::Axiom.Framework.FormHandling.PredictableSubmission",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:29",
+        "packages/axiomjs/src/form.ts:67-225",
+        "packages/axiomjs/test/unit/async.test.ts:194-299",
+        "packages/axiomjs/test/browser/forms.test.ts:6-44"
+      ]
+    },
+    "15f056d3-b07d-48a1-b005-f0b3f77c6959": {
+      "name": "::Axiom.Framework.FormManagement",
+      "kind": "BoundedContext",
+      "citations": [
+        "packages/axiomjs/src/index.ts:14-15",
+        "docs/FORMS.md"
+      ]
+    },
+    "683855c6-30af-4620-a57e-d5c3e05de554": {
+      "name": "::Axiom.Framework.FormManagement.BrowserValidationIsGuidance",
+      "kind": "BusinessRule",
+      "citations": [
+        "docs/GUIDE.md:331",
+        "examples/admin-dashboard/src/api.ts:23-27",
+        "tests/e2e/admin.spec.ts:70-88"
+      ]
+    },
+    "42bb5732-9fbf-45a3-9421-b923aad31217": {
+      "name": "::Axiom.Framework.FormManagement.Forms",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/form.ts:1-5",
+        "packages/axiomjs/src/form.ts:50-225"
+      ]
+    },
+    "25a34d23-0285-4a0c-a991-03cb24fc994c": {
+      "name": "::Axiom.Framework.FormManagement.Forms.FormApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:15"
+      ]
+    },
+    "6c93388d-4a7d-4b70-b7c5-b3f9ce5c71d4": {
+      "name": "::Axiom.Framework.FormManagement.Forms.FormApi.CreateForm",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/form.ts:8-73"
+      ]
+    },
+    "46ca9179-9ad9-447b-9830-36933b534110": {
+      "name": "::Axiom.Framework.FormManagement.MessagesBelongToTheirValues",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/form.ts:90-132",
+        "packages/axiomjs/test/unit/async.test.ts:220-231",
+        "packages/axiomjs/test/unit/async.test.ts:275-288"
+      ]
+    },
+    "2afecd06-2259-4104-b340-ada65252281c": {
+      "name": "::Axiom.Framework.FormManagement.OneSubmissionAtATime",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/form.ts:145-177",
+        "packages/axiomjs/test/unit/async.test.ts:194-218",
+        "packages/axiomjs/test/browser/forms.test.ts:6-44"
+      ]
+    },
+    "6b87251e-5376-4197-af45-f8ae090708af": {
+      "name": "::Axiom.Framework.ReactiveCore",
+      "kind": "BoundedContext",
+      "citations": [
+        "packages/axiomjs/src/index.ts:1-5",
+        "scripts/size.mjs:8",
+        "scripts/size.mjs:71-73"
+      ]
+    },
+    "b59f6a43-6c1a-46dc-8945-049adf6c0479": {
+      "name": "::Axiom.Framework.ReactiveCore.ChangesSettleTogether",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:1-8",
+        "packages/axiomjs/src/reactive.ts:313-358",
+        "IMPLEMENTATION-REPORT.md:123",
+        "packages/axiomjs/test/unit/reactivity.test.ts:181-190",
+        "packages/axiomjs/test/browser/components.test.ts:81-90"
+      ]
+    },
+    "d9877a6a-2afd-43ca-af03-518ee5766720": {
+      "name": "::Axiom.Framework.ReactiveCore.ControlShowsActualState",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/bind.ts:48-128",
+        "packages/axiomjs/test/browser/binding.test.ts:140-171",
+        "packages/axiomjs/test/browser/binding.test.ts:196-219"
+      ]
+    },
+    "f48bae0e-44cc-49b9-84de-a5b071bfea16": {
+      "name": "::Axiom.Framework.ReactiveCore.Controls",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/bind.ts:4-128"
+      ]
+    },
+    "b6c963fd-60b6-4798-9ee4-02c333f7691b": {
+      "name": "::Axiom.Framework.ReactiveCore.Controls.BindingApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:5"
+      ]
+    },
+    "198c5d1f-0467-49a4-8919-8fabeba12ff7": {
+      "name": "::Axiom.Framework.ReactiveCore.Controls.BindingApi.Bind",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/bind.ts:14-22"
+      ]
+    },
+    "4826f56f-6c2e-44b3-ab45-0171bb71bcaa": {
+      "name": "::Axiom.Framework.ReactiveCore.EffectCyclesAreBounded",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:290-353",
+        "packages/axiomjs/src/reactive.ts:159-167",
+        "packages/axiomjs/test/unit/reactivity.test.ts:155-159",
+        "packages/axiomjs/test/unit/reactivity.test.ts:222-231",
+        "packages/axiomjs/test/browser/components.test.ts:313-357",
+        "docs/SCHEDULER-REDESIGN.md:13-22"
+      ]
+    },
+    "239bb827-4ca5-4fbf-999d-60eda2ce3974": {
+      "name": "::Axiom.Framework.ReactiveCore.FailuresStayLocal",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:409-427",
+        "packages/axiomjs/src/view.ts:84-99",
+        "packages/axiomjs/src/template.ts:274-282",
+        "docs/GUIDE.md:381-383",
+        "packages/axiomjs/src/reactive.ts:399-425",
+        "packages/axiomjs/test/browser/components.test.ts:175-209",
+        "packages/axiomjs/test/browser/components.test.ts:211-358"
+      ]
+    },
+    "a9b6d824-4e06-4b93-a73d-63072b29e68c": {
+      "name": "::Axiom.Framework.ReactiveCore.KeysCarryIdentity",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/view.ts:268-341",
+        "packages/axiomjs/test/browser/binding.test.ts:263-286"
+      ]
+    },
+    "8333ec72-ee45-4b2e-9abc-fd9454144ecf": {
+      "name": "::Axiom.Framework.ReactiveCore.OneApplicationPerHost",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/view.ts:377-399",
+        "packages/axiomjs/test/browser/components.test.ts:147-153"
+      ]
+    },
+    "19185e9e-e131-47cb-b4ec-529ea68c0422": {
+      "name": "::Axiom.Framework.ReactiveCore.Reactivity",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:1-8",
+        "packages/axiomjs/src/reactive.ts:52-139",
+        "packages/axiomjs/src/reactive.ts:290-358",
+        "packages/axiomjs/src/reactive.ts:429-607",
+        "IMPLEMENTATION-REPORT.md:122"
+      ]
+    },
+    "e8bfb539-decd-4d55-8889-f689f08147ad": {
+      "name": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:2"
+      ]
+    },
+    "eaf08d15-0aa5-43d7-9feb-274e9b25bcf4": {
+      "name": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Computed",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:206-211"
+      ]
+    },
+    "ed1f883e-88df-4988-961f-0d3a2ddb5439": {
+      "name": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Effect",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:389-398"
+      ]
+    },
+    "0eeec3db-371d-498e-8377-c05350c127d9": {
+      "name": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.OnCleanup",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:379-387"
+      ]
+    },
+    "3010e668-1623-4614-a74a-2bad30a18cda": {
+      "name": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Settled",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:355-358"
+      ]
+    },
+    "11defe5e-5250-4053-ab41-5c18e1dc502c": {
+      "name": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.State",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:598-607"
+      ]
+    },
+    "d4f6db33-240e-4227-87b7-0bd321b9062e": {
+      "name": "::Axiom.Framework.ReactiveCore.Rendering",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/view.ts:84-399",
+        "IMPLEMENTATION-REPORT.md:121"
+      ]
+    },
+    "2c175d00-2c3b-4fe2-a452-0645971b2fed": {
+      "name": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:3"
+      ]
+    },
+    "e48900e4-7576-4375-9fa5-454416fc8e2e": {
+      "name": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.Component",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/view.ts:183-188"
+      ]
+    },
+    "48af6664-2087-4644-adc8-c43e4d447728": {
+      "name": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.Each",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/view.ts:212-218"
+      ]
+    },
+    "92bb08e4-d19d-4347-b341-8eb53ad2f40d": {
+      "name": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.Mount",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/view.ts:372-399"
+      ]
+    },
+    "cbd42283-232e-4a40-a888-e47af0dd362a": {
+      "name": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.When",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/view.ts:190-196"
+      ]
+    },
+    "84e6558b-1ffa-475e-a5fe-5e4fb98106b0": {
+      "name": "::Axiom.Framework.ReactiveCore.RenderingIsPure",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:127-137",
+        "packages/axiomjs/test/unit/reactivity.test.ts:172-179",
+        "packages/axiomjs/test/browser/components.test.ts:366-371"
+      ]
+    },
+    "ecf0d4f9-fcf7-4623-8014-85c047a4b9a3": {
+      "name": "::Axiom.Framework.ReactiveCore.ScriptUrlsAreBlocked",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/template.ts:38",
+        "packages/axiomjs/src/template.ts:317-328",
+        "packages/axiomjs/test/browser/binding.test.ts:326-367"
+      ]
+    },
+    "baa17a06-8d01-41c7-924c-686320d1bb0c": {
+      "name": "::Axiom.Framework.ReactiveCore.SetupRunsOnce",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/view.ts:135-177",
+        "packages/axiomjs/test/browser/components.test.ts:36-51"
+      ]
+    },
+    "d90392cc-176f-4867-a22a-ff31f1db1a70": {
+      "name": "::Axiom.Framework.ReactiveCore.Templates",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/template.ts:42-328",
+        "IMPLEMENTATION-REPORT.md:120"
+      ]
+    },
+    "6e5175b1-fe19-4159-85a5-6707903a7481": {
+      "name": "::Axiom.Framework.ReactiveCore.Templates.TemplateApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:4"
+      ]
+    },
+    "76e4ee8d-4e7c-4753-927a-200923de1336": {
+      "name": "::Axiom.Framework.ReactiveCore.Templates.TemplateApi.Html",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/template.ts:42-44"
+      ]
+    },
+    "b5f11ea3-8a21-4a03-96f2-212e7e3d76e3": {
+      "name": "::Axiom.Framework.ReactiveCore.TemplatesAreStaticMarkup",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/template.ts:36",
+        "packages/axiomjs/src/template.ts:61-177",
+        "packages/axiomjs/test/browser/binding.test.ts:311-324",
+        "packages/axiomjs/test/browser/binding.test.ts:369-394",
+        "packages/axiomjs/test/browser/binding.test.ts:396-411"
+      ]
+    },
+    "6f582a33-feea-4415-a4fa-842455d759c9": {
+      "name": "::Axiom.Framework.ReactiveState",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:25",
+        "packages/axiomjs/src/reactive.ts:1-8"
+      ]
+    },
+    "06f6a191-d153-47d1-9b05-d910cde8c2d3": {
+      "name": "::Axiom.Framework.ReactiveState.AutomaticDependencies",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:15",
+        "packages/axiomjs/src/reactive.ts:52-125",
+        "packages/axiomjs/test/unit/reactivity.test.ts:12-25",
+        "packages/axiomjs/test/unit/reactivity.test.ts:123-138",
+        "packages/axiomjs/test/unit/reactivity.test.ts:256-274"
+      ]
+    },
+    "a88b8d49-a31c-4a13-afb4-061a38eb368f": {
+      "name": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:16",
+        "docs/REACTIVITY.md:37",
+        "packages/axiomjs/src/reactive.ts:290-358",
+        "packages/axiomjs/test/unit/reactivity.test.ts:140-159",
+        "packages/axiomjs/test/unit/reactivity.test.ts:181-190",
+        "packages/axiomjs/test/unit/reactivity.test.ts:222-231"
+      ]
+    },
+    "2b2e0663-c995-4158-8cc7-25bad3358c71": {
+      "name": "::Axiom.Framework.Routing",
+      "kind": "BoundedContext",
+      "citations": [
+        "packages/axiomjs/src/index.ts:11-12",
+        "docs/ROUTING.md"
+      ]
+    },
+    "f9d6b61d-4897-41ab-bf17-ba6f53432445": {
+      "name": "::Axiom.Framework.Routing.GuardsDecideFirst",
+      "kind": "BusinessRule",
+      "citations": [
+        "docs/GUIDE.md:276",
+        "packages/axiomjs/src/router.ts:266-274",
+        "packages/axiomjs/src/router.ts:187-246",
+        "IMPLEMENTATION-REPORT.md:125",
+        "packages/axiomjs/test/browser/router.test.ts:125-138",
+        "packages/axiomjs/test/browser/router.test.ts:152-225"
+      ]
+    },
+    "7154ae0b-d7a4-469d-801f-d52f856e58f7": {
+      "name": "::Axiom.Framework.Routing.GuardsDoNotProtectData",
+      "kind": "BusinessRule",
+      "citations": [
+        "docs/GUIDE.md:276",
+        "examples/admin-dashboard/src/api.ts:14-20",
+        "tests/e2e/admin.spec.ts:30-44"
+      ]
+    },
+    "004b361e-2a95-4c54-a292-6dd577c85e6d": {
+      "name": "::Axiom.Framework.Routing.LatestNavigationWins",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/router.ts:187-189",
+        "packages/axiomjs/src/router.ts:233-237",
+        "packages/axiomjs/test/browser/router.test.ts:140-150"
+      ]
+    },
+    "35604867-77c4-4575-b88d-afcac9be6053": {
+      "name": "::Axiom.Framework.Routing.NativeLinksAreKept",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/router.ts:276-287",
+        "packages/axiomjs/test/browser/router.test.ts:239-277",
+        "tests/e2e/catalog.spec.ts:107-113"
+      ]
+    },
+    "a99324ee-fbd7-4876-8a44-5970073680b6": {
+      "name": "::Axiom.Framework.Routing.Router",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/router.ts:82-314"
+      ]
+    },
+    "4deeb86a-c202-4984-9e85-c43409d8c0c1": {
+      "name": "::Axiom.Framework.Routing.Router.RouterApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:12"
+      ]
+    },
+    "63c141b2-525b-4c4b-a8bc-efa86a801c79": {
+      "name": "::Axiom.Framework.Routing.Router.RouterApi.CreateRouter",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/router.ts:50-77",
+        "packages/axiomjs/src/router.ts:137-185"
+      ]
+    },
+    "3eb2f147-4596-4628-90f6-a88c3f249c95": {
+      "name": "::Axiom.Framework.Routing.SpecificRouteWins",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/router.ts:82-129",
+        "packages/axiomjs/test/browser/router.test.ts:44-76"
+      ]
+    },
+    "10c679ad-d1d2-46c6-96dd-2f965a0e2247": {
+      "name": "::Axiom.Framework.SharedState",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:26",
+        "packages/axiomjs/src/store.ts:133-201"
+      ]
+    },
+    "2665eab5-126b-4163-bec4-7036eecfc693": {
+      "name": "::Axiom.Framework.SharedState.AtomicTransitions",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:18",
+        "packages/axiomjs/src/store.ts:68-165",
+        "packages/axiomjs/test/unit/store.test.ts:74-80"
+      ]
+    },
+    "9ef061c2-860f-44e1-ad21-4d341f614b86": {
+      "name": "::Axiom.Framework.SharedState.CompatiblePersistence",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:36",
+        "packages/axiomjs/src/persist.ts:33-87",
+        "packages/axiomjs/test/unit/store.test.ts:356-407"
+      ]
+    },
+    "647cf6b3-dfba-41b5-8fb0-c1bf6af301f7": {
+      "name": "::Axiom.Framework.SharedState.IsolatedStores",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:19",
+        "packages/axiomjs/src/store.ts:133-201",
+        "packages/axiomjs/test/unit/store.test.ts:166-171",
+        "examples/todo/test/todos.test.ts:22-27"
+      ]
+    },
+    "24438f20-03b3-4fd8-915a-c699344e9972": {
+      "name": "::Axiom.Framework.SharedState.NamedActionsOnly",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:17",
+        "packages/axiomjs/src/store.ts:133-201",
+        "packages/axiomjs/test/unit/store.test.ts:45-72",
+        "packages/axiomjs/test/browser/components.test.ts:374-402"
+      ]
+    },
+    "fd44a06c-ac34-4b44-8a87-c6b1985f775c": {
+      "name": "::Axiom.Framework.StateManagement",
+      "kind": "BoundedContext",
+      "citations": [
+        "packages/axiomjs/src/index.ts:7-9",
+        "docs/STATE-MANAGEMENT.md"
+      ]
+    },
+    "e34cdaf7-5aaa-4ee2-bcae-f1e0909380e4": {
+      "name": "::Axiom.Framework.StateManagement.ActionOutcome",
+      "kind": "TypeDefinition",
+      "citations": [
+        "packages/axiomjs/src/store.ts:28-38"
+      ]
+    },
+    "8c4a40fb-b6c1-4a0e-aab0-a6ba1ce347b5": {
+      "name": "::Axiom.Framework.StateManagement.ActionRecord",
+      "kind": "TypeDefinition",
+      "citations": [
+        "packages/axiomjs/src/store.ts:28-38"
+      ]
+    },
+    "8921890e-b95e-4ff4-9940-fdce98fc105d": {
+      "name": "::Axiom.Framework.StateManagement.ActionRecorded",
+      "kind": "Event",
+      "citations": [
+        "packages/axiomjs/src/store.ts:28-38",
+        "packages/axiomjs/src/store.ts:167-185",
+        "packages/axiomjs/src/store.ts:220-227"
+      ]
+    },
+    "a5fc30fb-3e07-44b6-bdea-c7a51d9bbe8e": {
+      "name": "::Axiom.Framework.StateManagement.ObserversCannotAlterATransition",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/store.ts:167-185",
+        "packages/axiomjs/test/unit/store.test.ts:220-244"
+      ]
+    },
+    "caf8249d-2e94-4f56-becc-a28d2037b27a": {
+      "name": "::Axiom.Framework.StateManagement.OnlyActionsChangeState",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/store.ts:133-218",
+        "docs/GUIDE.md:207",
+        "packages/axiomjs/test/unit/store.test.ts:64-72",
+        "packages/axiomjs/test/unit/store.test.ts:206-216"
+      ]
+    },
+    "2e045b61-ea1a-4d49-ada6-9b0ebfdd5f9a": {
+      "name": "::Axiom.Framework.StateManagement.Persistence",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:33-87"
+      ]
+    },
+    "46847ff6-052b-4622-98b0-793e5f30f34c": {
+      "name": "::Axiom.Framework.StateManagement.Persistence.PersistenceApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:9"
+      ]
+    },
+    "6edeb2d3-a934-46a5-9dad-59c415c18bd4": {
+      "name": "::Axiom.Framework.StateManagement.Persistence.PersistenceApi.Persist",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:33-87"
+      ]
+    },
+    "78a78bbc-4763-4199-b2da-7225bc2a6146": {
+      "name": "::Axiom.Framework.StateManagement.PersistenceIsExplicit",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:33-87",
+        "packages/axiomjs/test/unit/store.test.ts:356-373"
+      ]
+    },
+    "4d15c2bf-0734-4e7e-bdee-772201af6b6a": {
+      "name": "::Axiom.Framework.StateManagement.SavedState",
+      "kind": "Resource",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:43-85",
+        "examples/todo/src/main.ts:8-12",
+        "examples/admin-dashboard/src/main.ts:8-9"
+      ]
+    },
+    "85b111d8-2d1b-44fe-9cfc-8b9c21428dc5": {
+      "name": "::Axiom.Framework.StateManagement.Store",
+      "kind": "Service",
+      "citations": [
+        "packages/axiomjs/src/store.ts:68-227",
+        "IMPLEMENTATION-REPORT.md:122"
+      ]
+    },
+    "a99f355a-bf3b-41ae-a8b1-fdda64c1e5e2": {
+      "name": "::Axiom.Framework.StateManagement.Store.StoreApi",
+      "kind": "API",
+      "citations": [
+        "packages/axiomjs/src/index.ts:8"
+      ]
+    },
+    "d4593a46-4b36-4f03-acbf-fe294f5d7d7d": {
+      "name": "::Axiom.Framework.StateManagement.Store.StoreApi.CreateStore",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/store.ts:133-201"
+      ]
+    },
+    "56735679-4715-4e06-a11e-f39bc28cfc09": {
+      "name": "::Axiom.Framework.StateManagement.Store.StoreApi.Observe",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/store.ts:219-227"
+      ]
+    },
+    "5349701b-69e8-4276-8e77-cfcf485eb469": {
+      "name": "::Axiom.Framework.StateManagement.Store.StoreApi.Restore",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/store.ts:211-217"
+      ]
+    },
+    "bf374f3e-4f98-4904-b152-179aad2b5ad0": {
+      "name": "::Axiom.Framework.StateManagement.Store.StoreApi.Snapshot",
+      "kind": "Operation",
+      "citations": [
+        "packages/axiomjs/src/store.ts:203-206"
+      ]
+    },
+    "2b0aee0a-9fa1-4cca-89c1-c604e96d9dc4": {
+      "name": "::Axiom.Framework.StateManagement.StoreDataIsPlain",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/store.ts:100-125",
+        "packages/axiomjs/src/store.ts:151-160",
+        "packages/axiomjs/test/unit/store.test.ts:96-132"
+      ]
+    },
+    "3109b3dd-d377-453f-83fe-652504b2fbb8": {
+      "name": "::Axiom.Framework.StateManagement.TransitionsAreAtomic",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/store.ts:137-165",
+        "IMPLEMENTATION-REPORT.md:124",
+        "packages/axiomjs/test/unit/store.test.ts:74-80",
+        "packages/axiomjs/test/unit/store.test.ts:96-132",
+        "packages/axiomjs/test/unit/store.test.ts:149-164"
+      ]
+    },
+    "3bb368ec-0bcb-4807-94fc-feb23591ae6b": {
+      "name": "::Axiom.Framework.StateManagement.UnusableSavedDataIsIgnored",
+      "kind": "BusinessRule",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:43-85",
+        "packages/axiomjs/test/unit/store.test.ts:375-406",
+        "docs/GUIDE.md:238"
+      ]
+    },
+    "0c5af188-5e40-4c77-9eba-c3772377e294": {
+      "name": "::Axiom.Framework.UrlNavigation",
+      "kind": "Capability",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:28",
+        "packages/axiomjs/src/router.ts:137-314"
+      ]
+    },
+    "1e8794d9-6318-4f15-baf7-001ce199695c": {
+      "name": "::Axiom.Framework.UrlNavigation.CorrectNavigation",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:28",
+        "packages/axiomjs/src/router.ts:82-314",
+        "packages/axiomjs/test/browser/router.test.ts:24-68",
+        "packages/axiomjs/test/browser/router.test.ts:78-225",
+        "tests/e2e/catalog.spec.ts:23-62"
+      ]
+    },
+    "0eb9d9d1-38eb-4fa9-ba8d-8461aa4c9ee9": {
+      "name": "::Axiom.HttpService",
+      "kind": "ExternalSystem",
+      "citations": [
+        "packages/axiomjs/src/http.ts:5-18",
+        "packages/axiomjs/src/http.ts:65-131",
+        "examples/product-catalog/src/api.ts:17-18",
+        "examples/admin-dashboard/src/api.ts:32-36"
+      ]
+    },
+    "73189527-f922-425e-9c84-4527247c5daf": {
+      "name": "::Axiom.InstanceSuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/browser/instances.test.ts:8-28"
+      ]
+    },
+    "efec0028-a92d-49cf-9106-b226830f6517": {
+      "name": "::Axiom.LocalDevelopment",
+      "kind": "Environment",
+      "citations": [
+        "package.json:12-15",
+        "playwright.config.ts:1-17"
+      ]
+    },
+    "f334ce47-85ad-4a9e-958c-e3a65cab3d68": {
+      "name": "::Axiom.ProductCatalogueSite",
+      "kind": "Deployable",
+      "citations": [
+        "examples/product-catalog/package.json:5-9",
+        "examples/product-catalog/src/main.ts",
+        "docs/GUIDE.md:280"
+      ]
+    },
+    "72955c28-507f-4c4a-9443-0eed2a6aee7a": {
+      "name": "::Axiom.ReactivitySuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/unit/reactivity.test.ts:12-274"
+      ]
+    },
+    "d4969a38-b8e4-4f9a-a359-19bcffa3910d": {
+      "name": "::Axiom.ReferenceApplications",
+      "kind": "Domain",
+      "citations": [
+        "README.md:134-147",
+        "IMPLEMENTATION-REPORT.md:23"
+      ]
+    },
+    "e38297de-873c-4dae-ba73-04346b1e9ba4": {
+      "name": "::Axiom.ReferenceApplications.Examples",
+      "kind": "BoundedContext",
+      "citations": [
+        "package.json:6",
+        "IMPLEMENTATION-REPORT.md:23"
+      ]
+    },
+    "0ffa49be-6d6f-4444-ad0f-789f4a52ef0b": {
+      "name": "::Axiom.ReferenceApplications.Examples.AdminDashboard",
+      "kind": "Service",
+      "citations": [
+        "examples/admin-dashboard/src/Dashboard.ts",
+        "examples/admin-dashboard/src/EditUser.ts",
+        "examples/admin-dashboard/src/router.ts",
+        "examples/admin-dashboard/src/session.ts",
+        "examples/admin-dashboard/src/main.ts"
+      ]
+    },
+    "71b89048-82b7-4830-baae-2ffbc73e24a0": {
+      "name": "::Axiom.ReferenceApplications.Examples.CartKeepsWholeQuantities",
+      "kind": "BusinessRule",
+      "citations": [
+        "examples/product-catalog/src/cart.ts:9-29",
+        "tests/e2e/catalog.spec.ts:23-50"
+      ]
+    },
+    "5c16780e-ef44-4b6b-beea-bedb6b695f95": {
+      "name": "::Axiom.ReferenceApplications.Examples.Counter",
+      "kind": "Service",
+      "citations": [
+        "examples/counter/src/App.ts",
+        "examples/counter/src/Counter.ts"
+      ]
+    },
+    "8d2291fa-6482-421f-a493-8420a0598217": {
+      "name": "::Axiom.ReferenceApplications.Examples.ExampleKit",
+      "kind": "Service",
+      "citations": [
+        "examples/kit/src/mock-api.ts",
+        "examples/kit/src/devtools.ts"
+      ]
+    },
+    "83cab728-a366-4de3-8e88-f5621d8ed81d": {
+      "name": "::Axiom.ReferenceApplications.Examples.ProductCatalogue",
+      "kind": "Service",
+      "citations": [
+        "examples/product-catalog/src/pages.ts",
+        "examples/product-catalog/src/cart.ts",
+        "examples/product-catalog/src/router.ts",
+        "examples/product-catalog/src/api.ts"
+      ]
+    },
+    "3a09e8b7-64fb-4033-8604-2e8fd6881e03": {
+      "name": "::Axiom.ReferenceApplications.Examples.ServiceAuthorizesWrites",
+      "kind": "BusinessRule",
+      "citations": [
+        "examples/admin-dashboard/src/api.ts:14-20",
+        "examples/admin-dashboard/src/router.ts:18-22",
+        "tests/e2e/admin.spec.ts:30-44"
+      ]
+    },
+    "feac6d10-44ea-45e9-b10c-a1e4397cbc6e": {
+      "name": "::Axiom.ReferenceApplications.Examples.TasksHaveTitles",
+      "kind": "BusinessRule",
+      "citations": [
+        "examples/todo/src/todos.ts:16-19",
+        "examples/todo/test/todos.test.ts:6-12"
+      ]
+    },
+    "5ff287dc-4e9c-4bea-918c-277b220b32c4": {
+      "name": "::Axiom.ReferenceApplications.Examples.Todo",
+      "kind": "Service",
+      "citations": [
+        "examples/todo/src/App.ts",
+        "examples/todo/src/todos.ts",
+        "examples/todo/src/main.ts"
+      ]
+    },
+    "6700b488-7316-4779-9f1c-161cb591cb36": {
+      "name": "::Axiom.ReferenceApplications.WorkingExamples",
+      "kind": "Capability",
+      "citations": [
+        "docs/USE-CASES.md:9-12"
+      ]
+    },
+    "a206a8ca-8709-42d8-ae8c-0ef9931b9c62": {
+      "name": "::Axiom.ReferenceApplications.WorkingExamples.CatalogueAndDashboardWork",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:33",
+        "docs/USE-CASES.md:11",
+        "docs/USE-CASES.md:12",
+        "examples/product-catalog/src/pages.ts",
+        "examples/admin-dashboard/src/EditUser.ts",
+        "tests/e2e/catalog.spec.ts:5-128",
+        "tests/e2e/admin.spec.ts:16-161"
+      ]
+    },
+    "d0dfb059-99a9-4abf-8226-4c4a79dc5652": {
+      "name": "::Axiom.ReferenceApplications.WorkingExamples.CounterAndTodoWork",
+      "kind": "Requirement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:27",
+        "docs/USE-CASES.md:9",
+        "docs/USE-CASES.md:10",
+        "examples/counter/src/Counter.ts",
+        "examples/todo/src/App.ts",
+        "tests/e2e/counter.spec.ts:5-31",
+        "tests/e2e/todo.spec.ts:11-105"
+      ]
+    },
+    "67b72525-e049-4159-b890-7e9f13298343": {
+      "name": "::Axiom.RouterSuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/browser/router.test.ts:24-277"
+      ]
+    },
+    "1be271f8-b24b-4323-b15f-392fd98eea68": {
+      "name": "::Axiom.SizeCheck",
+      "kind": "Test",
+      "citations": [
+        "scripts/size.mjs:1-80"
+      ]
+    },
+    "25b570e7-4aa0-4814-a8b6-91e4f4bc4314": {
+      "name": "::Axiom.StoreSuite",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/unit/store.test.ts:45-407"
+      ]
+    },
+    "3a07ffe1-78f6-48fd-8adf-c2a52944b1df": {
+      "name": "::Axiom.TodoScenarios",
+      "kind": "Test",
+      "citations": [
+        "tests/e2e/todo.spec.ts:11-105"
+      ]
+    },
+    "07695d42-cce9-4595-882c-0a05a01ae9c1": {
+      "name": "::Axiom.TodoSite",
+      "kind": "Deployable",
+      "citations": [
+        "examples/todo/package.json:5-9",
+        "examples/todo/src/main.ts"
+      ]
+    },
+    "af4f81dc-be15-4288-9a32-25d3b925951b": {
+      "name": "::Axiom.TypeChecks",
+      "kind": "Test",
+      "citations": [
+        "packages/axiomjs/test/types/api.ts:1-118",
+        "package.json:16"
+      ]
+    },
+    "dc7f7acb-0093-47f8-9247-dee882899bcb": {
+      "name": "vite-static-site for Axiom.AdminDashboardSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/admin-dashboard/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    },
+    "e283be4d-67cf-4e6f-84e4-801bb3c9457d": {
+      "name": "es-module-package for Axiom.AxiomjsPackage",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/package.json:8-16",
+        "packages/axiomjs/tsconfig.build.json"
+      ]
+    },
+    "fe8e51d8-5b4d-4ed0-a762-1dc5500e85ad": {
+      "name": "vite-static-site for Axiom.CounterSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/counter/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    },
+    "a04725d2-cdb0-485c-94e3-53aba9c88e3c": {
+      "name": "fetch-api for Axiom.Framework.AsyncData.HttpClient",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/http.ts:65-131"
+      ]
+    },
+    "08141917-af58-43a6-b98c-83bf5b93fd2d": {
+      "name": "history-api for Axiom.Framework.Routing.Router",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/router.ts:248-313"
+      ]
+    },
+    "67a853d5-a773-4bbd-afb0-20bb4aa92e42": {
+      "name": "in-page-callback for Axiom.Framework.StateManagement.ActionRecorded",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/store.ts:167-185",
+        "packages/axiomjs/src/store.ts:220-227"
+      ]
+    },
+    "84119ab0-ee69-4f98-83db-647bff697506": {
+      "name": "web-storage for Axiom.Framework.StateManagement.SavedState",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:43-85",
+        "examples/admin-dashboard/src/main.ts:8-9"
+      ]
+    },
+    "6c1c47ec-e227-4d81-ac05-06f42045aa61": {
+      "name": "vite-static-site for Axiom.ProductCatalogueSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/product-catalog/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    },
+    "32146397-d976-4454-830e-2900c66b63a9": {
+      "name": "vite-static-site for Axiom.TodoSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/todo/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    }
+  }
+}
