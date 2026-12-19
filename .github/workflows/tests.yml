@@ -1,0 +1,53 @@
+# Runs the same checks as `npm run verify`, and keeps the results of every test for this exact commit.
+# `continuum conformance report --tests-from ci` downloads them: it looks for an artifact named "junit" that
+# holds junit.xml, and takes a failed step for a test failure only if the step's name contains "test".
+name: Tests
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Install browsers
+        run: npx playwright install --with-deps
+
+      - name: Build, check types and documentation, and measure size
+        id: build
+        run: npm run build && npm run typecheck && npm run check:docs && npm run size
+
+      # Playwright empties test-results when it starts, so its tests run first.
+      - name: Run end-to-end tests
+        run: npx playwright test --reporter=list,json
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/playwright.json
+
+      - name: Run unit and browser tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx vitest run --reporter=default --reporter=json --outputFile.json=test-results/vitest.json
+
+      - name: Combine the test results
+        id: combine
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/junit.mjs
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.combine.outcome == 'success' }}
+        with:
+          name: junit
+          path: test-results/junit.xml
+          if-no-files-found: error
