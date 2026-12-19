@@ -1,4 +1,4 @@
-import { Reaction, dev, evaluate, fields, flush, raw, readItems, report, scoped, type Owner } from "./reactive.js";
+import { App, Reaction, dev, evaluate, fields, flush, raw, readItems, report, scoped, type Owner } from "./reactive.js";
 
 /** Content that occupies one place in the page. It always has at least one node. */
 export interface Block {
@@ -387,7 +387,7 @@ export function mount(app: Component | View, host: Element | ShadowRoot | null, 
   if (hosts.has(host)) throw new Error("mount(): this element already hosts an application. Dispose the first one before mounting again.");
   const view = typeof app === "function" ? app() : app;
   if (!(view instanceof View)) throw new TypeError("mount() needs a component, such as mount(App, host).");
-  const content = create(view, { owner: undefined, onError: options.onError });
+  const content = create(view, new App(options.onError));
   hosts.set(host, content);
   insert(host, content, null);
   flush();
