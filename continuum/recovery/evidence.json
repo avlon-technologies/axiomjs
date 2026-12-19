@@ -7,7 +7,7 @@
     "note": "Written by a Continuum architecture recovery. `status` is `derived` throughout: `verified` is a verifier-awarded state and an author must never write it.",
     "profile": "continuum-recovery/1",
     "repository": "axiom",
-    "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+    "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
     "treeDirty": false,
     "manifest": "model/axiom.adl-manifest.json"
   },
@@ -87,7 +87,7 @@
       "kind": "Test",
       "qualifiedName": "::Axiom.BindingSuite",
       "citations": [
-        "packages/axiomjs/test/browser/binding.test.ts:9-400"
+        "packages/axiomjs/test/browser/binding.test.ts:9-417"
       ],
       "tests": [
         {
@@ -133,7 +133,7 @@
         {
           "file": "packages/axiomjs/test/browser/binding.test.ts",
           "name": "safety",
-          "fingerprint": "sha256:1551442233b61da6d3fdb7be53dd87688912007832282befb1b04394a8e78024"
+          "fingerprint": "sha256:e77b76d282c9d2926de34a4c76b0e4592d1671cc5334bcc4d77cdb8690dff068"
         }
       ]
     },
@@ -205,7 +205,7 @@
       "kind": "Test",
       "qualifiedName": "::Axiom.ComponentSuite",
       "citations": [
-        "packages/axiomjs/test/browser/components.test.ts:18-284"
+        "packages/axiomjs/test/browser/components.test.ts:18-433"
       ],
       "tests": [
         {
@@ -236,7 +236,7 @@
         {
           "file": "packages/axiomjs/test/browser/components.test.ts",
           "name": "errors",
-          "fingerprint": "sha256:2db81f44f909a310794894ba765effefc2e9b3d460f56a63730aa4610d381be6"
+          "fingerprint": "sha256:97f5b5bedbe10c6efc67a99af8c944c9ae9e5c7794f554c23dc3230f6c28b434"
         },
         {
           "file": "packages/axiomjs/test/browser/components.test.ts",
@@ -426,7 +426,7 @@
       "citations": [
         "docs/ACCEPTANCE-CRITERIA.md:23",
         "packages/axiomjs/src/store.ts:167-227",
-        "packages/axiomjs/src/reactive.ts:384-393",
+        "packages/axiomjs/src/reactive.ts:409-427",
         "packages/axiomjs/test/unit/store.test.ts:220-244"
       ],
       "tests": [
@@ -471,7 +471,7 @@
       "citations": [
         "docs/ACCEPTANCE-CRITERIA.md:31",
         "packages/axiomjs/src/devtools.ts:38-162",
-        "docs/GUIDE.md:379-412",
+        "docs/GUIDE.md:379-414",
         "packages/axiomjs/test/unit/store.test.ts:265-274",
         "tests/e2e/todo.spec.ts:99-105",
         "tests/e2e/admin.spec.ts:135-145"
@@ -818,13 +818,24 @@
         "docs/USE-CASES.md:16",
         "docs/ACCEPTANCE-CRITERIA.md:34",
         "packages/axiomjs/src/view.ts:372-399",
-        "packages/axiomjs/test/browser/instances.test.ts:8-28"
+        "packages/axiomjs/test/browser/instances.test.ts:8-28",
+        "packages/axiomjs/test/browser/components.test.ts:211-358"
       ],
       "tests": [
         {
           "file": "packages/axiomjs/test/browser/instances.test.ts",
           "name": "runs the same application in two hosts with isolated state, errors and cleanup",
           "fingerprint": "sha256:b5323a8697a8347b52c7ef442465acd20191aa32adb961daca586e00c548eade"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors > keeps every application updating when an error handler itself fails",
+          "fingerprint": "sha256:9d78c5f3d01f3ff61ab13da8d422d4db4b6be741da216f551a9e652871558d3f"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors > in one application",
+          "fingerprint": "sha256:aacf24ddb181d25157fdf1c594cd2ef5f155d9c6abcadadbfe750afe17c3539d"
         }
       ]
     },
@@ -851,7 +862,7 @@
       "qualifiedName": "::Axiom.Framework.DataBinding",
       "citations": [
         "docs/PRODUCT-REQUIREMENTS.md:27",
-        "packages/axiomjs/src/template.ts:119-292",
+        "packages/axiomjs/src/template.ts:119-294",
         "packages/axiomjs/src/bind.ts:14-128"
       ]
     },
@@ -862,9 +873,10 @@
       "citations": [
         "docs/ACCEPTANCE-CRITERIA.md:22",
         "packages/axiomjs/src/template.ts:36-38",
-        "packages/axiomjs/src/template.ts:119-175",
-        "packages/axiomjs/src/template.ts:300-326",
-        "packages/axiomjs/test/browser/binding.test.ts:310-394"
+        "packages/axiomjs/src/template.ts:119-177",
+        "packages/axiomjs/src/template.ts:302-328",
+        "packages/axiomjs/test/browser/binding.test.ts:310-394",
+        "packages/axiomjs/test/browser/binding.test.ts:396-411"
       ],
       "tests": [
         {
@@ -891,6 +903,11 @@
           "file": "packages/axiomjs/test/browser/binding.test.ts",
           "name": "safety > rejects unsafe or unsupported places with an explanation",
           "fingerprint": "sha256:72878d9df42c6308dd428a4442fd4c0c3205e5185760398af12c383668133ab1"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > rejects values in SVG scripts and styles, however deep",
+          "fingerprint": "sha256:0613577cf6192af0d6f8d64bffb4e4a49855edc613e7606f6dd87de2aa084892"
         }
       ]
     },
@@ -938,7 +955,7 @@
       "qualifiedName": "::Axiom.Framework.DataBinding.TwoWayAgreement",
       "citations": [
         "docs/ACCEPTANCE-CRITERIA.md:20",
-        "packages/axiomjs/src/template.ts:238-280",
+        "packages/axiomjs/src/template.ts:240-282",
         "packages/axiomjs/src/bind.ts:14-128",
         "packages/axiomjs/test/browser/binding.test.ts:100-171"
       ],
@@ -1022,7 +1039,15 @@
       "kind": "BusinessRule",
       "qualifiedName": "::Axiom.Framework.Diagnostics.OneInspectorAtATime",
       "citations": [
-        "packages/axiomjs/src/devtools.ts:130-133"
+        "packages/axiomjs/src/devtools.ts:130-133",
+        "packages/axiomjs/test/browser/components.test.ts:404-432"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "inspect > shows the component tree, local state and updates, until stopped",
+          "fingerprint": "sha256:a71d640600c521aa91ad574794a1c579ff4acf966f1305dd7fa83f916c7661c3"
+        }
       ]
     },
     "4b1ee5ff-0840-4d0d-ac62-e20cfb7c3b4c": {
@@ -1031,7 +1056,7 @@
       "qualifiedName": "::Axiom.Framework.Diagnostics.RecordingIsOptIn",
       "citations": [
         "packages/axiomjs/src/devtools.ts:9-83",
-        "docs/GUIDE.md:409",
+        "docs/GUIDE.md:411",
         "packages/axiomjs/test/unit/store.test.ts:265-296"
       ],
       "tests": [
@@ -1053,7 +1078,7 @@
       "qualifiedName": "::Axiom.Framework.Diagnostics.ReplayUsesACopy",
       "citations": [
         "packages/axiomjs/src/devtools.ts:71-104",
-        "docs/GUIDE.md:410",
+        "docs/GUIDE.md:412",
         "packages/axiomjs/test/unit/store.test.ts:276-296",
         "packages/axiomjs/test/unit/store.test.ts:317-330"
       ],
@@ -1253,7 +1278,7 @@
       "qualifiedName": "::Axiom.Framework.ReactiveCore.ChangesSettleTogether",
       "citations": [
         "packages/axiomjs/src/reactive.ts:1-8",
-        "packages/axiomjs/src/reactive.ts:310-342",
+        "packages/axiomjs/src/reactive.ts:313-358",
         "IMPLEMENTATION-REPORT.md:123",
         "packages/axiomjs/test/unit/reactivity.test.ts:181-190",
         "packages/axiomjs/test/browser/components.test.ts:81-90"
@@ -1322,10 +1347,12 @@
       "kind": "BusinessRule",
       "qualifiedName": "::Axiom.Framework.ReactiveCore.EffectCyclesAreBounded",
       "citations": [
-        "packages/axiomjs/src/reactive.ts:308-329",
+        "packages/axiomjs/src/reactive.ts:290-353",
         "packages/axiomjs/src/reactive.ts:159-167",
         "packages/axiomjs/test/unit/reactivity.test.ts:155-159",
-        "packages/axiomjs/test/unit/reactivity.test.ts:222-231"
+        "packages/axiomjs/test/unit/reactivity.test.ts:222-231",
+        "packages/axiomjs/test/browser/components.test.ts:313-357",
+        "docs/SCHEDULER-REDESIGN.md:13-22"
       ],
       "tests": [
         {
@@ -1337,6 +1364,11 @@
           "file": "packages/axiomjs/test/unit/reactivity.test.ts",
           "name": "effect > bounds self-triggering effects without affecting others",
           "fingerprint": "sha256:d108edd9b2865dfc53b442f8e7ca24260f428186df1624eeca2177b722862880"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors > in one application > keeps a view of a computed value current while an effect elsewhere is stopped, and afterwards",
+          "fingerprint": "sha256:f89edd270e8d1f7d7959d91f4c664eed61150a7d3f7eb87dd374934e55e5e959"
         }
       ]
     },
@@ -1345,17 +1377,29 @@
       "kind": "BusinessRule",
       "qualifiedName": "::Axiom.Framework.ReactiveCore.FailuresStayLocal",
       "citations": [
-        "packages/axiomjs/src/reactive.ts:384-393",
+        "packages/axiomjs/src/reactive.ts:409-427",
         "packages/axiomjs/src/view.ts:84-99",
-        "packages/axiomjs/src/template.ts:272-280",
-        "docs/GUIDE.md:381-382",
-        "packages/axiomjs/test/browser/components.test.ts:175-209"
+        "packages/axiomjs/src/template.ts:274-282",
+        "docs/GUIDE.md:381-383",
+        "packages/axiomjs/src/reactive.ts:399-425",
+        "packages/axiomjs/test/browser/components.test.ts:175-209",
+        "packages/axiomjs/test/browser/components.test.ts:211-358"
       ],
       "tests": [
         {
           "file": "packages/axiomjs/test/browser/components.test.ts",
           "name": "errors > isolates failures in setup, render, events, effects and cleanup",
           "fingerprint": "sha256:246fb2b0b3fe1268916b9dcf78dd0462ae08492e453cc2a4c6195f5feaa2f705"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors > keeps every application updating when an error handler itself fails",
+          "fingerprint": "sha256:9d78c5f3d01f3ff61ab13da8d422d4db4b6be741da216f551a9e652871558d3f"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors > in one application",
+          "fingerprint": "sha256:aacf24ddb181d25157fdf1c594cd2ef5f155d9c6abcadadbfe750afe17c3539d"
         }
       ]
     },
@@ -1403,8 +1447,8 @@
       "citations": [
         "packages/axiomjs/src/reactive.ts:1-8",
         "packages/axiomjs/src/reactive.ts:52-139",
-        "packages/axiomjs/src/reactive.ts:290-342",
-        "packages/axiomjs/src/reactive.ts:395-573",
+        "packages/axiomjs/src/reactive.ts:290-358",
+        "packages/axiomjs/src/reactive.ts:429-607",
         "IMPLEMENTATION-REPORT.md:122"
       ]
     },
@@ -1429,7 +1473,7 @@
       "kind": "Operation",
       "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Effect",
       "citations": [
-        "packages/axiomjs/src/reactive.ts:373-382"
+        "packages/axiomjs/src/reactive.ts:389-398"
       ]
     },
     "0eeec3db-371d-498e-8377-c05350c127d9": {
@@ -1437,7 +1481,7 @@
       "kind": "Operation",
       "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.OnCleanup",
       "citations": [
-        "packages/axiomjs/src/reactive.ts:363-371"
+        "packages/axiomjs/src/reactive.ts:379-387"
       ]
     },
     "3010e668-1623-4614-a74a-2bad30a18cda": {
@@ -1445,7 +1489,7 @@
       "kind": "Operation",
       "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Settled",
       "citations": [
-        "packages/axiomjs/src/reactive.ts:339-342"
+        "packages/axiomjs/src/reactive.ts:355-358"
       ]
     },
     "11defe5e-5250-4053-ab41-5c18e1dc502c": {
@@ -1453,7 +1497,7 @@
       "kind": "Operation",
       "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.State",
       "citations": [
-        "packages/axiomjs/src/reactive.ts:564-573"
+        "packages/axiomjs/src/reactive.ts:598-607"
       ]
     },
     "d4f6db33-240e-4227-87b7-0bd321b9062e": {
@@ -1512,7 +1556,7 @@
       "citations": [
         "packages/axiomjs/src/reactive.ts:127-137",
         "packages/axiomjs/test/unit/reactivity.test.ts:172-179",
-        "packages/axiomjs/test/browser/components.test.ts:217-222"
+        "packages/axiomjs/test/browser/components.test.ts:366-371"
       ],
       "tests": [
         {
@@ -1533,7 +1577,7 @@
       "qualifiedName": "::Axiom.Framework.ReactiveCore.ScriptUrlsAreBlocked",
       "citations": [
         "packages/axiomjs/src/template.ts:38",
-        "packages/axiomjs/src/template.ts:315-326",
+        "packages/axiomjs/src/template.ts:317-328",
         "packages/axiomjs/test/browser/binding.test.ts:326-367"
       ],
       "tests": [
@@ -1570,7 +1614,7 @@
       "kind": "Service",
       "qualifiedName": "::Axiom.Framework.ReactiveCore.Templates",
       "citations": [
-        "packages/axiomjs/src/template.ts:42-326",
+        "packages/axiomjs/src/template.ts:42-328",
         "IMPLEMENTATION-REPORT.md:120"
       ]
     },
@@ -1596,9 +1640,10 @@
       "qualifiedName": "::Axiom.Framework.ReactiveCore.TemplatesAreStaticMarkup",
       "citations": [
         "packages/axiomjs/src/template.ts:36",
-        "packages/axiomjs/src/template.ts:61-175",
+        "packages/axiomjs/src/template.ts:61-177",
         "packages/axiomjs/test/browser/binding.test.ts:311-324",
-        "packages/axiomjs/test/browser/binding.test.ts:369-394"
+        "packages/axiomjs/test/browser/binding.test.ts:369-394",
+        "packages/axiomjs/test/browser/binding.test.ts:396-411"
       ],
       "tests": [
         {
@@ -1615,6 +1660,11 @@
           "file": "packages/axiomjs/test/browser/binding.test.ts",
           "name": "safety > rejects unsafe or unsupported places with an explanation",
           "fingerprint": "sha256:72878d9df42c6308dd428a4442fd4c0c3205e5185760398af12c383668133ab1"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > rejects values in SVG scripts and styles, however deep",
+          "fingerprint": "sha256:0613577cf6192af0d6f8d64bffb4e4a49855edc613e7606f6dd87de2aa084892"
         }
       ]
     },
@@ -1662,7 +1712,8 @@
       "qualifiedName": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
       "citations": [
         "docs/ACCEPTANCE-CRITERIA.md:16",
-        "packages/axiomjs/src/reactive.ts:290-342",
+        "docs/REACTIVITY.md:37",
+        "packages/axiomjs/src/reactive.ts:290-358",
         "packages/axiomjs/test/unit/reactivity.test.ts:140-159",
         "packages/axiomjs/test/unit/reactivity.test.ts:181-190",
         "packages/axiomjs/test/unit/reactivity.test.ts:222-231"
@@ -1704,6 +1755,8 @@
       "kind": "BusinessRule",
       "qualifiedName": "::Axiom.Framework.Routing.GuardsDecideFirst",
       "citations": [
+        "docs/GUIDE.md:276",
+        "packages/axiomjs/src/router.ts:266-274",
         "packages/axiomjs/src/router.ts:187-246",
         "IMPLEMENTATION-REPORT.md:125",
         "packages/axiomjs/test/browser/router.test.ts:125-138",
@@ -1918,7 +1971,7 @@
         "docs/ACCEPTANCE-CRITERIA.md:17",
         "packages/axiomjs/src/store.ts:133-201",
         "packages/axiomjs/test/unit/store.test.ts:45-72",
-        "packages/axiomjs/test/browser/components.test.ts:225-253"
+        "packages/axiomjs/test/browser/components.test.ts:374-402"
       ],
       "tests": [
         {
@@ -2163,7 +2216,8 @@
       "qualifiedName": "::Axiom.Framework.StateManagement.UnusableSavedDataIsIgnored",
       "citations": [
         "packages/axiomjs/src/persist.ts:43-85",
-        "packages/axiomjs/test/unit/store.test.ts:375-406"
+        "packages/axiomjs/test/unit/store.test.ts:375-406",
+        "docs/GUIDE.md:238"
       ],
       "tests": [
         {

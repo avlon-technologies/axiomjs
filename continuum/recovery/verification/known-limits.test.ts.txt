@@ -1,0 +1,95 @@
+// Measures the known limits of the update loop. Every loop has its own cap, so reaching the cap means "no limit found".
+import { it } from "vitest";
+import { component, computed, each, effect, html, mount, onCleanup, resource, settled, state } from "axiomjs";
+import { render } from "../helpers";
+const engine = /Firefox/.test(navigator.userAgent) ? "firefox" : /Chrome/.test(navigator.userAgent) ? "chromium" : "webkit";
+const say = (name: string, value: object) => console.log(`LIMIT ${engine} | ${name} | ${JSON.stringify(value)}`);
+const CAP = 3000;
+const loop = (name: string, app: (again: () => void, own: { n: number }) => Parameters<typeof mount>[0], extra: { page?: boolean; handler?: boolean } = {}) => it(name, async () => {
+  const own = state({ n: 0 }); let runs = 0, errors = 0;
+  const again = () => { if (own.n && runs < CAP) { runs++; own.n++; } };
+  const onPage = (event: Event) => { event.preventDefault(); again(); };
+  if (extra.page) addEventListener("error", onPage);
+  const host = document.createElement("div");
+  const stop = mount(app(again, own), host, extra.page && !extra.handler ? {} : { onError: () => { errors++; if (extra.handler) again(); } });
+  await settled(); own.n++; await settled();
+  say(name, { runs, cap: CAP, limited: runs < CAP, errorsAtHandler: errors });
+  own.n = 0; stop(); await settled(); removeEventListener("error", onPage);
+});
+const keyed = (setup: () => void, own: { n: number }) => { const Child = component(() => (setup(), () => "")); return component(() => () => html`${each([own.n], (n) => n, () => Child())}`); };
+const failing = (own: { n: number }) => component(() => () => { if (own.n) throw new Error("again"); return ""; });
+loop("effect", (again) => component(() => (effect(again), () => "")));
+loop("onError", (_, own) => failing(own), { handler: true });
+loop("setup of a keyed child", (again, own) => keyed(again, own));
+loop("cleanup of a keyed child", (again, own) => keyed(() => onCleanup(again), own));
+loop("ref", (again, own) => component(() => () => html`${each([own.n], (n) => n, () => html`<i ref=${(e: Element | null) => void (e && again())}></i>`)}`));
+loop("page error listener", (_, own) => failing(own), { page: true });
+loop("onError and page error listener", (_, own) => failing(own), { page: true, handler: true });
+it("growth", async () => {
+  const s = state({ n: 0 }); let runs = 0; const cap = 200_000;
+  const a = render(component(() => { const nest = () => effect(() => { if (s.n && runs < cap) { runs++; nest(); nest(); } }); nest(); return () => ""; }));
+  await settled(); s.n++; await settled(); say("each effect creates two", { runs, cap, limited: runs < cap, errors: a.errors.length });
+  const l = state({ on: false, items: [0] }); let made = 0; const most = 20_000;
+  const Entry = component(() => { if (l.on && made < most) { made++; l.items.push(l.items.length, l.items.length + 1); } return () => ""; });
+  const b = render(component(() => () => html`${l.on ? each(l.items, (x) => x, () => Entry()) : ""}`));
+  l.on = true; await settled(); say("each list entry adds two", { made, cap: most, limited: made < most, errors: b.errors.length });
+});
+it("separate updates", async () => {
+  const s = state({ n: 0 }); let timer = 0; let runs = 0; const cap = 5000;
+  render(component(() => { effect(() => { if (s.n && runs < cap) { runs++; void Promise.resolve().then(() => s.n++); } }); return () => ""; }));
+  setTimeout(() => { timer = runs; }, 0); s.n++; await new Promise((r) => setTimeout(r, 500)); say("effect through a resolved promise", { runs, cap, runsBeforeA0msTimer: timer });
+  const t = state({ n: 0 }); let loads = 0;
+  render(component(() => { const r = resource(async () => { void t.n; loads++; return loads; }); effect(() => { if (r.data && t.n && loads < cap) t.n++; }); return () => ""; }));
+  await settled(); t.n++; await new Promise((r) => setTimeout(r, 1000)); say("effect through a resource", { loads, cap });
+});
+it("other applications", async () => {
+  const s = state({ n: 0, bad: false }); let calls = 0; const page: string[] = []; const own: string[] = [];
+  const onPage = (e: ErrorEvent) => { e.preventDefault(); page.push(e.message); }; addEventListener("error", onPage);
+  const stop = mount(failing(s), document.createElement("div"), { onError: () => { if (++calls < CAP) s.n++; if (calls === 100) s.bad = true; } });
+  const stopB = mount(component(() => () => { if (s.bad) throw new Error("mine"); return ""; }), document.createElement("div"), { onError: (e) => own.push(e.message) });
+  await settled(); s.n++; await settled();
+  say("error of another application after an onError loop", { handlerCalls: calls, reachedItsOwnHandler: own.some((m) => m.includes("mine")), reachedThePage: page.some((m) => m.includes("mine")) });
+  stop(); stopB(); removeEventListener("error", onPage);
+});
+it("recovery", async () => {
+  const s = state({ n: 0 }); const seen: number[] = [];
+  render(component(() => { effect(() => { if (s.n && s.n < CAP) s.n++; }); return () => ""; }));
+  const d = computed(() => s.n); const copy = state({ v: 0 });
+  const view = render(component(() => { effect(() => { copy.v = d.value; seen.push(copy.v); }); return () => html`${d.value}`; }));
+  s.n++; await settled(); const at = { state: s.n, view: view.text(), effect: seen.at(-1) };
+  s.n = 6000; await settled(); s.n = 7000; await settled();
+  say("readers of a computed value after another effect is stopped", { whenStopped: at, later: { state: s.n, view: view.text(), effect: seen.at(-1) } });
+});
+it("effect stopped together with a loop", async () => {
+  const s = state({ n: 0 }), copy = state({ v: 0 });
+  const other = render(component(() => { const d = computed(() => s.n); effect(() => { copy.v = d.value; }); return () => html`${copy.v}`; }));
+  const a = render(component(() => { effect(() => { if (s.n && s.n < CAP) s.n++; }); effect(() => { if (s.n > 95 && s.n < CAP) s.n++; }); return () => ""; }));
+  s.n++; await settled(); const at = { state: s.n, copied: copy.v };
+  s.n = 6000; await settled(); s.n = 7000; await settled();
+  say("effect that copies a computed value, pending when loops are stopped", { whenStopped: at, later: { state: s.n, copied: copy.v }, reportedThere: other.errors.length, reportedAtLoops: a.errors.length });
+});
+it("effect stopped before its first run", async () => {
+  const s = state({ n: 0 }); const ran: string[] = [];
+  const Child = component((p: { id: number }) => { effect(() => { ran.push(`${p.id}:${s.n}`); }); return () => html`${p.id}`; });
+  const b = render(component(() => () => html`${each([Math.min(s.n, CAP)], (n) => n, (n) => Child({ id: n }))}`));
+  render(component(() => { effect(() => { if (s.n && s.n < CAP) s.n++; }); return () => ""; }));
+  s.n++; await settled(); const shown = b.text(); const own = () => ran.filter((r) => r.startsWith(`${shown}:`)).length; const first = own();
+  const other = state({ x: 0 }); other.x++; await settled();
+  say("effect of a new child that reads plain state, stopped before its first run", { shown, stateWhenStopped: s.n, runsOfItsEffect: first, runsLater: own(), reportedThere: b.errors.length });
+  const t = state({ n: 0, go: 0 }); const seen: number[] = [];
+  const Kid = component(() => { effect(() => { seen.push(t.go); }); return () => ""; });
+  const c = render(component(() => () => html`${each([t.n], (n) => n, () => Kid())}`));
+  render(component(() => { effect(() => { if (t.n && t.n < CAP) t.n++; }); return () => ""; }));
+  t.n++; await settled(); const before = seen.length; t.go = 7; await settled(); t.go = 8; await settled();
+  say("the same, after two later changes of the plain state it reads", { runsBefore: before, runsAfter: seen.length, sawLaterValue: seen.includes(7) || seen.includes(8), reportedThere: c.errors.length });
+});
+it("effect restarted by the report of its stop", async () => {
+  const s = state({ n: 0 }); let runs = 0, calls = 0; const cap = 50_000;
+  const stop = mount(component(() => { effect(() => { if (s.n && runs < cap) { runs++; s.n++; } }); return () => ""; }), document.createElement("div"), { onError: () => { calls++; s.n++; } });
+  await settled(); s.n++; await settled(); say("effect that onError starts again when it is stopped", { runs, cap, handlerCalls: calls }); stop();
+});
+it("timer during a resource loop", async () => {
+  const t = state({ n: 0 }); let loads = 0, timer = -1; const cap = 5000;
+  render(component(() => { const r = resource(async () => { void t.n; loads++; return loads; }); effect(() => { if (r.data && t.n && loads < cap) t.n++; }); return () => ""; }));
+  await settled(); setTimeout(() => { timer = loads; }, 0); t.n++; await new Promise((r) => setTimeout(r, 1500)); say("timer during the loop through a resource", { loads, cap, loadsBeforeA0msTimer: timer });
+});

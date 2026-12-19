@@ -1,7 +1,7 @@
 {
   "continuum-recovery-observations": "continuum-recovery-observations/1",
   "note": "Facts established by inspecting the repository, recorded INDEPENDENTLY of the modelled counts. An observation is what the repository contains; it is never an architectural declaration.",
-  "narrative": "Established by one reader who read all framework source, the specifications and most of the tests, and ran the project's checks at the recorded revision. No parallel workers were used.",
+  "narrative": "Established by one reader who read all framework source, most of the tests and the specifications, except those of the example applications under docs/examples, which were read in part. The project's checks were run at the recorded revision. Corrected after independent reviews, whose reports are in verification/.",
   "observations": [
     {
       "id": "O-001",
@@ -25,7 +25,7 @@
     },
     {
       "id": "O-006",
-      "observation": "The framework, examples, tests and package manifests are the same as at 2f2adfa. GitHub Actions ran every check of npm run verify at 4547227, from which the recorded revision differs only under continuum/, and all passed (run 50458576379): 63 unit, 198 browser and 84 end-to-end tests, type checks, 26 documentation examples and the size check, with the core at 8,250 bytes. That run started from a fresh checkout with npm ci, on Ubuntu with Node.js 24."
+      "observation": "Every check of npm run verify passed in a fresh clone of the recorded revision after npm ci, on Windows 11 with Node.js 24 and browsers already installed: 63 unit, 225 browser and 84 end-to-end runs, type checks, 26 documentation examples and the size check, with the core at 8,418 bytes. The results are in verification/checks.txt, which also gives the totals of the runs, and verification/junit.xml, where the runs of one test in several browsers are one case. GitHub Actions ran the same checks at this revision and passed (run 50465134834)."
     },
     {
       "id": "O-007",

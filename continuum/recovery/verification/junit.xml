@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite name="one-way bindings"><testcase name="renders nullish, boolean, empty and numeric values consistently" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="one-way bindings"><testcase name="distinguishes attributes, boolean attributes and properties" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="one-way bindings"><testcase name="changes only the affected nodes" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="one-way bindings"><testcase name="switches between text, templates, components and nodes" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="one-way bindings"><testcase name="works inside tables, and svg attributes" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="events"><testcase name="calls the current handler once, with the native event" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="events"><testcase name="stops after removal" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="two-way bindings"><testcase name="connects text, textarea, checkbox, select, multiple select, radio and number" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="two-way bindings"><testcase name="selects the bound option when options arrive later" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="two-way bindings"><testcase name="dispatches store actions through explicit functions, and reverts rejected edits" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="two-way bindings"><testcase name="keeps the caret when the application adjusts the text" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="two-way bindings"><testcase name="accepts a final input event that follows the end of composition" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="two-way bindings"><testcase name="does not write during composition" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="keyed lists"><testcase name="reorders, inserts and removes while keeping identity, text and focus" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="keyed lists"><testcase name="keeps focus when the focused item itself moves" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="keyed lists"><testcase name="updates one item without rendering the others" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="keyed lists"><testcase name="keeps local component state with its key" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="keyed lists"><testcase name="reports duplicate keys and keeps the previous list" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="keyed lists"><testcase name="matches a model under random edits" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="keeps hostile text and attributes inert" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="does not trust data that imitates a template" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks the URL &#34;javascript:alert(1)&#34;" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks the URL &#34; JaVa\tScript:alert(1)&#34;" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks the URL &#34;\u0001javascript:alert(1)&#34;" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks the URL &#34;vbscript:x&#34;" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks the URL &#34;data:text/html,&#60;script&#62;1&#60;/script&#62;&#34;" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks script URLs in the animation attribute values" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks script URLs in the animation attribute from" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks script URLs in the animation attribute to" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="blocks script URLs in the animation attribute by" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="examines every entry of a list of animation values" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="allows ordinary URLs, and data URLs for images" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="rejects unsafe or unsupported places with an explanation" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="rejects values in SVG scripts and styles, however deep" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="safety"><testcase name="parses quotes, comparison signs and unquoted attributes correctly" file="packages/axiomjs/test/browser/binding.test.ts"></testcase></testsuite>
+<testsuite name="composition"><testcase name="keeps independent state, reacts to inputs and reports output" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="composition"><testcase name="sets up once, and inputs are read-only" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="composition"><testcase name="renders children, nothing, text and several nodes without wrappers" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="composition"><testcase name="only re-renders components that read what changed" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="lifecycle"><testcase name="runs effects after mounting, with the DOM available" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="lifecycle"><testcase name="cleans up once on removal, and starts fresh when shown again" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="lifecycle"><testcase name="does not run a child whose parent removes it in the same update" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="lifecycle"><testcase name="unmounts one root without affecting another" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="lifecycle"><testcase name="can mount again after disposal, but not twice" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="lifecycle"><testcase name="explains invalid mounts" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="lifecycle"><testcase name="mounts in a shadow root" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="errors"><testcase name="isolates failures in setup, render, events, effects and cleanup" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="errors"><testcase name="keeps every application updating when an error handler itself fails" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="errors"><testsuite name="in one application"><testcase name="contains a thrown value that cannot become text" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite></testsuite>
+<testsuite name="errors"><testsuite name="in one application"><testcase name="contains such a value from the error handler" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite></testsuite>
+<testsuite name="errors"><testsuite name="in one application"><testcase name="contains a list whose elements something else removed" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite></testsuite>
+<testsuite name="errors"><testsuite name="in one application"><testcase name="survives a page whose own error reporting fails" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite></testsuite>
+<testsuite name="errors"><testsuite name="in one application"><testcase name="keeps a view of a computed value current while an effect elsewhere is stopped, and afterwards" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite></testsuite>
+<testsuite name="errors"><testsuite name="in one application"><testcase name="stops an error handler that keeps causing the error of a view" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite></testsuite>
+<testsuite name="errors"><testsuite name="in one application"><testcase name="stops an error handler that keeps causing the error of a effect" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite></testsuite>
+<testsuite name="errors"><testcase name="explains lifecycle mistakes" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="errors"><testcase name="rejects state changes while rendering" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="shared state"><testcase name="updates every reader of a store, together with local state" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testsuite name="inspect"><testcase name="shows the component tree, local state and updates, until stopped" file="packages/axiomjs/test/browser/components.test.ts"></testcase></testsuite>
+<testcase name="is usable by keyboard, with accessible error messages" file="packages/axiomjs/test/browser/forms.test.ts"></testcase>
+<testcase name="shows a message after leaving a field" file="packages/axiomjs/test/browser/forms.test.ts"></testcase>
+<testcase name="does not lose a click to a message that appears when the field is left" file="packages/axiomjs/test/browser/forms.test.ts"></testcase>
+<testcase name="aborts a pending resource when its component is removed" file="packages/axiomjs/test/browser/forms.test.ts"></testcase>
+<testcase name="runs the same application in two hosts with isolated state, errors and cleanup" file="packages/axiomjs/test/browser/instances.test.ts"></testcase>
+<testsuite name="matching"><testcase name="renders deep links, decodes parameters and follows back and forward" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="matching"><testcase name="prefers specific routes regardless of order, and handles unknown and malformed paths" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="matching"><testcase name="explains invalid route tables" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="nested routes"><testcase name="keeps layouts and cleans up the child that was left" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="guards"><testcase name="allows, denies and redirects" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="guards"><testcase name="ignores a late answer for an abandoned navigation" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="guards"><testcase name="restores the address after a denied back" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="guards"><testcase name="restores the address after a denied back over jumps within the page" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="guards"><testcase name="shows not-found when the first page is denied, and treats a failing guard as a denial" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="guards"><testcase name="stops redirect loops" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testsuite name="links"><testcase name="handles ordinary internal links only, and stops with the outlet" file="packages/axiomjs/test/browser/router.test.ts"></testcase></testsuite>
+<testcase name="adds trimmed titles, and ignores blank titles and known IDs" file="examples/todo/test/todos.test.ts"></testcase>
+<testcase name="toggles and removes by ID" file="examples/todo/test/todos.test.ts"></testcase>
+<testcase name="creates independent stores" file="examples/todo/test/todos.test.ts"></testcase>
+<testsuite name="resource"><testcase name="goes from pending to data, and recovers from an error" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="resource"><testcase name="reloads when inputs change and ignores stale results" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="resource"><testcase name="keeps data while reloading, and clears it on error" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="resource"><testcase name="cancels without an error" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="resource"><testcase name="debounces changes but not the first load or reload, and disposal cancels" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="http"><testcase name="sends method, query, headers and JSON" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="http"><testcase name="handles no content and text" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="http"><testcase name="distinguishes network, status, decoding and parsing failures" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="http"><testcase name="reports cancellation as AbortError, not as a failure" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="http"><testcase name="intercepts, and never repeats a request" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="blocks invalid submission and shows messages" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="shows pending, prevents duplicates, then succeeds" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="maps server messages, keeps values, and clears a message when its field changes" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="exposes other failures and allows a retry" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="tracks touched and dirty, and reset clears everything" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="supports each validation time" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="ignores a late asynchronous validation result" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="runs asynchronous validation before submitting" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="form"><testcase name="ignores the outcome after its owner is gone" file="packages/axiomjs/test/unit/async.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="is deeply reactive for objects and arrays" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="copies its initial value, so instances are independent" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="tracks added and deleted properties, and large dictionaries" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="ignores assignments that change nothing" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="keeps the identity of reactive items" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="rejects unsupported values with an explanation" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="keeps class instances by reference" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="does not let untrusted keys replace the prototype" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="state"><testcase name="does not subscribe an effect to an array it only changes" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="computed"><testcase name="is consistent immediately, cached and read-only" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="computed"><testcase name="drops inactive branches" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="computed"><testcase name="has no glitches in a diamond, and stops at unchanged results" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="computed"><testcase name="reports cycles instead of hanging" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="computed"><testcase name="recovers after an error" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="computed"><testcase name="rejects writes and creation of state" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="effect"><testcase name="groups synchronous changes into one run" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="effect"><testcase name="cleans up before each run and when stopped, once" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="effect"><testcase name="stops nested effects with their parent" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="effect"><testcase name="bounds self-triggering effects without affecting others" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="effect"><testcase name="isolates errors and recovers on the next change" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testsuite name="effect"><testcase name="requires an owner for onCleanup" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase></testsuite>
+<testcase name="agrees with a plain model under random dependency changes" file="packages/axiomjs/test/unit/reactivity.test.ts"></testcase>
+<testsuite name="transitions"><testcase name="commits named actions and reuses unchanged parts" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="prevents direct and nested mutation" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="leaves state unchanged when an action fails" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="does not adopt or change payload objects" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="rejects async actions, nested actions, undeclared state and special objects" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="deeply freezes shallowly frozen payloads" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="validates with check before committing" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="isolates instances" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="ignores the event when used as a handler" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="publishes one coherent result to effects and computeds" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="transitions"><testcase name="restores a snapshot as an observable transition" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="observe"><testcase name="reports outcomes, isolates failures, and stops" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="history"><testcase name="hides redacted values but can still restore them" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="history"><testcase name="is bounded, and replays in isolation without side effects" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="history"><testcase name="restores earlier states, stops and clears" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="history"><testcase name="identifies actions that cannot be replayed" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="persist"><testcase name="saves only included state and restores it" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="persist"><testcase name="handles corrupt, incompatible, migrated and unavailable storage" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testsuite name="persist"><testcase name="reports failed writes without breaking actions" file="packages/axiomjs/test/unit/store.test.ts"></testcase></testsuite>
+<testcase name="keeps the layout while navigating between summary and list" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="redirects editing without permission, while the service refuses independently" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="validates, saves once, and updates the list and summary" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="keeps edits after server validation and server failure" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="resets, and a late response does not touch a page that was left" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="applies the current permission to deep links, back and forward" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="recovers from a failed list" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="explains state changes without exposing the token" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="works with the keyboard, and has no detectable accessibility problems" file="tests/e2e/admin.spec.ts"></testcase>
+<testcase name="searches, and reflects the query in the URL" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="fills the cart across pages, and follows back and forward" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="opens and refreshes deep links, unknown products and unknown pages" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="shows the latest search when an older response arrives last" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="sends one request for quick typing" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="offers a retry after a failure" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="ignores a detail request that was left pending" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="leaves modified clicks to the browser" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="works with the keyboard, and has no detectable accessibility problems" file="tests/e2e/catalog.spec.ts"></testcase>
+<testcase name="independent counters with derived values" file="tests/e2e/counter.spec.ts"></testcase>
+<testcase name="keyboard use keeps focus" file="tests/e2e/counter.spec.ts"></testcase>
+<testcase name="has no detectable accessibility problems" file="tests/e2e/counter.spec.ts"></testcase>
+<testcase name="adds, completes, filters and removes tasks, with a history of actions" file="tests/e2e/todo.spec.ts"></testcase>
+<testcase name="rejects blank titles" file="tests/e2e/todo.spec.ts"></testcase>
+<testcase name="keeps list elements while filtering" file="tests/e2e/todo.spec.ts"></testcase>
+<testcase name="restores persisted tasks after a reload, and survives corrupt data" file="tests/e2e/todo.spec.ts"></testcase>
+<testcase name="shows hostile titles as text" file="tests/e2e/todo.spec.ts"></testcase>
+<testcase name="works with the keyboard alone" file="tests/e2e/todo.spec.ts"></testcase>
+<testcase name="has no detectable accessibility problems, and loads devtools only on request" file="tests/e2e/todo.spec.ts"></testcase>
+</testsuites>

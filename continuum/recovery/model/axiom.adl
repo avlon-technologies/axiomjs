@@ -31,7 +31,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
         desc "AC01: from a clean checkout, the documented install, run, test and build commands produce a working reference application without undocumented prerequisites."
       }
       requirement TypedMistakesAreReported #6d070f60-46e9-438d-a8b2-5fadc958956b {
-        desc "AC02: invalid component inputs and action payloads are compile-time errors, and valid examples type-check."
+        desc "AC02: invalid component inputs and action payloads produce useful compile-time errors, and valid examples type-check."
       }
     }
     capability ComponentComposition #65674ca5-35a0-4b8d-b256-ef2560939ded {
@@ -103,7 +103,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
     capability ApplicationDiagnostics #143f5aa2-438b-4b22-aa74-08951ecacf92 {
       desc "P09: inspect and explain state transitions and application behaviour."
       requirement ObservableActions #806b9a92-4525-4da9-8699-62db9e7d4cd7 {
-        desc "AC13: an observer sees a named action and its failure and can unsubscribe; errors identify the failing operation."
+        desc "AC13: an observer sees a named action and its failure, can inspect state and can unsubscribe; useful errors identify the failing operation."
       }
       requirement SeparableTools #384e6358-1483-48c3-8545-c37d2026db15 {
         desc "AC21: a documented diagnostic workflow exposes state and action outcomes, supports redaction and teardown, and is absent from a production build that does not use it."
@@ -139,7 +139,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
         statement "State cannot be changed, and state, computed values and effects cannot be created, while rendering, computing or inside a store action."
       }
       business-rule EffectCyclesAreBounded #4826f56f-6c2e-44b3-ab45-0171bb71bcaa {
-        statement "A flush runs at most 100 consecutive rounds of effects; effects still pending are then stopped for that flush and reported. A computed value that depends on itself is an error."
+        statement "A flush runs at most 100 consecutive rounds of effects; every effect still pending is then stopped and reported, also one that only waited, and the count starts again. A stopped effect may not run again if it reads a computed value or had not run yet. An error handler that changes what a stopped effect reads starts it again in the same flush, until the limit on error handlers ends that. After 100 rounds of one flush in which error handlers ran, further errors of that flush, from any application in the page, are reported globally. Nothing else is limited: not updates caused by the setup or cleanup of a child, a ref or a listener for the page's error event, not the amount of work in a round, and not loops whose steps are separate updates, such as through a promise. A computed value that depends on itself is an error."
       }
       business-rule SetupRunsOnce #baa17a06-8d01-41c7-924c-686320d1bb0c {
         statement "A component's setup runs once per mounted instance; only its render function runs again, when a value it read changes. Inputs are read-only to the component and follow the parent."
@@ -148,13 +148,13 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
         statement "A list entry keeps its elements and local state for as long as its key stays in the list. A duplicate key is reported and the previous list stays."
       }
       business-rule FailuresStayLocal #239bb827-4ca5-4fbf-999d-60eda2ce3974 {
-        statement "A failure in setup, render, an event handler, an effect, a binding or cleanup is reported to the error handler of the application it belongs to, or else globally, and does not stop the others. A failed update keeps the previous content."
+        statement "A failure in setup, render, an event handler, an effect, a binding or cleanup is reported to the error handler of the application it belongs to, or else globally, and does not stop the others, except as EffectCyclesAreBounded says. If that handler itself throws, its error is reported globally. Whatever else escapes while one view, list or effect updates is reported too, and the update goes on with the rest, even if the page's own error reporting throws. A failed render keeps the previous content; a list whose elements something outside the framework removed may stay incomplete."
       }
       business-rule OneApplicationPerHost #8333ec72-ee45-4b2e-9abc-fd9454144ecf {
         statement "An element hosts at most one mounted application; mounting again requires disposing of the first."
       }
       business-rule TemplatesAreStaticMarkup #b5f11ea3-8a21-4a03-96f2-212e7e3d76e3 {
-        statement "Only the static parts of a template are parsed as HTML. Values become text, attributes, properties, listeners or bindings. Event-handler attributes, innerHTML, outerHTML and srcdoc cannot be set from a value, and values in script, style, comments, tag names and attribute names are refused. There is no raw HTML escape hatch."
+        statement "Only the static parts of a template are parsed as HTML. Values become text, attributes, properties, listeners or bindings. Event-handler attributes, innerHTML, outerHTML and srcdoc cannot be set from a value, and values in comments, tag names, attribute names and the content of script and style elements, in HTML or SVG, are refused, as is any attribute or property of a script. The text properties of a style element, such as textContent, can be bound. There is no raw HTML escape hatch."
       }
       business-rule ScriptUrlsAreBlocked #ecf0d4f9-fcf7-4623-8014-85c047a4b9a3 {
         statement "A javascript, vbscript or data URL in href, xlink:href, src, action, formaction, data, values, from, to or by, the last four being how SVG animations set one, is refused and the attribute is removed; data URLs for images, audio, video and captions are allowed on media elements. Other attribute names are not examined."
@@ -166,7 +166,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
       service Reactivity #19185e9e-e131-47cb-b4ec-529ea68c0422 {
         desc "The single reactive foundation: tracks reads automatically, derives values, and schedules views and effects. Local state is deeply reactive through proxies over a copy of the initial plain data. One scheduler and one diagnostics hook are shared by every application that uses the same loaded copy of the module."
         realizes: ::Axiom.Framework.ReactiveState
-        satisfies: ::Axiom.Framework.ReactiveState.AutomaticDependencies, ::Axiom.Framework.ReactiveState.ConsistentUpdates, ::Axiom.Framework.ComponentComposition.CleanLifecycle
+        satisfies: ::Axiom.Framework.ReactiveState.AutomaticDependencies, ::Axiom.Framework.ComponentComposition.CleanLifecycle
         applies: ChangesSettleTogether, RenderingIsPure, EffectCyclesAreBounded, FailuresStayLocal
         deployedAs: ::Axiom.AxiomjsPackage
         api ReactivityApi #e8bfb539-decd-4d55-8889-f689f08147ad {
@@ -180,7 +180,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
       service Rendering #d4f6db33-240e-4227-87b7-0bd321b9062e {
         desc "Mounts components and owns their lifetime, conditional views and keyed lists. Each component instance and each list entry is one reaction that updates its own DOM directly; there is no virtual DOM. The documented reason is less memory than a subscription per binding and no memoization for developers."
         realizes: ::Axiom.Framework.ComponentComposition
-        satisfies: ::Axiom.Framework.ComponentComposition.IndependentComposition, ::Axiom.Framework.ComponentComposition.CleanLifecycle, ::Axiom.Framework.ComponentComposition.IndependentApplications, ::Axiom.Framework.DataBinding.StableIdentity, ::Axiom.Framework.ApplicationDevelopment.TypedMistakesAreReported, ::Axiom.Framework.CompactDelivery.AccessibleInteraction
+        satisfies: ::Axiom.Framework.ComponentComposition.IndependentComposition, ::Axiom.Framework.ComponentComposition.CleanLifecycle, ::Axiom.Framework.DataBinding.StableIdentity, ::Axiom.Framework.ApplicationDevelopment.TypedMistakesAreReported, ::Axiom.Framework.CompactDelivery.AccessibleInteraction
         applies: SetupRunsOnce, KeysCarryIdentity, FailuresStayLocal, OneApplicationPerHost
         dependsOn: Reactivity
         deployedAs: ::Axiom.AxiomjsPackage
@@ -246,7 +246,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
         statement "Nothing is saved unless an application asks for it, and then only the properties it lists, after each committed action that changed one of them."
       }
       business-rule UnusableSavedDataIsIgnored #3bb368ec-0bcb-4807-94fc-feb23591ae6b {
-        statement "Saved data that is corrupt, has another version without a migration, has the wrong shape or fails validation is ignored and the store keeps its state. A failed write is reported and does not fail the action."
+        statement "Saved data that is corrupt, has another version without a migration, lacks a listed property, holds one of another top-level type or fails the application's validation is ignored and the store keeps its state. Only the top level is compared, and null matches any type; the contents of lists and objects are checked only by the validation the application supplies. A failed write is reported and does not fail the action."
       }
 
       service Store #85b111d8-2d1b-44fe-9cfc-8b9c21428dc5 {
@@ -284,7 +284,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
       desc "The mapping between URLs and views, over the browser's own history and ordinary links."
 
       business-rule GuardsDecideFirst #f9d6b61d-4897-41ab-bf17-ba6f53432445 {
-        statement "The URL and the view change only after every guard on the route has allowed it. A guard allows, denies or redirects; one that throws counts as a denial and is reported. A denied first page shows the not-found route."
+        statement "The view changes only after every guard on the route has allowed it. So does the URL when the application navigates or a link is handled; on back, forward, a jump within the page and the first load the browser has changed it before the guards run, and the router returns to the earlier entry when one denies such a step, except on the first load. A guard allows, denies or redirects; one that throws counts as a denial and is reported. A denied first page shows the top-level wildcard route, or nothing if there is none."
       }
       business-rule LatestNavigationWins #004b361e-2a95-4c54-a292-6dd577c85e6d {
         statement "A newer navigation makes a pending guard answer irrelevant."
@@ -293,7 +293,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
         statement "Fixed segments win over parameters, which win over the wildcard, whatever the declaration order. Two routes for the same URLs, or a route without a view, children or redirect, are an error when the router is created."
       }
       business-rule NativeLinksAreKept #35604867-77c4-4575-b88d-afcac9be6053 {
-        statement "Only a plain primary click on a link to a matching route is handled. Modified clicks, new tabs, downloads, other origins, paths outside the base, unmatched paths and in-page anchors are left to the browser."
+        statement "Only a plain primary click on a link to a route that does not end in a wildcard is handled. Modified clicks, new tabs, downloads, other origins, paths outside the base, paths that match no route or only a wildcard, and in-page anchors are left to the browser."
       }
       business-rule GuardsDoNotProtectData #7154ae0b-d7a4-469d-801f-d52f856e58f7 {
         statement "A guard guides the user and is not a security boundary: the service that holds the data must authorize every request itself."
@@ -348,7 +348,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
         statement "The client sends each request once. Repeating it is an explicit act of the application."
       }
       business-rule FailuresAreDistinguished #8e22bb13-ab57-47c1-b0f2-5fa722de9648 {
-        statement "A failed request is a network, status or decode error; cancellation is the platform's abort error instead. The error's message and enumerable properties leave out the query string, headers and bodies."
+        statement "A request that fails in transport, by status, or while its body is decoded or parsed is a network, status or decode error; cancellation is the platform's abort error instead. An exception from the application's own request or response hook or header function is passed on as it is. The error's message and enumerable properties leave out the query string, headers and bodies; the cause of a decode error may quote part of the body."
       }
 
       service Resources #b5eb66d6-4824-4774-8116-ee378c89827a {
@@ -401,7 +401,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
         }
       }
       service Inspector #1fd2da6a-705e-4602-8815-b336ef4d3099 {
-        desc "Shows the mounted component tree with inputs and local state, and the recent changes and renders by name only."
+        desc "Shows the mounted component tree with inputs and local state, and the recent changes and renders by name only. Inputs and state are shown as they are, without redaction."
         realizes: ::Axiom.Framework.ApplicationDiagnostics
         satisfies: ::Axiom.Framework.ApplicationDiagnostics.SeparableTools
         applies: RecordingIsOptIn, OneInspectorAtATime
@@ -489,7 +489,7 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
   deployable AdminDashboardSite #b6edc640-9069-47b9-a6a0-7735dd7ef1f0 { desc "Static files of the admin dashboard. Deep links need a host that answers unknown paths with index.html." }
 
   environment LocalDevelopment #efec0028-a92d-49cf-9106-b226830f6517 {
-    desc "A developer's machine: each reference application has its own development and preview server on a fixed local port. The end-to-end tests use the preview servers. No hosted environment is defined in the repository."
+    desc "A developer's machine: each reference application has its own development and preview server on a fixed local port. The end-to-end tests use the preview servers. No hosted environment is defined in the repository. The GitHub Actions workflow that runs the same checks is development tooling and is left out of the model by choice."
   }
 
   test TypeChecks #af4f81dc-be15-4288-9a32-25d3b925951b {
@@ -497,11 +497,11 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
     verifies: ::Axiom.Framework.ApplicationDevelopment.TypedMistakesAreReported
   }
   test ReactivitySuite #72955c28-507f-4c4a-9443-0eed2a6aee7a {
-    desc "Unit tests in Node.js of state, computed values and effects, including random dependency changes against a plain model."
-    verifies: ::Axiom.Framework.ReactiveState.AutomaticDependencies, ::Axiom.Framework.ReactiveState.ConsistentUpdates
+    desc "Unit tests in Node.js of state, computed values and effects, including random dependency changes against a plain model. Of AC06 they show grouped updates, and the limits on computed values and effects that depend on themselves; they do not try other endless updates."
+    verifies: ::Axiom.Framework.ReactiveState.AutomaticDependencies
   }
   test StoreSuite #25b570e7-4aa0-4814-a8b6-91e4f4bc4314 {
-    desc "Unit tests in Node.js of transitions, observation, history and persistence, with in-memory storage."
+    desc "Unit tests in Node.js of transitions, observation, history and persistence, with in-memory storage. They include redaction and stopping of the history, but not that a production build leaves the tools out."
     verifies: ::Axiom.Framework.SharedState.AtomicTransitions, ::Axiom.Framework.SharedState.IsolatedStores, ::Axiom.Framework.SharedState.CompatiblePersistence, ::Axiom.Framework.SharedState.NamedActionsOnly, ::Axiom.Framework.ApplicationDiagnostics.ObservableActions, ::Axiom.Framework.ApplicationDiagnostics.SafeReplay
   }
   test AsyncSuite #3ed0d3bd-27a9-4e97-a723-e3056092f061 {
@@ -509,11 +509,11 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
     verifies: ::Axiom.Framework.AsynchronousData.NoStaleData, ::Axiom.Framework.FormHandling.PredictableSubmission
   }
   test ComponentSuite #696569e2-ae25-4e4b-bbbd-01f642e570bd {
-    desc "Browser tests of composition, lifecycle, errors, store readers and the inspector."
+    desc "Browser tests of composition, lifecycle, errors (including, while another application is mounted, an error handler that fails, a thrown value without text, a list changed from outside, failing error reporting of the page, an error handler that keeps causing errors, and a view that only reads what a stopped effect changed), store readers and the inspector, with its teardown. Of named actions they show that every reader updates, not that other changes are prevented."
     verifies: ::Axiom.Framework.ComponentComposition.IndependentComposition, ::Axiom.Framework.ComponentComposition.CleanLifecycle, ::Axiom.Framework.SharedState.NamedActionsOnly
   }
   test BindingSuite #2976b18c-76e9-4545-8847-9c47e8662ddf {
-    desc "Browser tests of bindings, keyed lists and hostile values. Composition is simulated with events, not a physical input method; the blocked URLs are tried on href, action, src and the SVG animation attributes."
+    desc "Browser tests of bindings, keyed lists and hostile values. Composition is simulated with events, not a physical input method; the blocked URLs are tried on href, action, src and the SVG animation attributes, and values in script and style in HTML and SVG. Of accessible interaction they cover focus, selection and composition, not the counter and todo flows."
     verifies: ::Axiom.Framework.DataBinding.TwoWayAgreement, ::Axiom.Framework.DataBinding.StableIdentity, ::Axiom.Framework.DataBinding.HostileValuesDoNotExecute, ::Axiom.Framework.CompactDelivery.AccessibleInteraction
   }
   test FormSuite #45900201-a266-40e0-9fed-5fd4bc0fe395 {
@@ -525,27 +525,26 @@ system Axiom #bdc634ac-0f45-4b45-8285-6bb90f7aa613 {
     verifies: ::Axiom.Framework.UrlNavigation.CorrectNavigation
   }
   test InstanceSuite #73189527-f922-425e-9c84-4527247c5daf {
-    desc "Browser test of the todo application mounted in two hosts with separate stores. It does not mount two applications that each have a router."
-    verifies: ::Axiom.Framework.ComponentComposition.IndependentApplications
+    desc "Browser test of the todo application mounted in two hosts with separate stores. The failing application in it is a third, different one. It shows isolation of state, cleanup and an ordinary error (UC05), but not while updates loop, and it does not mount two applications that each have a router."
   }
   test SizeCheck #1be271f8-b24b-4323-b15f-392fd98eea68 {
-    desc "npm run size: bundles the built package and fails over the core budget, on a declared or bundled foreign module, or when an optional module reaches the core."
+    desc "npm run size: bundles the built package and fails over the core budget, on a declared or bundled foreign module, or when an optional module reaches the core. It does not check that no framework compiler is needed."
     verifies: ::Axiom.Framework.CompactDelivery.CoreSizeBudget, ::Axiom.Framework.CompactDelivery.NoRuntimeDependencies, ::Axiom.Framework.CompactDelivery.UnusedModulesAreAbsent
   }
   test CounterScenarios #72f8de96-4813-4cff-b2d9-41534f1c32a8 {
-    desc "End-to-end scenarios on the production build, in three browser engines, with an automated accessibility check."
+    desc "End-to-end scenarios of the counter only, on the production build, in three browser engines, with an automated accessibility check."
     verifies: ::Axiom.ReferenceApplications.WorkingExamples.CounterAndTodoWork, ::Axiom.Framework.CompactDelivery.AccessibleInteraction
   }
   test TodoScenarios #3a07ffe1-78f6-48fd-8adf-c2a52944b1df {
-    desc "End-to-end scenarios on the production build: tasks, history, restore, persistence, hostile titles, keyboard use, and diagnostics not loaded by default."
+    desc "End-to-end scenarios on the production build: tasks, history, restore, persistence, hostile titles, keyboard use, and diagnostics not loaded by default. Teardown of the diagnostics is not exercised."
     verifies: ::Axiom.ReferenceApplications.WorkingExamples.CounterAndTodoWork, ::Axiom.Framework.CompactDelivery.AccessibleInteraction, ::Axiom.Framework.ApplicationDiagnostics.SeparableTools
   }
   test CatalogueScenarios #5a0ab585-a03e-4831-99ba-79d5b2b04b8d {
-    desc "End-to-end scenarios on the production build: search, deep links, history, cart, stale responses, retry and keyboard use."
+    desc "End-to-end scenarios on the production build: search, deep links, history, cart, stale responses, retry and keyboard use. Cancellation, invalid payloads and responses without content are left to the unit tests."
     verifies: ::Axiom.ReferenceApplications.WorkingExamples.CatalogueAndDashboardWork, ::Axiom.Framework.UrlNavigation.CorrectNavigation, ::Axiom.Framework.AsynchronousData.NoStaleData
   }
   test DashboardScenarios #5a4cbfe9-edef-4b1f-b88f-f0b715640ede {
-    desc "End-to-end scenarios on the production build: nested layout, guard and service refusal, validation, single submission, server errors, redaction and keyboard use."
+    desc "End-to-end scenarios on the production build: nested layout, guard and service refusal, validation, single submission, server errors, redaction and keyboard use. Teardown of the diagnostics is not exercised."
     verifies: ::Axiom.ReferenceApplications.WorkingExamples.CatalogueAndDashboardWork, ::Axiom.Framework.UrlNavigation.CorrectNavigation, ::Axiom.Framework.FormHandling.PredictableSubmission, ::Axiom.Framework.ApplicationDiagnostics.SeparableTools
   }
 }

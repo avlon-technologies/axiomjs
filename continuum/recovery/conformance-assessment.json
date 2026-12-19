@@ -4,33 +4,46 @@
   "note": "The conformance of the implementation to a RECOVERED CANDIDATE that nobody has accepted, as `continuum conformance check` found it. Written by that command, never by hand. It is not conformance to an accepted architecture, and not fidelity to any original intent. It gates nothing.",
   "subject": {
     "kind": "recovered-candidate",
-    "recovered": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+    "recovered": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
     "context": "greenfield"
   },
-  "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+  "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
   "implementation": {
-    "statement": "The implementation assessed is byte-identical to the recovered commit e69cc4d outside continuum/.",
+    "statement": "The implementation assessed is byte-identical to the recovered commit 11c7dcb outside continuum/.",
     "snapshot": {
       "kind": "working-tree"
     },
     "application": "."
   },
   "model": {
-    "attestation": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069",
-    "changeState": "sha256:1f404a4059b3427f3bf2e11d99779d678a644c6c5f7f4d3365d85a93d4b75e30"
+    "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+    "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d"
   },
   "inputs": {
-    "model/axiom.adl-manifest.json": "sha256:8ffc10f3f48a2a5882022934723210e9a97b8417ad4ab20200b394802f6e33dd",
-    "model/axiom.adl": "sha256:1b715594e20ac46222694327385fea82dbc642e4c09f345f6b99aa28c82f1a60",
-    "model/axiom.bindings.localdevelopment.vocabulary-claims.json": "sha256:a905332da131ec3ff864166e9f218bb9ca040456c07b934fd4ba697b46c7f9a2",
-    "model/local-development.adl-binding.json": "sha256:f1785ff12fc72312a2c563cb2b7406515d773c7e0a875b1b7752b78ec2a6ec29",
-    "evidence.json": "sha256:4d5c127230646e700bfa363b7b34e70a0a09d5401fe965ed1a1bc0170e39263e",
-    "gaps/gaps.json": "sha256:d5d13d87dd80c9b7f8e6c63bc70832edc3d3108f9cdd8c01d0e7f8e1ba80cc66"
+    "model/axiom.adl-manifest.json": "sha256:43e3abb83eb8b9f25daf0da43bd3e23540b7dfe97294f1b5eeb7daae5448f031",
+    "model/axiom.adl": "sha256:3d9b4bd3a1c55a531009e014a8f7cae891f199283170c0a32432baf3d0690dcc",
+    "model/axiom.bindings.localdevelopment.vocabulary-claims.json": "sha256:5fa65548b7190d4afeadeedfd87a64ccaccbd6879ce9648d637de6ab7dc8e09a",
+    "model/local-development.adl-binding.json": "sha256:e8d6a0235ae07985e9b55e6ec7b5a1e563bde23bc8e4a07f0582c9b749254d76",
+    "evidence.json": "sha256:f3408bc6130276ae3dffed6fd97ce30a78e35164ebdab3ec79011450720f9a25",
+    "gaps/gaps.json": "sha256:a57e35caa5fbb64b1d697798e79a31cc756c0f3a9327bc8abb9e1dc1328700c0"
   },
   "assessedBy": "continuum-cli 0.62.0",
   "result": {
-    "status": "INCOMPLETE",
-    "contradictions": [],
+    "status": "CONTRADICTED",
+    "contradictions": [
+      {
+        "source": "gaps",
+        "what": "requirement IndependentApplications contradicted",
+        "subject": "::Axiom.Framework.ComponentComposition.IndependentApplications",
+        "detail": "gap G-018: A loop in one application can stop an effect of another for good, or take an error from its handler, although UC05 promises isolated errors and independent applications. (docs/USE-CASES.md:16, packages/axiomjs/src/reactive.ts:313-353, packages/axiomjs/src/reactive.ts:409-425, docs/SCHEDULER-REDESIGN.md:13-22)"
+      },
+      {
+        "source": "gaps",
+        "what": "requirement ConsistentUpdates contradicted",
+        "subject": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
+        "detail": "gap G-017: Some cycles hang the page, although AC06 says that cycles do not hang the browser. (docs/ACCEPTANCE-CRITERIA.md:16, docs/REACTIVITY.md:37, packages/axiomjs/src/reactive.ts:313-353, docs/SCHEDULER-REDESIGN.md:13-22)"
+      }
+    ],
     "errors": [],
     "gaps": [
       {
@@ -56,12 +69,12 @@
       {
         "kind": "no-evidence",
         "source": "report",
-        "detail": "6 commitments with no scenario or pinned test: OneInspectorAtATime, ReproducibleSetup, TypedMistakesAreReported, CoreSizeBudget, …"
+        "detail": "5 requirements with no scenario or pinned test: ReproducibleSetup, TypedMistakesAreReported, CoreSizeBudget, NoRuntimeDependencies, …"
       },
       {
         "kind": "not-evaluated",
         "source": "report",
-        "detail": "53 commitments with evidence that did not run to a conclusion: FailuresAreDistinguished, LatestLoadWins, RequestsAreNeverRepeated, RecordingIsOptIn"
+        "detail": "52 commitments with evidence that did not run to a conclusion: FailuresAreDistinguished, LatestLoadWins, RequestsAreNeverRepeated, OneInspectorAtATime"
       }
     ],
     "coverage": {
@@ -69,8 +82,9 @@
         "total": 59,
         "established": 0,
         "byVerdict": {
-          "not-evaluated": 53,
-          "unsupported": 6
+          "not-evaluated": 52,
+          "unsupported": 5,
+          "contradicted": 2
         },
         "notEstablished": [
           {
@@ -91,7 +105,7 @@
           {
             "commitment": "::Axiom.Framework.Diagnostics.OneInspectorAtATime",
             "kind": "business-rule",
-            "verdict": "unsupported"
+            "verdict": "not-evaluated"
           },
           {
             "commitment": "::Axiom.Framework.Diagnostics.RecordingIsOptIn",
@@ -294,11 +308,6 @@
             "verdict": "not-evaluated"
           },
           {
-            "commitment": "::Axiom.Framework.ComponentComposition.IndependentApplications",
-            "kind": "requirement",
-            "verdict": "not-evaluated"
-          },
-          {
             "commitment": "::Axiom.Framework.ComponentComposition.IndependentComposition",
             "kind": "requirement",
             "verdict": "not-evaluated"
@@ -325,11 +334,6 @@
           },
           {
             "commitment": "::Axiom.Framework.ReactiveState.AutomaticDependencies",
-            "kind": "requirement",
-            "verdict": "not-evaluated"
-          },
-          {
-            "commitment": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
             "kind": "requirement",
             "verdict": "not-evaluated"
           },
@@ -383,20 +387,19 @@
       "over": "subjects",
       "subjects": 59,
       "distribution": {
-        "L0": 59,
+        "L0": 57,
         "L1": 0,
         "L2": 0,
         "L3": 0
       },
+      "withheld": {
+        "contradicted": 2
+      },
       "rubrics": [
         "continuum-claim-rubric/4"
       ],
-      "overall": {
-        "level": "L0",
-        "name": "Assessed",
-        "rubric": "continuum-claim-rubric/4",
-        "rule": "the lowest level across every subject"
-      }
+      "overall": null,
+      "overallUnset": "2 contradicted without a level"
     },
     "subjects": [
       {
@@ -471,8 +474,9 @@
       },
       {
         "subject": "::Axiom.Framework.ComponentComposition.IndependentApplications",
-        "verdict": "UNVERIFIED",
-        "level": "L0"
+        "verdict": "MISMATCH",
+        "level": null,
+        "levelWithheld": "contradicted"
       },
       {
         "subject": "::Axiom.Framework.ComponentComposition.IndependentComposition",
@@ -586,8 +590,9 @@
       },
       {
         "subject": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
-        "verdict": "UNVERIFIED",
-        "level": "L0"
+        "verdict": "MISMATCH",
+        "level": null,
+        "levelWithheld": "contradicted"
       },
       {
         "subject": "::Axiom.Framework.Routing.GuardsDecideFirst",
@@ -695,6 +700,6 @@
         "level": "L0"
       }
     ],
-    "digest": "sha256:c52cfafe76d504087b3fa7cca37cc24a50453a6ff5b24046d0c7230c20fc3b01"
+    "digest": "sha256:ec9356e614c1739bc22c4851581852131df9372c4a9f33ba8be241b57f08b47b"
   }
 }

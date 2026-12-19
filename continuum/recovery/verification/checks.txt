@@ -1,0 +1,17 @@
+commit 11c7dcbb42298e8cc7eda03713797ee9bd39e90c
+node v24.23.0, MINGW64_NT-10.0-26300
+npm-ci: exit 0
+build: exit 0
+typecheck: exit 0
+docs: exit 0
+size: exit 0
+e2e: exit 0
+unit-and-browser: exit 0
+combine: exit 0
+166 tests: 166 passed, 0 failed, 0 skipped
+Core                                  20660     8418  budget 10000
+Toolkit (all except persist)          34167    13749  proposed budget 20000
+All size and dependency checks passed.
+26 documentation examples type-check.
+unit and browser runs: 288 passed (288)
+end-to-end runs: 84 passed (55.7s)

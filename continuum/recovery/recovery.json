@@ -3,7 +3,7 @@
   "normative": false,
   "note": "An architecture RECOVERY SESSION: an evidence-backed attempt to recover the architecture of one repository at one revision. Not accepted architecture, not the ecosystem model, not a development package, and not proof that the recovered model is correct.",
   "session": {
-    "lifecycleState": "exported",
+    "lifecycleState": "compiled",
     "verificationState": "unchecked",
     "note": "lifecycleState is DERIVED from what the session holds and is recomputed on every status; verificationState is awarded by `recovery verify` only. `verified` is deliberately not a state here — it is an evidence status a verifier awards, and an author must never be able to reach it."
   },
@@ -11,8 +11,8 @@
     "identity": "github.com/avlon-technologies/axiomjs",
     "name": "axiom",
     "originUrl": "git@github.com:avlon-technologies/axiomjs.git",
-    "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
-    "shortCommit": "e69cc4d",
+    "commit": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+    "shortCommit": "11c7dcb",
     "branch": "main",
     "treeDirty": false,
     "treeDirtyDetail": null,
@@ -30,7 +30,7 @@
     "manifestPath": "model/axiom.adl-manifest.json",
     "package": {
       "name": "axiom",
-      "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6"
+      "version": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c"
     },
     "documents": [
       "axiom.adl"
@@ -44,11 +44,11 @@
   "identity": {
     "source": {
       "kind": "previous-recovery",
-      "reference": "continuum/exports/axiom/2026-12-19-2f2adfa",
+      "reference": "continuum/exports/axiom/2026-12-19-e69cc4d",
       "repository": "axiom",
-      "commit": "2f2adfa514f11b16028da46208014f90770e83cd",
-      "shortCommit": "2f2adfa",
-      "attestation": "sha256:c6839e7d7386606fd4af257bb649730004bc400a13527d579a1342fb9787d91d",
+      "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+      "shortCommit": "e69cc4d",
+      "attestation": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069",
       "elements": 159
     },
     "priorElements": {
@@ -223,18 +223,6 @@
   "export": {
     "continuum-recovery-export-history": "continuum-recovery-export-history/1",
     "note": "Append-only. An export is an event; a retraction is another event naming the one it retracts. Nothing here is rewritten, and which export is ACTIVE is derived from this plus the authored digest — never recorded.",
-    "entries": [
-      {
-        "sequence": 1,
-        "previous": null,
-        "kind": "export",
-        "at": "2026-12-19",
-        "precision": "date",
-        "path": "continuum/exports/axiom/2026-12-19-e69cc4d",
-        "authoredDigest": "sha256:823c3e2d8f7046d15165d16ba76e9dd669f1386739709313df8ee05399f60890",
-        "attestation": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069",
-        "files": 17
-      }
-    ]
+    "entries": []
   }
 }

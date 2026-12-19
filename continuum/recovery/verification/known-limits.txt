@@ -1,0 +1,57 @@
+commit 11c7dcbb42298e8cc7eda03713797ee9bd39e90c
+Output of known-limits.test.ts.txt. Reaching the cap (limited: false) means that no limit was found.
+All 45 runs passed, but Vitest exits with code 1, because the test causes errors in the page on purpose.
+LIMIT chromium | cleanup of a keyed child | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT chromium | each effect creates two | {"runs":200000,"cap":200000,"limited":false,"errors":0}
+LIMIT chromium | each list entry adds two | {"made":20000,"cap":20000,"limited":false,"errors":0}
+LIMIT chromium | effect of a new child that reads plain state, stopped before its first run | {"shown":"101","stateWhenStopped":101,"runsOfItsEffect":0,"runsLater":0,"reportedThere":1}
+LIMIT chromium | effect that copies a computed value, pending when loops are stopped | {"whenStopped":{"state":107,"copied":105},"later":{"state":7000,"copied":105},"reportedThere":1,"reportedAtLoops":2}
+LIMIT chromium | effect that onError starts again when it is stopped | {"runs":10100,"cap":50000,"handlerCalls":100}
+LIMIT chromium | effect through a resolved promise | {"runs":5000,"cap":5000,"runsBeforeA0msTimer":5000}
+LIMIT chromium | effect through a resource | {"loads":5000,"cap":5000}
+LIMIT chromium | effect | {"runs":100,"cap":3000,"limited":true,"errorsAtHandler":1}
+LIMIT chromium | error of another application after an onError loop | {"handlerCalls":100,"reachedItsOwnHandler":false,"reachedThePage":true}
+LIMIT chromium | onError and page error listener | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":100}
+LIMIT chromium | onError | {"runs":100,"cap":3000,"limited":true,"errorsAtHandler":100}
+LIMIT chromium | page error listener | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT chromium | readers of a computed value after another effect is stopped | {"whenStopped":{"state":101,"view":"101","effect":101},"later":{"state":7000,"view":"7000","effect":7000}}
+LIMIT chromium | ref | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT chromium | setup of a keyed child | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT chromium | the same, after two later changes of the plain state it reads | {"runsBefore":101,"runsAfter":101,"sawLaterValue":false,"reportedThere":1}
+LIMIT chromium | timer during the loop through a resource | {"loads":5000,"cap":5000,"loadsBeforeA0msTimer":5000}
+LIMIT firefox | cleanup of a keyed child | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT firefox | each effect creates two | {"runs":200000,"cap":200000,"limited":false,"errors":0}
+LIMIT firefox | each list entry adds two | {"made":20000,"cap":20000,"limited":false,"errors":0}
+LIMIT firefox | effect of a new child that reads plain state, stopped before its first run | {"shown":"101","stateWhenStopped":101,"runsOfItsEffect":0,"runsLater":0,"reportedThere":1}
+LIMIT firefox | effect that copies a computed value, pending when loops are stopped | {"whenStopped":{"state":107,"copied":105},"later":{"state":7000,"copied":105},"reportedThere":1,"reportedAtLoops":2}
+LIMIT firefox | effect that onError starts again when it is stopped | {"runs":10100,"cap":50000,"handlerCalls":100}
+LIMIT firefox | effect through a resolved promise | {"runs":5000,"cap":5000,"runsBeforeA0msTimer":5000}
+LIMIT firefox | effect through a resource | {"loads":5000,"cap":5000}
+LIMIT firefox | effect | {"runs":100,"cap":3000,"limited":true,"errorsAtHandler":1}
+LIMIT firefox | error of another application after an onError loop | {"handlerCalls":100,"reachedItsOwnHandler":false,"reachedThePage":true}
+LIMIT firefox | onError and page error listener | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":100}
+LIMIT firefox | onError | {"runs":100,"cap":3000,"limited":true,"errorsAtHandler":100}
+LIMIT firefox | page error listener | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT firefox | readers of a computed value after another effect is stopped | {"whenStopped":{"state":101,"view":"101","effect":101},"later":{"state":7000,"view":"7000","effect":7000}}
+LIMIT firefox | ref | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT firefox | setup of a keyed child | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT firefox | the same, after two later changes of the plain state it reads | {"runsBefore":101,"runsAfter":101,"sawLaterValue":false,"reportedThere":1}
+LIMIT firefox | timer during the loop through a resource | {"loads":5000,"cap":5000,"loadsBeforeA0msTimer":5000}
+LIMIT webkit | cleanup of a keyed child | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT webkit | each effect creates two | {"runs":200000,"cap":200000,"limited":false,"errors":0}
+LIMIT webkit | each list entry adds two | {"made":20000,"cap":20000,"limited":false,"errors":0}
+LIMIT webkit | effect of a new child that reads plain state, stopped before its first run | {"shown":"101","stateWhenStopped":101,"runsOfItsEffect":0,"runsLater":0,"reportedThere":1}
+LIMIT webkit | effect that copies a computed value, pending when loops are stopped | {"whenStopped":{"state":107,"copied":105},"later":{"state":7000,"copied":105},"reportedThere":1,"reportedAtLoops":2}
+LIMIT webkit | effect that onError starts again when it is stopped | {"runs":10100,"cap":50000,"handlerCalls":100}
+LIMIT webkit | effect through a resolved promise | {"runs":5000,"cap":5000,"runsBeforeA0msTimer":5000}
+LIMIT webkit | effect through a resource | {"loads":5000,"cap":5000}
+LIMIT webkit | effect | {"runs":100,"cap":3000,"limited":true,"errorsAtHandler":1}
+LIMIT webkit | error of another application after an onError loop | {"handlerCalls":100,"reachedItsOwnHandler":false,"reachedThePage":true}
+LIMIT webkit | onError and page error listener | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":100}
+LIMIT webkit | onError | {"runs":100,"cap":3000,"limited":true,"errorsAtHandler":100}
+LIMIT webkit | page error listener | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT webkit | readers of a computed value after another effect is stopped | {"whenStopped":{"state":101,"view":"101","effect":101},"later":{"state":7000,"view":"7000","effect":7000}}
+LIMIT webkit | ref | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT webkit | setup of a keyed child | {"runs":3000,"cap":3000,"limited":false,"errorsAtHandler":0}
+LIMIT webkit | the same, after two later changes of the plain state it reads | {"runsBefore":101,"runsAfter":101,"sawLaterValue":false,"reportedThere":1}
+LIMIT webkit | timer during the loop through a resource | {"loads":5000,"cap":5000,"loadsBeforeA0msTimer":5000}

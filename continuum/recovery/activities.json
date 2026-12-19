@@ -2,24 +2,89 @@
   "continuum-recovery-activities": "continuum-recovery-activities/1",
   "activities": [
     {
-      "activity": "semantic-review",
-      "method": "Carried forward the review made at 2f2adfa. Outside continuum/, only the two workflow files and scripts/junit.mjs differ from that revision; read them, closed G-006 and corrected the toolkit size in G-004.",
+      "activity": "independent-review",
+      "method": "Focused review, by the same reviewer, of the session at 11c7dcb, limited by the owner to the rollback and the corrections of the recovery. It compared the rolled-back source, reran its probes of the frozen views, ran the build, type check, documentation, size, unit and browser checks, and applied the whole rubric, relying on its earlier reviews where nothing had changed.",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+      "artifacts": [
+        "verification/review-5.md"
+      ],
+      "outcome": "The model can be relied on as a description of the code and its known violations, with one correction that matters; the code does not meet AC06 and UC05, and CONTRADICTED is the honest status. One moderate finding (an effect stopped before its first run is lost too) and three minor ones.",
+      "actor": {
+        "id": "A separate Claude agent, started and briefed by the author; it did not write the model"
+      },
+      "limits": "An AI agent, not a person. It saw the session before the corrections that its four findings led to. It did not run the end-to-end tests this time, only spot-checked the citations outside the changed parts, and had no export to check. Not covered in any round: the benchmark, Node.js 22, released Safari, devices, screen readers, G-013."
+    },
+    {
+      "activity": "independent-review",
+      "method": "First review, of the session at e69cc4d, after review-rubric.md. It was given the rubric, the repository and the session, which holds the author's conclusions, and was asked to form its own view of the code first. It compared model and code in both directions, opened every citation of the rules, requirements and bindings, ran the project's checks and probed suspected defects in three browser engines.",
       "revision": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+      "artifacts": [
+        "verification/review-1.md"
+      ],
+      "outcome": "Sound with corrections: five material and nine minor findings. Four rules claimed more than the code does, and none of the four contradictions was in the gap ledger; verifies edges named no run evidence; G-011 was false.",
+      "actor": {
+        "id": "A separate Claude agent, started and briefed by the author; it did not write the model"
+      },
+      "limits": "An AI agent, not a person. Its report lists what it did not cover, among it the benchmark, Node.js 22, real Safari, devices and screen readers."
+    },
+    {
+      "activity": "independent-review",
+      "method": "Second review, by the same reviewer, of the corrected session at 9434265: the changes to code, documents and records, the status of its earlier findings, and the citations it had not opened before. It ran the project's checks itself and tried to break the corrections.",
+      "revision": "94342655e298c6d9abcb0c9e77f24ca5700340cf",
+      "artifacts": [
+        "verification/review-2.md"
+      ],
+      "outcome": "Sound with corrections: one material and five minor findings. Twelve of the fourteen earlier findings were resolved, the one on failing error handlers partly, and the one on CI not. One application could still stop updates for the whole page, and an error handler could loop without limit.",
+      "actor": {
+        "id": "A separate Claude agent, started and briefed by the author; it did not write the model"
+      },
+      "limits": "As for the first review. It had no export to check."
+    },
+    {
+      "activity": "independent-review",
+      "method": "Third review, by the same reviewer, of the corrected session at ca0b83b: the changes, its earlier findings, and the whole model for statements made stale. It ran the project's checks itself and probed further ways to stop or loop updates.",
+      "revision": "ca0b83b7ce98099620a0d20b7cb05aa27ed25457",
+      "artifacts": [
+        "verification/review-3.md"
+      ],
+      "outcome": "Sound with corrections: one material and five minor findings. Every earlier finding was resolved as reported, but updates caused by setup, cleanup, a ref or a page error listener could loop without end, which AC06 excludes.",
+      "actor": {
+        "id": "A separate Claude agent, started and briefed by the author; it did not write the model"
+      },
+      "limits": "As for the first review. It had no export to check."
+    },
+    {
+      "activity": "independent-review",
+      "method": "Fourth review, by the same reviewer, of the session at 925bc28, focused on the limit per component, list, binding and effect.",
+      "revision": "925bc288a134ffac04595d6b0bc21c9fe3f74c7c",
+      "artifacts": [
+        "verification/review-4.md"
+      ],
+      "outcome": "Not sound enough to rely on for AC06, failure isolation and the cycle rule; sound with corrections elsewhere. Two material and four minor findings: the new limit could freeze a view for good, even in another application, and work that multiplies was not limited in amount.",
+      "actor": {
+        "id": "A separate Claude agent, started and briefed by the author; it did not write the model"
+      },
+      "limits": "As for the first review. It had no export to check."
+    },
+    {
+      "activity": "semantic-review",
+      "method": "The author took each finding of the reviews, confirmed the material ones by re-running the probes and reading the code, and corrected the code, the documents or the model. After the fourth review the owner ended the corrections of the framework: the limit it found faulty was rolled back, and what remains was recorded. Read every element whose text or citations changed against the cited lines.",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
       "artifacts": [
         "model/axiom.adl",
         "evidence.json",
         "gaps/gaps.json"
       ],
-      "outcome": "The model is unchanged from the previous recovery except for the revision it names.",
+      "outcome": "Rules on failures, rounds, templates, saved data, guards, links and HTTP errors restated; AC02 and AC13 restored to the wording of the criteria; test descriptions state their limits; G-011 removed as mistaken; G-008 given the probe result; G-014 to G-018 added, the last two as contradictions, and the satisfies and verifies edges of their requirements removed. After the focused review the wording of EffectCyclesAreBounded, G-012, G-017 and G-018 was corrected for its four findings, each measured again; the reviewer has not seen that wording; the absence of CI from the model stated as a choice.",
       "actor": {
         "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
       },
-      "limits": "Done by the author of the model, so it is not an independent review. G-004, G-008, G-009 and G-013 rest on reading only. The benchmark was not run."
+      "limits": "Done by the author of the model. G-009 and G-013 rest on reading only. The benchmark was not run."
     },
     {
       "activity": "code-comparison",
-      "method": "At 3527499, and for the four framework and test files that changed at 2f2adfa; none has changed since. Code to model: compared the exports of both package entry points, the imports between framework modules, the storage calls and the example applications with the model. Model to code: checked each service, rule, dependency, event and resource against its citation.",
-      "revision": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+      "method": "At 3527499 in both directions, and afterwards for the framework and test files that changed at 2f2adfa, d1c78bf, ca0b83b, 925bc28 and 11c7dcb; no other framework or example source has changed since.",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
       "artifacts": [
         "model/axiom.adl",
         "packages/axiomjs/src",
@@ -32,17 +97,45 @@
       "limits": "Types and the two error classes are covered by descriptions, not by elements. The specifications under docs/examples were not read in full."
     },
     {
-      "activity": "candidate-conformance",
-      "method": "continuum conformance check continuum/recovery --worktree, after pinning the cited tests.",
-      "revision": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+      "activity": "test-run",
+      "method": "Every check of npm run verify in a fresh clone of the recorded revision after npm ci, with the test results combined by scripts/junit.mjs.",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
       "artifacts": [
-        "conformance-assessment.json"
+        "verification/checks.txt",
+        "verification/junit.xml"
       ],
-      "outcome": "INCOMPLETE: no violations in the checks that ran.",
+      "outcome": "All passed. This is the run evidence of the verifies edges.",
       "actor": {
         "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
       },
-      "limits": "The assessor does not drive the repository's chained test script, so it obtained no test results. continuum conformance report, which can read results from CI, established 53 of the 59 requirements and rules at 4547227."
+      "limits": "Windows 11, Node.js 24, and Playwright's engines rather than released browsers. A test shows what its steps check; the descriptions of the tests say what they leave out."
+    },
+    {
+      "activity": "known-limits",
+      "method": "Browser test written for this recovery (verification/known-limits.test.ts.txt), run in a copy of the recorded revision in Chromium, Firefox and WebKit. Each loop has a cap; reaching it means that no limit was found.",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+      "artifacts": [
+        "verification/known-limits.txt",
+        "verification/known-limits.test.ts.txt"
+      ],
+      "outcome": "Same counts in all three engines. They are the evidence of G-017 and G-018.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "That an uncapped loop hangs the page is inferred from the counts and from a timer that did not fire. Not part of the repository's own tests."
+    },
+    {
+      "activity": "candidate-conformance",
+      "method": "continuum conformance check continuum/recovery --worktree, after pinning the cited tests.",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+      "artifacts": [
+        "conformance-assessment.json"
+      ],
+      "outcome": "CONTRADICTED: the requirements ConsistentUpdates (G-017) and IndependentApplications (G-018). Nothing was changed to improve it.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "The assessor does not drive the repository's chained test script, so it obtained no test results. conformance report, which can read them from CI, had not been run at this revision."
     }
   ]
 }
