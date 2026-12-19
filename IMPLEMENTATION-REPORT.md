@@ -155,5 +155,5 @@ Nothing in the acceptance criteria is deferred.
 
 ## Status
 
-- The work was developed on `axiomjs-implementation` (final commit `4c0475d`) and merged into `master`. The merge changed only documentation and added the license.
+- The work was developed on `axiomjs-implementation` (final commit `4c0475d`) and merged into `main`. The merge changed only documentation and added the license.
 - No Continuum model was authored or changed. The code, tests and this report are ready for independent architecture recovery.

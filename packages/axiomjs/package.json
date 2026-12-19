@@ -2,6 +2,7 @@
   "name": "axiomjs",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "A compact, TypeScript-first reactive frontend framework.",
   "type": "module",
   "sideEffects": false,
