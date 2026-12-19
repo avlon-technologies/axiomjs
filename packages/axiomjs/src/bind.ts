@@ -1,4 +1,4 @@
-import { Reaction, evaluate, report, rerun, type Owner } from "./reactive.js";
+import { Reaction, evaluate, refresh, report, rerun, type Owner } from "./reactive.js";
 
 /** A writable reference that connects a control to state. */
 export interface Binding<T> {
@@ -32,7 +32,7 @@ export class Control extends Reaction implements EventListenerObject {
     for (const type of ["input", "blur", "compositionstart", "compositionend"]) element.addEventListener(type, this);
     if (element.localName === "select") {
       // Options that arrive later must still reflect the bound value.
-      this.#observer = new MutationObserver(() => rerun(this));
+      this.#observer = new MutationObserver(() => refresh(this));
       this.#observer.observe(element, { childList: true, subtree: true });
     }
   }

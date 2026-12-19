@@ -318,22 +318,23 @@ describe("errors", () => {
         return () => Child({ n: n.value });
       }));
       const looping = render(component(() => {
-        effect(() => { if (own.n && own.n < 1000) own.n++; });
+        effect(() => { if (own.n && own.n < 5000) own.n++; });
         return () => "";
       }));
       own.n++;
       await settled();
-      expect(looping.errors.join()).toContain("Effect stopped after 100 consecutive runs");
+      expect(looping.errors.join()).toMatch(/Application stopped in round/);
       expect(neighbour.text()).toBe(String(own.n));
-      own.n = 2000;
+      own.n = 6000;
       await settled();
-      expect(neighbour.text()).toBe("2000");
+      expect(neighbour.text()).toBe("6000");
       expect(neighbour.errors).toEqual([]);
     });
 
     it.each(["view", "effect"])("stops an error handler that keeps causing the error of a %s", async (kind) => {
       const own = state({ n: 0 });
       let calls = 0;
+      const received: string[] = [];
       const fail = () => {
         if (own.n) throw new Error("again");
         return "";
@@ -344,15 +345,19 @@ describe("errors", () => {
       });
       const host = document.createElement("div");
       // Without a limit this would never end, so the test has its own.
-      const dispose = mount(App, host, { onError: () => { if (++calls < 1000) own.n++; } });
+      const dispose = mount(App, host, { onError: (error) => {
+        received.push(error.message);
+        if (++calls < 5000) own.n++;
+      } });
       await expectOthersToFollow(() => own.n++);
-      expect(calls).toBeLessThanOrEqual(100);
-      expect(reported).toContain("[axiom] Error handlers stopped after 100 consecutive runs: they keep causing the errors they receive");
+      expect(calls).toBeLessThanOrEqual(1010);
+      expect(received.filter((message) => message.includes("Application stopped in round"))).toHaveLength(1);
+      expect(reported).toEqual([]);
       // The limit belongs to one update: a later error reaches the handler again.
-      calls = 999;
+      calls = 4999;
       own.n++;
       await settled();
-      expect(calls).toBe(1000);
+      expect(calls).toBe(5000);
       dispose();
     });
   });
