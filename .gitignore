@@ -3,3 +3,11 @@
 # The development package in continuum/ IS committed; this is not.
 .continuum/
 # <<< continuum <<<
+
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vitest-attachments/
+__screenshots__/
+*.tsbuildinfo
