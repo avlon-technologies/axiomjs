@@ -1,6 +1,6 @@
 # Scheduler redesign
 
-Status: implemented on the branch `scheduler-redesign`, not merged. The design, the evidence and what remains are in the [scheduler redesign report](../SCHEDULER-REDESIGN-REPORT.md). The rest of this page is the proposal as it was written on 2026-12-19, before the work; it describes the code of that day.
+Status: implemented and merged on 2026-12-19, with known limits. The design, the evidence and what remains are in the [scheduler redesign report](../SCHEDULER-REDESIGN-REPORT.md). The rest of this page is the proposal as it was written on 2026-12-19, before the work; it describes the code of that day.
 
 ## Why
 

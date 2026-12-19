@@ -1,6 +1,6 @@
 # Scheduler redesign report
 
-Date: 2026-12-19. Branch: `scheduler-redesign`, compared with `main` at `404d4a2`. Code as verified: `118ad16`. Not merged.
+Date: 2026-12-19. Branch: `scheduler-redesign`, compared with `main` at `404d4a2`. Code as verified: `118ad16`. Merged into `main` as `828167d` on 2026-12-19, with the known limits below.
 
 ## Result
 
@@ -11,7 +11,7 @@ Date: 2026-12-19. Branch: `scheduler-redesign`, compared with `main` at `404d4a2
 
 The final verification found the two remaining defects. As agreed beforehand, no further round of corrections was started.
 
-## Recommendation: MERGE
+## Recommendation: MERGE (approved and done)
 
 The redesign is a material improvement over `main`, and its remaining limitations are acceptable.
 
@@ -19,7 +19,7 @@ The redesign is a material improvement over `main`, and its remaining limitation
 - **What it leaves needs a rare combination.** Defects A and B each need an application that is being stopped, and a second, unusual condition. Neither occurred in the reference applications or in an ordinary pattern that was tested.
 - **The cost is small:** 623 bytes, no measurable loss of speed, and 0.01 to 0.02 in the memory ratio.
 
-**Conditions:** G-018 stays open, defects A and B are recorded as follow-up work, and UC05 is not reported as met. The team decides about the merge and about the model. Nothing has been merged.
+**Conditions:** G-018 stays open, defects A and B are recorded as follow-up work, and UC05 is not reported as met. The owner approved the merge on these terms. The model change waits for its own approval.
 
 ## Original defects and their causes
 
@@ -160,9 +160,13 @@ Applications that each mount two more do end, but only after 462,144 mounts and 
 | Change from a long update to a stopped application | The long update is itself cut short | Can be missed until the next change (B) |
 | Follower of a loop through many applications | Stays current | Can be stopped |
 
+## After the merge
+
+On GitHub, all tests of `828167d` passed. The architecture gate failed, and not because of the framework: it installs Continuum 0.61.0, which rejects the recorded checkpoint 0001 (`lifecycle/adoption/ledger-integrity`), while it reports the architecture itself as `ok`. The same commit passes the gate with Continuum 0.62.0, and `404d4a2` failed in the same way before the redesign. The gate was not changed or bypassed. It needs Continuum 0.62.0 on the package feed.
+
 ## Continuum
 
-Assessed at `118ad16` with Continuum 0.62.0: **CONTRADICTED**, because G-017 and G-018 are recorded as open gaps. The assessor cannot run this repository's combined test script, so it counted no test results. A full report needs a pushed commit with a successful CI run.
+Assessed at `118ad16`, and again at the merge `828167d`, with Continuum 0.62.0: **CONTRADICTED**, because G-017 and G-018 are recorded as open gaps. The assessor cannot run this repository's combined test script, so it counted no test results. A full report needs a pushed commit with a successful CI run.
 
 The status alone does not decide the recommendation; the same two requirements are contradicted on `main`, and more severely.
 
@@ -174,4 +178,4 @@ The status alone does not decide the recommendation; the same two requirements a
 | Rule `FailuresStayLocal` | Contradicted by A and B, in the same cases |
 | Rules `ChangesSettleTogether` and `EffectCyclesAreBounded` | Describe the old loop. The branch departs from them on purpose |
 
-The requirements, the model and the gaps were not changed. Three business rules in the accepted model (`ChangesSettleTogether`, `EffectCyclesAreBounded`, `FailuresStayLocal`) describe the old loop and would be wrong after a merge. [A proposed change](continuum/transitions/002-bound-updates-by-their-cause/changes/scheduler-redesign.adl-change) updates them. It names defects A and B as exceptions and leaves both requirements as they are. Continuum confirms that it applies; it is not adopted.
+The requirements, the model and the gaps were not changed. Three business rules in the accepted model (`ChangesSettleTogether`, `EffectCyclesAreBounded`, `FailuresStayLocal`) describe the old loop and would be wrong after a merge. [A proposed change](continuum/transitions/002-bound-updates-by-their-cause/changes/scheduler-redesign.adl-change) updates them. It names defects A and B as exceptions and leaves both requirements as they are. Continuum confirms that it applies. It is an open transition that waits for a person's approval; it is not adopted.
