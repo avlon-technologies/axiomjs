@@ -1,6 +1,6 @@
 import { userEvent } from "vitest/browser";
 import { describe, expect, it, vi } from "vitest";
-import { bind, component, each, html, observe, settled, state, store, when } from "axiomjs";
+import { bind, component, each, html, observe, settled, state, store, when, type View } from "axiomjs";
 import { render, type } from "./helpers";
 
 const show = (view: () => unknown) => render(component(() => view as never));
@@ -331,6 +331,32 @@ describe("safety", () => {
     expect(errors).toHaveLength(4);
     expect(errors[0]).toMatch(/URL was blocked/);
     expect([find("a").hasAttribute("href"), find(".prop").hasAttribute("href"), find("form").hasAttribute("action"), find("iframe").hasAttribute("src")]).toEqual([false, false, false, false]);
+  });
+
+  it.each(["values", "from", "to", "by"])("blocks script URLs in the animation attribute %s", async (name) => {
+    const s = state({ url: "/ok" });
+    const views: Record<string, () => View> = {
+      values: () => html`<svg><a><animate attributeName="href" values=${s.url} dur="1s" repeatCount="indefinite"></animate></a></svg>`,
+      from: () => html`<svg><a><animate attributeName="href" from=${s.url} to="/b" dur="1s"></animate></a></svg>`,
+      to: () => html`<svg><a><set attributeName="href" to=${s.url}></set></a></svg>`,
+      by: () => html`<svg><a><animate attributeName="href" by=${s.url} dur="1s"></animate></a></svg>`,
+    };
+    const { find, errors } = show(views[name]!);
+    expect(find("animate, set").getAttribute(name)).toBe("/ok");
+    s.url = "javascript:void(window.pwned=1)";
+    await settled();
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/URL was blocked/);
+    expect(find("animate, set").hasAttribute(name)).toBe(false);
+    find("a").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    await new Promise((done) => setTimeout(done, 50));
+    expect((window as any).pwned).toBeUndefined();
+  });
+
+  it("examines every entry of a list of animation values", () => {
+    const { find, errors } = show(() => html`<svg><a><animate class="bad" attributeName="href" values=${"/a; java\tscript:alert(1)"}></animate><animate class="mixed" attributeName="href" Values="/a;${"javascript:alert(1)"}"></animate><animate class="good" attributeName="x" values=${"0;10;0"}></animate></a></svg>`);
+    expect(errors).toHaveLength(2);
+    expect([".bad", ".mixed", ".good"].map((name) => find(name).getAttribute("values"))).toEqual([null, null, "0;10;0"]);
   });
 
   it("allows ordinary URLs, and data URLs for images", () => {

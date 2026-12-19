@@ -34,7 +34,8 @@ interface Template {
 
 const HOLE = /axiom\$(\d+)\$/;
 const UNSAFE_NAME = /^(on.*|innerHTML|outerHTML|srcdoc)$/i;
-const URL_NAME = /^((xlink:)?href|src|action|formaction|data|to)$/i;
+/** Includes the attributes with which SVG animations set a URL. */
+const URL_NAME = /^((xlink:)?href|src|action|formaction|data|values|from|to|by)$/i;
 const templates = new WeakMap<TemplateStringsArray, Template>();
 
 /** Declares a view. Values are inert: text is never parsed as HTML. */
@@ -316,7 +317,8 @@ function setAttribute(element: Element, name: string, value: unknown): void {
 function assertSafeUrl(element: Element, name: string, url: string): void {
   // Browsers ignore control characters and whitespace when they read the scheme.
   const compact = url.replace(/[\u0000-\u0020]+/g, "");
-  const scheme = /^(javascript|vbscript|data):/i.exec(compact)?.[1];
+  // The values of an animation are a list separated by semicolons.
+  const scheme = (/^values$/i.test(name) ? /(?:^|;)(javascript|vbscript|data):/i : /^(javascript|vbscript|data):/i).exec(compact)?.[1];
   if (!scheme) return;
   if (/^(img|audio|video|source|track|image)$/.test(element.localName) && /^data:(image|audio|video|text\/vtt)/i.test(compact)) return;
   element.removeAttribute(name);

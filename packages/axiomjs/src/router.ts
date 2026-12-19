@@ -142,6 +142,21 @@ export function createRouter({ routes, base = "" }: RouterOptions): Router {
   /** This entry's place in history, to undo a denied back or forward. */
   let position = 0;
   let undoing = false;
+  /** The history entry seen last, and its place. */
+  let seen = { href: "", at: 0 };
+
+  /** Gives an entry that the browser made for a jump within the page its place, which the router needs to undo a denied step. */
+  const placeJump = () => {
+    const { href } = location;
+    const page = (url: string) => url.split("#")[0];
+    let at = history.state?.axiom;
+    if (typeof at !== "number" && page(href) === page(seen.href)) {
+      // Repeating the same jump replaces its entry.
+      at = seen.at + (href === seen.href ? 0 : 1);
+      history.replaceState({ ...history.state, axiom: at }, "");
+    }
+    seen = { href, at: at ?? 0 };
+  };
 
   const targetOf = (url: URL): Target | undefined => {
     const { origin, pathname } = url;
@@ -237,6 +252,7 @@ export function createRouter({ routes, base = "" }: RouterOptions): Router {
     position = at;
     if (mode === "push" && url.href !== location.href) history.pushState({ axiom: ++position }, "", url);
     else if (mode !== "pop") history.replaceState({ ...history.state, axiom: at }, "", url);
+    seen = { href: location.href, at: position };
     update({ path, chain, params: keep(view.params, params), query: keep(view.query, query), pending: false });
     if (mode === "push" || mode === "replace") {
       void settled().then(() => {
@@ -248,6 +264,7 @@ export function createRouter({ routes, base = "" }: RouterOptions): Router {
   };
 
   const onPop = () => {
+    placeJump();
     if (undoing) {
       undoing = false;
       return;

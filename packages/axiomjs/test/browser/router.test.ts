@@ -171,6 +171,47 @@ describe("guards", () => {
     expect([text(), at()]).toEqual(["Other", "/other"]);
   });
 
+  it("restores the address after a denied back over jumps within the page", async () => {
+    let allow = true;
+    const { router, text, host } = setup(() => allow);
+    const links = document.createElement("div");
+    links.innerHTML = '<a href="#x">x</a><a href="#y">y</a>';
+    host.append(links);
+    const jump = async (index: number) => {
+      const done = new Promise((resolve) => addEventListener("popstate", resolve, { once: true }));
+      links.querySelectorAll("a")[index]!.click();
+      await done;
+    };
+    await router.navigate("/secret");
+    await router.navigate("/other");
+    await jump(0);
+    await jump(1);
+    // Repeating a jump replaces its entry instead of adding one.
+    await jump(1);
+    expect(location.hash).toBe("#y");
+    await travel(-1);
+    expect([text(), location.hash]).toEqual(["Otherxy", "#x"]);
+    await travel(1);
+    allow = false;
+    for (const [from, delta] of [["#y", -3], ["#x", -2], ["", -1]] as const) {
+      expect(location.hash).toBe(from);
+      const undone = new Promise<void>((resolve) => {
+        let count = 0;
+        const listen = () => {
+          if (++count < 2) return;
+          removeEventListener("popstate", listen);
+          resolve();
+        };
+        addEventListener("popstate", listen);
+      });
+      history.go(delta);
+      await undone;
+      await settled();
+      expect([text(), at(), location.hash]).toEqual(["Otherxy", "/other", from]);
+      if (from) await travel(-1);
+    }
+  });
+
   it("shows not-found when the first page is denied, and treats a failing guard as a denial", async () => {
     history.replaceState(null, "", `${base}/secret`);
     expect(setup(() => false).text()).toBe("Not found");
