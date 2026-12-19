@@ -2,7 +2,7 @@
 
 Version 0.1.0, 2026-12-18. [README](README.md) | [Guide](docs/GUIDE.md) | [Acceptance criteria](docs/ACCEPTANCE-CRITERIA.md)
 
-**Outcome:** the complete initial product is implemented: P01 to P10, the four reference applications, and both advanced capabilities (history with replay, and persistence). 25 of the 26 acceptance criteria were reported as passed, and AC06 is met only in part (corrected 2026-12-19), and all established and proposed budgets are met on the machine measured. The package is not published.
+**Outcome:** the complete initial product is implemented: P01 to P10, the four reference applications, and both advanced capabilities (history with replay, and persistence). 24 of the 26 acceptance criteria were reported as passed, and AC06 and AC24 are met only in part (corrected 2026-12-19), and all established and proposed budgets are met on the machine measured. The package is not published.
 
 ## Public API
 
@@ -56,7 +56,7 @@ Files are in `packages/axiomjs/test` (`unit/`, `browser/`, `types/`) and `tests/
 | AC03 Composition | Pass | `components.test`, `counter.spec` |
 | AC04 Lifecycle | Pass | `components.test` (lifecycle), `instances.test` |
 | AC05 Reactivity | Pass | `reactivity.test`, including random dependency changes compared with a plain model |
-| AC06 Consistency | Partly (corrected 2026-12-19) | `reactivity.test`: diamonds, grouping, bounded cycles of computed values and effects. Other endless updates can hang the page: see [Scheduler redesign](docs/SCHEDULER-REDESIGN.md) |
+| AC06 Consistency | Partly (corrected 2026-12-19) | `reactivity.test`: diamonds, grouping, cycles; `scheduler.test`: loops inside an update end and are reported. Loops across promises are not ended. See the [scheduler redesign report](SCHEDULER-REDESIGN-REPORT.md) |
 | AC07 Store | Pass | `store.test`, `components.test` (shared state) |
 | AC08 Atomicity | Pass | `store.test`: failed actions, frozen snapshots |
 | AC09 Isolation | Pass | `store.test` and `examples/todo/test`, in Node.js |
@@ -74,7 +74,7 @@ Files are in `packages/axiomjs/test` (`unit/`, `browser/`, `types/`) and `tests/
 | AC21 Tools | Pass | `store.test` (history), `admin.spec` (redaction), `todo.spec` (not loaded by default) |
 | AC22 Modularity | Pass | `npm run size` fails if an optional module reaches the core bundle |
 | AC23 Catalogue and dashboard | Pass | `catalog.spec`, `admin.spec` |
-| AC24 Cross-cutting | Pass | `instances.test` (UC05), axe-core checks and keyboard flows (UC06), AC12 and the 403 scenarios (UC07), [UC08](#maintenance-task-uc08) |
+| AC24 Cross-cutting | Partly (corrected 2026-12-19) | `instances.test` (UC05, with [two known defects](SCHEDULER-REDESIGN-REPORT.md#remaining-defects) beside a runaway or very long update), axe-core checks and keyboard flows (UC06), AC12 and the 403 scenarios (UC07), [UC08](#maintenance-task-uc08) |
 | AC25 Replay | Pass | `store.test` (history), `todo.spec` |
 | AC26 Persistence | Pass | `store.test` (persist), `todo.spec` |
 
@@ -151,7 +151,7 @@ The agent found no framework defects, but reported missing documentation: runnin
 - When every row of a list reads the same value, such as a selected ID, changing it checks every row.
 - The existing Continuum workflow on GitHub was already failing because its secrets are missing. It was not changed, and there is no CI for these tests yet.
 
-The part of AC06 that is not met is left to the [scheduler redesign](docs/SCHEDULER-REDESIGN.md). Nothing else in the acceptance criteria is deferred.
+What is not met of AC06 and AC24 is in the [scheduler redesign report](SCHEDULER-REDESIGN-REPORT.md). Nothing else in the acceptance criteria is deferred.
 
 ## Status
 
