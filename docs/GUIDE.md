@@ -387,6 +387,7 @@ Changes can cause further changes without end: an effect that writes what it rea
 - Nothing is lost. The work that was left waits, and continues at the next change from outside that reaches the application, meaning a change of something it has read. Until then its page may be out of date. If the cause is still there, it is stopped and reported again.
 - Other applications continue, also when they read what the stopped one changes. Known exceptions: if an application keeps producing more work, those it mounted during an update are stopped with it, such as a fallback mounted by `onError`; a stopped application can miss a change from a long update that began before the stop, until the next change; and a loop through about five or more applications can stop one that only follows it. See the [report](../SCHEDULER-REDESIGN-REPORT.md#remaining-defects).
 - Loops across separate updates, such as an effect that changes its own state after a promise or through a `resource`, are not stopped, as each step looks like an ordinary change. The browser keeps getting its turn, so the page still responds.
+- Ending a loop can take time, up to about 10 seconds in the extreme cases measured, such as one that recreates 10,000 rows in every round. The browser gets its turns meanwhile, but a single round can block it for a second or more.
 - The framework cannot interrupt your own code. A `while (true)`, very slow functions called again and again, or promises that keep calling `mount` or each other can still block the page.
 
 To find out what happened, and why:
