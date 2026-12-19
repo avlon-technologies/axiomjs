@@ -83,6 +83,7 @@ export function patch(old: Content, value: unknown, owner: Owner): Content {
 /** A reaction that owns rendered content. */
 abstract class Region extends Reaction implements Block {
   content: Content | undefined = undefined;
+  abstract readonly label: string;
   abstract view(): unknown;
   abstract accept(view: View): boolean;
 
@@ -241,10 +242,6 @@ class List extends Reaction implements Block {
     super(owner);
     document.createDocumentFragment().append(this.last);
     this.accept(view);
-  }
-
-  get label(): string {
-    return "List";
   }
 
   get first(): Node {

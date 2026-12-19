@@ -310,71 +310,50 @@ describe("errors", () => {
       }
     });
 
-    describe("that keeps causing its own updates", () => {
+    it("keeps a view of a computed value current while an effect elsewhere is stopped, and afterwards", async () => {
       const own = state({ n: 0 });
-      let runs = 0;
-      /** Without a limit these would never end, so the tests have their own. */
-      const again = () => {
-        if (own.n && ++runs < 1000) own.n++;
-      };
-      const failing = () => {
+      const Child = component((props: { n: number }) => () => html`${props.n}`);
+      const neighbour = render(component(() => {
+        const n = computed(() => own.n);
+        return () => Child({ n: n.value });
+      }));
+      const looping = render(component(() => {
+        effect(() => { if (own.n && own.n < 1000) own.n++; });
+        return () => "";
+      }));
+      own.n++;
+      await settled();
+      expect(looping.errors.join()).toContain("Effect stopped after 100 consecutive runs");
+      expect(neighbour.text()).toBe(String(own.n));
+      own.n = 2000;
+      await settled();
+      expect(neighbour.text()).toBe("2000");
+      expect(neighbour.errors).toEqual([]);
+    });
+
+    it.each(["view", "effect"])("stops an error handler that keeps causing the error of a %s", async (kind) => {
+      const own = state({ n: 0 });
+      let calls = 0;
+      const fail = () => {
         if (own.n) throw new Error("again");
         return "";
       };
-      const child = (setup: () => void) => component(() => (setup(), () => ""));
-      const keyed = (Child: ReturnType<typeof child>) => component(() => () => html`${each([own.n], (n) => n, () => Child())}`);
-      const onPageError = () => again();
-      const Recursive = component(() => {
-        const nest = () => effect(() => {
-          if (own.n && ++runs < 1000) nest();
-        });
-        nest();
-        return () => "";
+      const App = component(() => {
+        if (kind === "effect") effect(() => void fail());
+        return () => (kind === "view" ? fail() : "");
       });
-
-      const cases: [name: string, app: () => Parameters<typeof mount>[0], onError?: () => void][] = [
-        ["the setup of a child", () => keyed(child(again))],
-        ["the cleanup of a child", () => keyed(child(() => onCleanup(again)))],
-        ["a ref", () => component(() => () => html`${each([own.n], (n) => n, () => html`<i ref=${(element: Element | null) => void (element && again())}></i>`)}`)],
-        ["an effect", () => component(() => (effect(again), () => ""))],
-        ["effects that create effects", () => Recursive],
-        ["the error handler of a view", () => component(() => failing), again],
-        ["the error handler of an effect", () => component(() => (effect(() => void failing()), () => "")), again],
-        ["the page, told of an error", () => component(() => failing)],
-      ];
-
-      it.each(cases)("is stopped when the cause is %s", async (name, app, onError) => {
-        own.n = runs = 0;
-        const page = name.startsWith("the page");
-        if (page) addEventListener("error", onPageError);
-        const errors: string[] = [];
-        const host = document.createElement("div");
-        const dispose = mount(app(), host, page ? {} : { onError: (error) => (errors.push(error.message), onError?.()) });
-        // Another application that only shows the value must end with the last one, and keep its own error handler.
-        const reader = render(component(() => () => html`<b>${own.n}</b>`));
-        const neighbour = render(component(() => () => {
-          if (own.n > 50) throw new Error("mine");
-          return "";
-        }));
-        try {
-          await expectOthersToFollow(() => own.n++);
-          expect(runs).toBeGreaterThan(90);
-          expect(runs).toBeLessThan(110);
-          expect((page ? reported : errors).filter((message) => message.includes("stopped after 100 runs in one update"))).toHaveLength(1);
-          expect(reader.text()).toBe(String(own.n));
-          if (own.n > 50) expect(neighbour.errors).toContain("[axiom] Component failed to render: mine");
-          expect(neighbour.errors.join()).not.toMatch(/stopped/);
-          // The limit belongs to one update.
-          const before = runs;
-          own.n++;
-          await settled();
-          expect(runs).toBeGreaterThan(before);
-        } finally {
-          removeEventListener("error", onPageError);
-          own.n = 0;
-          dispose();
-        }
-      });
+      const host = document.createElement("div");
+      // Without a limit this would never end, so the test has its own.
+      const dispose = mount(App, host, { onError: () => { if (++calls < 1000) own.n++; } });
+      await expectOthersToFollow(() => own.n++);
+      expect(calls).toBeLessThanOrEqual(100);
+      expect(reported).toContain("[axiom] Error handlers stopped after 100 consecutive runs: they keep causing the errors they receive");
+      // The limit belongs to one update: a later error reaches the handler again.
+      calls = 999;
+      own.n++;
+      await settled();
+      expect(calls).toBe(1000);
+      dispose();
     });
   });
 

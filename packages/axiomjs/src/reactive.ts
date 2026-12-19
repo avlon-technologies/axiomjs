@@ -219,8 +219,6 @@ export interface Owner {
 export abstract class Reaction extends Target implements Owner {
   readonly id = ++ids;
   readonly owner: Owner | undefined;
-  /** How often it ran in the current flush and caused more work; see `flush`. */
-  turn = inherited;
   cleanups: (() => void)[] | undefined = undefined;
 
   constructor(by: Owner | undefined) {
@@ -228,7 +226,6 @@ export abstract class Reaction extends Target implements Owner {
     this.owner = by;
   }
 
-  abstract readonly label: string;
   abstract execute(): void;
 
   stale(): void {
@@ -274,10 +271,6 @@ export class Effect extends Reaction {
     super(by);
   }
 
-  get label(): string {
-    return "Effect";
-  }
-
   override stale(): void {
     enqueue(this, effects);
   }
@@ -301,7 +294,6 @@ let flushing = false;
 
 function enqueue(reaction: Reaction, into: Reaction[]): void {
   into.push(reaction);
-  enqueued++;
   pending ??= Promise.resolve().then(flush);
 }
 
@@ -313,51 +305,50 @@ export function rerun(reaction: Reaction): void {
   if (idle) reaction.stale();
 }
 
-const MAX_RUNS = 100;
-/** `turn` counts from here in this flush. A new flush moves it on, which resets every count. */
-let floor = 0;
-/** The count that a reaction created now starts with, so that replacing a reaction does not reset the count. */
-let inherited = 0;
-let enqueued = 0;
+const MAX_ROUNDS = 100;
+/** Whether an `onError` ran in this round, and the number of such rounds in this flush. */
+let handled = false;
+let handledRounds = 0;
 
 export function flush(): void {
   if (flushing) return;
   flushing = true;
-  floor += 1000;
-  const limit = floor + MAX_RUNS;
+  handled = false;
+  let rounds = 0;
   while (queue.length || effects.length) {
+    if (handled && ++handledRounds === MAX_ROUNDS) {
+      report(new Error("they keep causing the errors they receive"), undefined, `Error handlers stopped after ${MAX_ROUNDS} consecutive runs`);
+    }
+    handled = false;
     let batch = queue;
     if (batch.length) queue = [];
     else {
       batch = effects;
       effects = [];
+      // Rendering cannot write, so only effects and error handlers can keep a flush going.
+      if (++rounds > MAX_ROUNDS) {
+        rounds = 0;
+        for (const effect of batch) {
+          if (effect.disposed) continue;
+          effect.status = CLEAN;
+          report(new Error("it keeps changing state that it also reads"), effect, `Effect stopped after ${MAX_ROUNDS} consecutive runs`);
+        }
+        continue;
+      }
     }
     // Parents are created before children, so they update (or remove) them first.
     batch.sort((a, b) => a.id - b.id);
     for (const reaction of batch) {
-      if (reaction.disposed) continue;
-      const turn = Math.max(reaction.turn, floor);
-      inherited = turn + 1;
-      if (turn >= limit) {
-        // Reported once. Whatever the report causes must not start the reaction again.
-        reaction.turn = inherited;
-        reaction.status = CLEAN;
-        if (turn === limit) report(new Error("it keeps causing updates of what it reads"), reaction, `${reaction.label} stopped after ${MAX_RUNS} runs in one update`);
-        continue;
-      }
-      const before = enqueued;
       // Every application shares this loop, so nothing may escape from one of them.
       try {
         reaction.update();
       } catch (error) {
         report(error, reaction, "Update failed");
       }
-      // Only a run that causes more work can keep the loop going. Others may follow it to the end.
-      if (enqueued > before) reaction.turn = inherited;
     }
   }
-  inherited = 0;
   flushing = false;
+  handledRounds = 0;
   pending = undefined;
 }
 
@@ -419,10 +410,13 @@ export function report(cause: unknown, by: Owner | undefined, doing: string): vo
   const error = new Error(`[axiom] ${doing}: ${messageOf(cause)}`, { cause });
   let at = by;
   while (at && !at.onError) at = at.owner;
+  if (handledRounds >= MAX_ROUNDS) at = undefined;
   // A handler that throws must not interrupt the update, which other applications share.
   try {
-    if (at) at.onError!(error);
-    else if (globalThis.reportError) globalThis.reportError(error);
+    if (at) {
+      handled = true;
+      at.onError!(error);
+    } else if (globalThis.reportError) globalThis.reportError(error);
     else console.error(error);
   } catch (failure) {
     if (at) report(failure, undefined, "Error handler failed");

@@ -226,7 +226,7 @@ describe("effect", () => {
     effect(() => void (seen = s.other));
     s.other = 7;
     await settled();
-    expect(errors[0]).toMatch(/Effect stopped after 100 runs in one update/);
+    expect(errors[0]).toMatch(/stopped after 100 consecutive runs/);
     expect(seen).toBe(7);
   });
 

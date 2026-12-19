@@ -45,10 +45,6 @@ export class Control extends Reaction implements EventListenerObject {
     this.execute();
   }
 
-  get label(): string {
-    return "Binding";
-  }
-
   execute(): void {
     const { element, name } = this;
     const binding = this.#binding!;
