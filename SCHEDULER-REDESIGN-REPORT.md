@@ -11,7 +11,15 @@ Date: 2026-12-19. Branch: `scheduler-redesign`, compared with `main` at `404d4a2
 
 The final verification found the two remaining defects. As agreed beforehand, no further round of corrections was started.
 
-**Recommendation:** merge as an improvement with known limits, keep G-018 open, and correct defects A and B as separate, bounded work. If UC05 must hold without exception first, do not merge yet. The decision is the team's.
+## Recommendation: MERGE
+
+The redesign is a material improvement over `main`, and its remaining limitations are acceptable.
+
+- **What it removes is worse than what it leaves.** On `main`, ordinary mistakes, such as a child's setup that changes what its parent reads, block the whole page without end. An application can also permanently lose an effect because of a loop in another one, and a finite chain of more than 100 effects is cut short.
+- **What it leaves needs a rare combination.** Defects A and B each need an application that is being stopped, and a second, unusual condition. Neither occurred in the reference applications or in an ordinary pattern that was tested.
+- **The cost is small:** 623 bytes, no measurable loss of speed, and 0.01 to 0.02 in the memory ratio.
+
+**Conditions:** G-018 stays open, defects A and B are recorded as follow-up work, and UC05 is not reported as met. The team decides about the merge and about the model. Nothing has been merged.
 
 ## Original defects and their causes
 
@@ -93,33 +101,77 @@ One reviewer examined the first version against the rules, then verified the cor
 | 1. A large list loaded by an effect was stopped | Fixed |
 | 2. An application that only followed a loop was stopped | Fixed |
 | 3. A `<select>` restarted its stopped application | Fixed |
-| 4. An application mounted by a looping one was stopped | Fixed for loops that repeat; see A |
+| 4. An application mounted by a looping one was stopped | Fixed for loops that repeat; for growth see A |
 | 5. Separate changes shared one limit | Fixed for the cases reported; see B |
 | 6. A promise loop that calls `mount()` never gives the browser a turn | Unchanged from `main`; documented |
 
 ## Remaining defects
 
-**A. An application that grows without end also stops those it mounted during an update.** They share one count of work, and exceeding it stops all of them. Example: an `onError` that replaces a failed application by a fallback. If the failed one multiplied its effects, the fallback's effects do not run and it is reported as stopped. On `main` such growth never ended. Likely correction: share the count, but not the stop.
+Both are violations of UC05. The triggers below follow from the code; the effects were measured in Chromium, Firefox and WebKit unless stated.
 
-**B. A stopped application can ignore a legitimate change from an older update that still runs.** Example: one application takes 900 rounds; meanwhile another is stopped, and its cause is removed. When the long chain then writes what the second one shows, that stays out of date until the next change, and it is reported again. The order of changes is judged by when they began. Likely correction: compare with the exact change that was stopped.
+### A. Growth without end also stops mounted applications
 
-**Minor**
-- In a loop through about five or more applications, one that only follows can be stopped first.
-- Applications that each mount two more do end, but only after 462,144 mounts and 231,073 separate reports, in 3.6 s without a turn of the browser.
+| | |
+|---|---|
+| **Trigger** | All three: (1) an application was mounted *while an update ran*, so from an effect, `onError`, `ref`, cleanup or setup during an update. It then shares one count of work with the application that mounted it, for as long as both exist. Mounting from an event handler, a timer, a promise or the start of the page does not do this. (2) One of them causes *more work in one round than the allowance*: 400,000 divided by the number of rounds, at least 20,000. A loop that merely repeats does not. (3) The other one has work waiting in that update. |
+| **Impact** | The innocent application is stopped too, shows old content, and its own `onError` receives a report. It continues at the next change of something it has read. A fallback mounted by `onError` may have read nothing that changes again, and then stays incomplete: in the test it kept showing "initial", and its effect never ran. Other applications are not affected. |
+| **On `main`** | The fault is new. When growth is really endless, `main` is worse, as it does not stop it and the whole page blocks. When growth is large but ends by itself, the branch is worse: `main` completed such a case, limited by the test, and kept the mounted application current. |
+| **Likelihood** | Low. Self-triggering effects are the common mistake, and they repeat and do not grow. Growth needs each round to create more than the one before. The most plausible case is a fallback mounted by `onError` after such a mistake. |
+| **Severity** | Moderate: wrong content in a second application and a report that blames it, but no blocked page. |
+| **Disposition** | Accept for the merge, document, correct separately. Likely correction: share the count, but not the stop. Until then, mount a fallback from a promise or timer, so that it does not belong to the update. |
 
-**Limits by design**
-- A stopped application continues only at a change of something it has read. An effect stopped before its first run has read nothing.
-- A loop of errors can call `onError` about 1,000 times.
+### B. A stopped application can miss a change from an older update
+
+| | |
+|---|---|
+| **Trigger** | All three: (1) one update takes so many rounds, about 200 without a pause, that the browser gets a turn before it ends. (2) During that time a newer change causes another application to be stopped. (3) The older update then writes something that the stopped application shows. A variant: a new change reaches the stopped application through an effect that already waits because of the older update. |
+| **Impact** | The stopped application does not show that value until the next change that reaches it. If it was stopped for growth and its cause has since been removed, it is stopped and reported a second time, although it no longer loops. Its work is kept, not lost. The long update itself completes. |
+| **On `main`** | The fault is new, but `main` does not handle the situation either: it stops a chain of effects after 100 rounds. In the variant, `main` did show the new value, but stopped the two other applications. For the first form there is no useful comparison, as the long chain never finishes there. |
+| **Likelihood** | Very low. A legitimate update of about 200 rounds is already unusual, and it has to overlap with a faulty application and then write what that one shows. |
+| **Severity** | Low to moderate: old content in an application that was already reported as faulty, until the next change. |
+| **Disposition** | Accept for the merge, document, correct separately. Likely correction: compare with the exact change that was stopped, not with its age. |
+
+### Other differences from `main` that are worse
+
+| Difference | Assessment |
+|---|---|
+| In a loop through about five or more applications, one that only follows can be stopped first. `main` kept it current (measured with eight). | Minor regression; rare |
+| Loops that `main` ended quickly can take longer, as 1,000 rounds are allowed and not 100: 9.8 s against 1.2 s when 10,000 rows are recreated in every round, 10.2 s against 0.2 s for an effect loop with 400 chained views. The browser gets turns; the longest block was 1.4 s. | Acceptable; the price of completing long chains |
+| A loop of errors can call `onError` about 1,000 times and not 100. | Acceptable |
+| After about 200 updates without a pause for the browser, the next one waits for that pause. | Acceptable; intended |
+
+Applications that each mount two more do end, but only after 462,144 mounts and 231,073 separate reports, in 3.6 s without a turn. On `main` this had not stopped at 300,000 mounts, where the test ended.
+
+**Limits by design:** a stopped application continues only at a change of something it has read, and an effect stopped before its first run has read nothing. A promise loop in which application code calls `mount()` in each step can still block the page, as on `main`.
 
 **Not tested:** background tabs, where the browser slows down timers and so the turns.
+
+## Compared with `main`
+
+| Situation | `main` | Branch |
+|---|---|---|
+| Loop through setup or cleanup of a child, `ref` or the page's error listener | Page blocks without end | Ends, reported once |
+| Effects or list entries that multiply | Page blocks without end | Ends, reported once; see A |
+| Loop through a promise or resource | Page blocks without end | Not ended, but the page keeps responding |
+| Effect of another application that waits when a loop is stopped | Can be lost for good | Completes |
+| Error of another application after a loop of errors | Goes to the page | Goes to its own handler |
+| Finite chain of 101 to 1,000 effects | Cut short | Completes |
+| Application mounted during growth that does end | Stays current | Can be stopped (A) |
+| Change from a long update to a stopped application | The long update is itself cut short | Can be missed until the next change (B) |
+| Follower of a loop through many applications | Stays current | Can be stopped |
 
 ## Continuum
 
 Assessed at `118ad16` with Continuum 0.62.0: **CONTRADICTED**, because G-017 and G-018 are recorded as open gaps. The assessor cannot run this repository's combined test script, so it counted no test results. A full report needs a pushed commit with a successful CI run.
 
-| | Assessment |
-|---|---|
-| ConsistentUpdates (AC06, G-017) | Good evidence for loops inside an update. Whether the boundary for promises satisfies "cycles do not hang the browser" is for the team to decide; until then it is not claimed as met |
-| IndependentApplications (UC05, G-018) | The recorded cases are fixed. Defects A and B contradict it, so G-018 should stay open |
+The status alone does not decide the recommendation; the same two requirements are contradicted on `main`, and more severely.
 
-The requirements, the model and the gaps were not changed. Three business rules in the accepted model (`ChangesSettleTogether`, `EffectCyclesAreBounded`, `FailuresStayLocal`) describe the old loop and would be wrong after a merge. [A proposed change](docs/proposals/scheduler-redesign.adl-change) updates them. Continuum confirms that it applies; it is not adopted.
+| Requirement or rule | Status on the branch |
+|---|---|
+| `IndependentApplications` (UC05, G-018) | **Still contradicted**, by defects A and B and by the follower in a loop of many applications. The cases recorded in G-018 are fixed. The gap stays open |
+| AC24, of which UC05 is a part | Met in part |
+| `ConsistentUpdates` (AC06, G-017) | **Not established.** Loops inside an update end, with good evidence. As it is worded, "cycles do not hang the browser" is still contradicted by a promise loop that calls `mount()` in each step. Whether that belongs to the framework is for the team to decide; the gap stays open until then |
+| Rule `FailuresStayLocal` | Contradicted by A and B, in the same cases |
+| Rules `ChangesSettleTogether` and `EffectCyclesAreBounded` | Describe the old loop. The branch departs from them on purpose |
+
+The requirements, the model and the gaps were not changed. Three business rules in the accepted model (`ChangesSettleTogether`, `EffectCyclesAreBounded`, `FailuresStayLocal`) describe the old loop and would be wrong after a merge. [A proposed change](docs/proposals/scheduler-redesign.adl-change) updates them. It names defects A and B as exceptions and leaves both requirements as they are. Continuum confirms that it applies; it is not adopted.
