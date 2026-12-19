@@ -1,0 +1,191 @@
+{
+  "continuum-recovery-gaps": "continuum-recovery-gaps/1",
+  "note": "What this recovery could not establish, and what it deliberately left out. A clean compile closes nothing here.",
+  "states": [
+    "needs-evidence",
+    "unknown",
+    "deferred",
+    "out-of-scope",
+    "not-architectural",
+    "rejected"
+  ],
+  "narrative": "Two requirements are contradicted by the code, each shown by a probe in three browser engines. The rest are decisions nobody has recorded, or evidence the repository does not hold.",
+  "gaps": [
+    {
+      "id": "G-001",
+      "state": "unknown",
+      "nature": "contradiction",
+      "gap": "A hostile URL value can execute script: a javascript URL bound to the values attribute of an SVG animate element that animates href is not blocked.",
+      "detail": "AC12 says hostile URL values execute no script. The check looks only at the attribute names in URL_NAME, which include to but not values. Probe at this revision, in a disposable clone: a component rendered <a><animate attributeName=\"href\" values=${url}></a> with a javascript URL; after a dispatched click the script had run in Chromium, Firefox and WebKit, and nothing was reported. The same value bound to the to attribute was blocked. The attributes from and by are equally outside the list but were not probed. It needs a template that animates href with an untrusted value. The existing safety tests pass; they try href, action and src. Requirement left without satisfies or verifies. Closing it: correct the check and add a test, then recover that commit.",
+      "elements": [
+        "::Axiom.Framework.DataBinding.HostileValuesDoNotExecute",
+        "::Axiom.Framework.ReactiveCore.Templates"
+      ],
+      "evidence": [
+        "docs/ACCEPTANCE-CRITERIA.md:22",
+        "docs/DATA-BINDING.md:39",
+        "packages/axiomjs/src/template.ts:37",
+        "packages/axiomjs/src/template.ts:299-324"
+      ]
+    },
+    {
+      "id": "G-002",
+      "state": "unknown",
+      "nature": "contradiction",
+      "gap": "After an in-page anchor jump, a denied back step leaves the address and the view disagreeing.",
+      "detail": "AC18 and the routing specification require the UI and the URL to agree. The browser's own entry for an anchor jump carries no router position, so commit records position 0, and undoing a later denial steps the wrong distance. Probe at this revision, in a disposable clone: first, secret, other, click on #x, then the guard of secret begins to deny and history goes back two entries; the address became first while the page still showed other, in Chromium, Firefox and WebKit. The existing test covers a denied back without an anchor jump, and passes. Requirement left without satisfies or verifies. Closing it: correct the position tracking and add a test, then recover that commit.",
+      "elements": [
+        "::Axiom.Framework.UrlNavigation.CorrectNavigation",
+        "::Axiom.Framework.Routing.GuardsDecideFirst",
+        "::Axiom.Framework.Routing.Router"
+      ],
+      "evidence": [
+        "docs/ACCEPTANCE-CRITERIA.md:28",
+        "docs/ROUTING.md:47",
+        "packages/axiomjs/src/router.ts:188-200",
+        "packages/axiomjs/src/router.ts:233-248",
+        "packages/axiomjs/src/router.ts:250-257"
+      ]
+    },
+    {
+      "id": "G-003",
+      "state": "needs-evidence",
+      "nature": "insufficient-evidence",
+      "gap": "No owner of the system or of any context is stated.",
+      "detail": "The license names a copyright holder, which is not architectural ownership. Looked for CODEOWNERS, maintainers and package author fields. This is why the compiler reports contexts without an owning actor. Closing it: the team names the owner.",
+      "elements": [
+        "::Axiom"
+      ]
+    },
+    {
+      "id": "G-004",
+      "state": "unknown",
+      "nature": "unresolved-question",
+      "gap": "The toolkit size, speed, memory and teardown budgets are proposed and have not been adopted or rejected.",
+      "detail": "They are not modelled as requirements. The implementation report recommends adopting them and asks whether the memory budget includes the DOM: it reports 1.44 times by hand with the DOM and 2.41 times for the JavaScript heap alone, against a proposed 1.5. The toolkit size was measured here at 13,464 bytes against 20,000. The benchmark was not run in this recovery. Closing it: an owner decision on each budget and on the definition of memory.",
+      "elements": [
+        "::Axiom.Framework.CompactDelivery"
+      ],
+      "evidence": [
+        "docs/DESIGN-PRINCIPLES.md:91-96",
+        "IMPLEMENTATION-REPORT.md:107-114"
+      ]
+    },
+    {
+      "id": "G-005",
+      "state": "unknown",
+      "nature": "unresolved-question",
+      "gap": "How the package and the applications are released and hosted is not established.",
+      "detail": "The package is private and unpublished, and no hosting or deployment descriptor exists. Only the local environment is modelled. Closing it: a decision on publication and, if the applications are to be hosted, where.",
+      "elements": [
+        "::Axiom.AxiomjsPackage",
+        "::Axiom.CounterSite",
+        "::Axiom.TodoSite",
+        "::Axiom.ProductCatalogueSite",
+        "::Axiom.AdminDashboardSite"
+      ],
+      "evidence": [
+        "packages/axiomjs/package.json:4",
+        "README.md:11"
+      ]
+    },
+    {
+      "id": "G-006",
+      "state": "needs-evidence",
+      "nature": "insufficient-evidence",
+      "gap": "No automated pipeline runs the project's own checks.",
+      "detail": "The only workflow is the architecture gate. Passing results exist only for runs somebody started by hand, including the runs made for this recovery. Closing it: a workflow that runs npm run verify.",
+      "elements": [
+        "::Axiom.Framework.ApplicationDevelopment"
+      ],
+      "evidence": [
+        ".github/workflows/continuum.yml",
+        "IMPLEMENTATION-REPORT.md:152"
+      ]
+    },
+    {
+      "id": "G-007",
+      "state": "needs-evidence",
+      "nature": "insufficient-evidence",
+      "gap": "Behaviour on real Safari, mobile devices, screen readers and physical input methods is untested.",
+      "detail": "The tests use Playwright's engines, axe-core and simulated composition events. Closing it: manual or device testing.",
+      "elements": [
+        "::Axiom.Framework.CompactDelivery.AccessibleInteraction"
+      ],
+      "evidence": [
+        "IMPLEMENTATION-REPORT.md:148"
+      ]
+    },
+    {
+      "id": "G-008",
+      "state": "unknown",
+      "nature": "unresolved-question",
+      "gap": "Whether two applications that each have a router may share one page is not stated.",
+      "detail": "Each mounted router listens to the same document clicks, popstate and history entries. The documents promise independent applications in one page, and the test of that promise uses an application without a router. Not probed. Closing it: a statement of the intended limit, or a test.",
+      "elements": [
+        "::Axiom.Framework.Routing.Router",
+        "::Axiom.Framework.ComponentComposition.IndependentApplications"
+      ],
+      "evidence": [
+        "docs/USE-CASES.md:16",
+        "packages/axiomjs/src/router.ts:272-285"
+      ]
+    },
+    {
+      "id": "G-009",
+      "state": "unknown",
+      "nature": "unresolved-question",
+      "gap": "Errors of guards, store observers and persistence go to the page, not to the error handler of the application.",
+      "detail": "Documented behaviour, but with several applications in one page such an error cannot be attributed to one of them. Whether that is intended for the isolation promised by UC05 is not stated. Closing it: an owner ruling.",
+      "elements": [
+        "::Axiom.Framework.ReactiveCore.FailuresStayLocal",
+        "::Axiom.Framework.ComponentComposition.IndependentApplications"
+      ],
+      "evidence": [
+        "docs/GUIDE.md:381",
+        "packages/axiomjs/src/router.ts:208-212",
+        "packages/axiomjs/src/store.ts:167-185"
+      ]
+    },
+    {
+      "id": "G-010",
+      "state": "needs-evidence",
+      "nature": "insufficient-evidence",
+      "gap": "That an agent can extend an application from the documentation alone (UC08) rests on one reported exercise.",
+      "detail": "The implementation report describes it; nothing in the repository reproduces it, so it is not modelled as a requirement. Closing it: repeat the exercise, or accept the report.",
+      "elements": [
+        "::Axiom.CodingAgent"
+      ],
+      "evidence": [
+        "IMPLEMENTATION-REPORT.md:131-143"
+      ]
+    },
+    {
+      "id": "G-011",
+      "state": "needs-evidence",
+      "nature": "insufficient-evidence",
+      "gap": "No test checks that a second inspector is refused.",
+      "detail": "The rule is read from the code only. Closing it: a test.",
+      "elements": [
+        "::Axiom.Framework.Diagnostics.OneInspectorAtATime"
+      ],
+      "evidence": [
+        "packages/axiomjs/src/devtools.ts:130-133"
+      ]
+    },
+    {
+      "id": "G-012",
+      "state": "not-architectural",
+      "nature": "unresolved-question",
+      "gap": "The acceptance document still calls every criterion unverified while the implementation report marks all 26 as passed.",
+      "detail": "A status difference between two documents. This recovery relies on neither: it ran the checks, and finds AC12 and AC18 contradicted. Closing it: update the documents.",
+      "elements": [
+        "::Axiom"
+      ],
+      "evidence": [
+        "docs/ACCEPTANCE-CRITERIA.md:7",
+        "IMPLEMENTATION-REPORT.md:48-79"
+      ]
+    }
+  ]
+}

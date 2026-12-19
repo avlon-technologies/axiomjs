@@ -1,0 +1,48 @@
+{
+  "continuum-recovery-activities": "continuum-recovery-activities/1",
+  "activities": [
+    {
+      "activity": "semantic-review",
+      "method": "Carried the review of the previous revision forward and reviewed what commit 2f2adfa changed: the URL check, the history positions of the router, their tests, and every element that cites them. Compared the moved citations in the changed files with their text. Ran npm run verify.",
+      "revision": "2f2adfa514f11b16028da46208014f90770e83cd",
+      "artifacts": [
+        "model/axiom.adl",
+        "evidence.json",
+        "gaps/gaps.json"
+      ],
+      "outcome": "The requirements on hostile values and navigation are satisfied and verified again: their new tests failed before the correction and pass after it, in Chromium, Firefox and WebKit. The rule on script URLs names the added attributes. One narrower question was recorded as G-013.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "Done by the author of the model, so it is not an independent review. G-004, G-008, G-009 and G-013 rest on reading only. The benchmark was not run."
+    },
+    {
+      "activity": "code-comparison",
+      "method": "At the previous revision, and for the four changed files at this one. Code to model: compared the exports of both package entry points, the imports between framework modules, the storage calls and the example applications with the model. Model to code: checked each service, rule, dependency, event and resource against its citation.",
+      "revision": "2f2adfa514f11b16028da46208014f90770e83cd",
+      "artifacts": [
+        "model/axiom.adl",
+        "packages/axiomjs/src",
+        "examples"
+      ],
+      "outcome": "The 22 public functions correspond to the 22 operations, and the module imports to the declared dependencies.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "Types and the two error classes are covered by descriptions, not by elements. The specifications under docs/examples were not read in full."
+    },
+    {
+      "activity": "candidate-conformance",
+      "method": "continuum conformance check continuum/recovery --worktree, after pinning the cited tests.",
+      "revision": "2f2adfa514f11b16028da46208014f90770e83cd",
+      "artifacts": [
+        "conformance-assessment.json"
+      ],
+      "outcome": "INCOMPLETE: no violations in the checks that ran. The two contradictions of the previous revision are gone because the code was corrected; no requirement was changed.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "The assessor does not drive the repository's chained test script, so it obtained no test results. Six pins were first written from a checkout with CRLF line endings and were called stale; their fingerprints were written again from an LF checkout of the same tests."
+    }
+  ]
+}

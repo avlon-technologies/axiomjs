@@ -1,0 +1,48 @@
+{
+  "continuum-recovery-activities": "continuum-recovery-activities/1",
+  "activities": [
+    {
+      "activity": "semantic-review",
+      "method": "Re-read the code behind the rules on persistence, store transitions, forms, resources, the HTTP client, history and error reporting, and the text at both ends of every cited range. Ran npm run verify. Probed two suspected defects in a disposable clone, in Chromium, Firefox and WebKit.",
+      "revision": "35274996451f6a459c2679973e6b6c87197527c5",
+      "artifacts": [
+        "model/axiom.adl",
+        "evidence.json",
+        "gaps/gaps.json"
+      ],
+      "outcome": "Two requirements contradicted by the code (G-001, G-002) and left without satisfies or verifies. One service citation that named a test instead of the code was corrected, and one rule that describes the code accurately was removed from the elements of G-001.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "Done by the author of the model, so it is not an independent review. G-004, G-008 and G-009 rest on reading only. The benchmark was not run."
+    },
+    {
+      "activity": "code-comparison",
+      "method": "Code to model: compared the exports of both package entry points, the imports between framework modules, the storage calls and the example applications with the model. Model to code: checked each service, rule, dependency, event and resource against its citation.",
+      "revision": "35274996451f6a459c2679973e6b6c87197527c5",
+      "artifacts": [
+        "model/axiom.adl",
+        "packages/axiomjs/src",
+        "examples"
+      ],
+      "outcome": "The 22 public functions correspond to the 22 operations, and the module imports to the declared dependencies.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "Types and the two error classes are covered by descriptions, not by elements. The specifications under docs/examples were not read in full."
+    },
+    {
+      "activity": "candidate-conformance",
+      "method": "continuum conformance check continuum/recovery --worktree, after pinning the cited tests.",
+      "revision": "35274996451f6a459c2679973e6b6c87197527c5",
+      "artifacts": [
+        "conformance-assessment.json"
+      ],
+      "outcome": "CONTRADICTED, on G-001 and G-002. No source, requirement or test was changed because of it. The wrong Inspector citation it exposed was corrected.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "The assessor does not drive the repository's chained test script, so it obtained no test results. It also calls some pins stale immediately after they were written, on unchanged files; the cause was not established."
+    }
+  ]
+}

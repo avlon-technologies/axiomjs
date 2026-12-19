@@ -1,0 +1,2933 @@
+{
+  "continuum-evidence": "continuum-evidence/1",
+  "normative": false,
+  "package": "axiom",
+  "anchored": null,
+  "recovery": {
+    "note": "Written by a Continuum architecture recovery. `status` is `derived` throughout: `verified` is a verifier-awarded state and an author must never write it.",
+    "profile": "continuum-recovery/1",
+    "repository": "axiom",
+    "commit": "2f2adfa514f11b16028da46208014f90770e83cd",
+    "treeDirty": true,
+    "manifest": "model/axiom.adl-manifest.json"
+  },
+  "elements": {
+    "bdc634ac-0f45-4b45-8285-6bb90f7aa613": {
+      "name": "Axiom",
+      "kind": "System",
+      "qualifiedName": "::Axiom",
+      "citations": [
+        "README.md:1-7",
+        "packages/axiomjs/package.json:1-17",
+        "packages/axiomjs/src/index.ts:1-19"
+      ]
+    },
+    "b6edc640-9069-47b9-a6a0-7735dd7ef1f0": {
+      "name": "AdminDashboardSite",
+      "kind": "Deployable",
+      "qualifiedName": "::Axiom.AdminDashboardSite",
+      "citations": [
+        "examples/admin-dashboard/package.json:5-9",
+        "examples/admin-dashboard/src/main.ts",
+        "docs/GUIDE.md:280"
+      ]
+    },
+    "030a1b3d-c0d2-4fe7-8fb3-c344f52b6608": {
+      "name": "ApplicationDeveloper",
+      "kind": "Actor",
+      "qualifiedName": "::Axiom.ApplicationDeveloper",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:13-14"
+      ]
+    },
+    "2af40061-45b4-459f-9592-f6c4d97967d4": {
+      "name": "ApplicationUser",
+      "kind": "Actor",
+      "qualifiedName": "::Axiom.ApplicationUser",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:9"
+      ]
+    },
+    "3ed0d3bd-27a9-4e97-a723-e3056092f061": {
+      "name": "AsyncSuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.AsyncSuite",
+      "citations": [
+        "packages/axiomjs/test/unit/async.test.ts:11-322"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource",
+          "fingerprint": "sha256:ace4f56ab12ee2e4df734140ae01b662a8ff721016bbe70d66e5effba4c85aa5"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http",
+          "fingerprint": "sha256:01e8ab44a43b8405d716642afdce4f9ee1c82994aa82d0c899a8585bbace6d2a"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form",
+          "fingerprint": "sha256:73385118ca3761d98f8e17a2d5881e80092089c8dda8c638c5cd97b1a0e2f88d"
+        }
+      ]
+    },
+    "726d40e5-27a5-450c-a7c2-e5b23b4a4250": {
+      "name": "AxiomjsPackage",
+      "kind": "Deployable",
+      "qualifiedName": "::Axiom.AxiomjsPackage",
+      "citations": [
+        "packages/axiomjs/package.json:1-17",
+        "packages/axiomjs/tsconfig.build.json"
+      ]
+    },
+    "2976b18c-76e9-4545-8847-9c47e8662ddf": {
+      "name": "BindingSuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.BindingSuite",
+      "citations": [
+        "packages/axiomjs/test/browser/binding.test.ts:9-400"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "one-way bindings > renders nullish, boolean, empty and numeric values consistently",
+          "fingerprint": "sha256:34d053fadc4607c38b5cb3836d282455ac4d12fde0d397505344e090550a9a24"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "one-way bindings > distinguishes attributes, boolean attributes and properties",
+          "fingerprint": "sha256:fb35fa2e251043c24eb6a808f8074c3d02ca1ae1471ddecfd70923d597f18387"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "one-way bindings > changes only the affected nodes",
+          "fingerprint": "sha256:6f6871a63836aeaef394e70a27abf5b8666bb7010f60e6b8e4c0f4775f60519f"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "one-way bindings > switches between text, templates, components and nodes",
+          "fingerprint": "sha256:27cb53bd3ea6c65478e875b39b8775e74d553083bbac503fdaba464f17bb9e11"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "one-way bindings > works inside tables, and svg attributes",
+          "fingerprint": "sha256:e1c97ad33d28dfa217baf690fa7e5e52883ba59faaa715182c62961179c7bef3"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "events",
+          "fingerprint": "sha256:80c8d9470f93ebf396152ef4f1999b09acdda38fa79b8ee5ce87853fd0ee2640"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings",
+          "fingerprint": "sha256:b333d2fa0f9dbce44ccdabc1e6308ec92ced9a7b32940751779c2d0bac585d39"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists",
+          "fingerprint": "sha256:520968deef57b9418de4ab0458babc150adc1a1841fd39f0ee402efdf99ef3c2"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety",
+          "fingerprint": "sha256:1551442233b61da6d3fdb7be53dd87688912007832282befb1b04394a8e78024"
+        }
+      ]
+    },
+    "5a0ab585-a03e-4831-99ba-79d5b2b04b8d": {
+      "name": "CatalogueScenarios",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.CatalogueScenarios",
+      "citations": [
+        "tests/e2e/catalog.spec.ts:5-128"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "searches, and reflects the query in the URL",
+          "fingerprint": "sha256:7a34eff9ebca923a39efaf9d8f96cc6adb16e52eaa68957ab9befba5d72c163d"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "fills the cart across pages, and follows back and forward",
+          "fingerprint": "sha256:46cd9e54c527294f20f33a7c8821d3f2be4b8d7af69120e40d13b8b0c66ce30f"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "opens and refreshes deep links, unknown products and unknown pages",
+          "fingerprint": "sha256:aece7b4bf2f3b76e938f0b2e91f2780905fa9fe799c982f382ddb493e0d26e24"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "shows the latest search when an older response arrives last",
+          "fingerprint": "sha256:9ae8f44bbcf5bdbf49537eb642445debe570bee1c1211cb385a40d66e5350385"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "sends one request for quick typing",
+          "fingerprint": "sha256:1c4e455d1a018ea96427f655a4e78192e9068ea4c16aded5505926e4b76e8710"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "offers a retry after a failure",
+          "fingerprint": "sha256:15162705187837e3448fc3e123caf93b6429e68e1a828faadf64088420aa8de6"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "ignores a detail request that was left pending",
+          "fingerprint": "sha256:a444b288c6ded03e5a4e388b614a406fe3550566837a04f94af43db740ff5213"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "leaves modified clicks to the browser",
+          "fingerprint": "sha256:2fcc3d3e6b5a9b54112488d97228f66b657df90d5f470ac22085a8df7068d366"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "works with the keyboard, and has no detectable accessibility problems",
+          "fingerprint": "sha256:be47d47b9357465f0ad8bd0d47d10c7a5e87e7228624224c299af4f4e2689343"
+        }
+      ]
+    },
+    "c764e9c5-d5ae-4af1-9f39-e8fe5ed09094": {
+      "name": "CodingAgent",
+      "kind": "Actor",
+      "qualifiedName": "::Axiom.CodingAgent",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:15"
+      ]
+    },
+    "696569e2-ae25-4e4b-bbbd-01f642e570bd": {
+      "name": "ComponentSuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.ComponentSuite",
+      "citations": [
+        "packages/axiomjs/test/browser/components.test.ts:18-284"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "composition > keeps independent state, reacts to inputs and reports output",
+          "fingerprint": "sha256:f053d5d5e5f18b6aa4d648dec5c848dbccf85a868b6f23c1896f4e7c6ebe2bce"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "composition > sets up once, and inputs are read-only",
+          "fingerprint": "sha256:811438e65b4188633cceab780fd169e82e956d16fe37847be518a0d939f4c123"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "composition > renders children, nothing, text and several nodes without wrappers",
+          "fingerprint": "sha256:47aac598c35877b9a5dcfe3b3354f312f4cfcb79d6b9cb14656a31e00d90d742"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "composition > only re-renders components that read what changed",
+          "fingerprint": "sha256:645247052c6c80bdbda105b797ab3bcc7e2d403c492dc6d076db906a44b62dbf"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "lifecycle",
+          "fingerprint": "sha256:a8e5934d38d1ee2f56b82962ae4f6752af14323a07c246e5959d966730e7c601"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors",
+          "fingerprint": "sha256:2db81f44f909a310794894ba765effefc2e9b3d460f56a63730aa4610d381be6"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "shared state",
+          "fingerprint": "sha256:e5d164dca0a2014ff20581c62b6c18472d4e7fd1dff7404cc6b5b7f8aaada58f"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "inspect",
+          "fingerprint": "sha256:295c02edb403a61ee5e1e3b31bd80cf59b461817ef0cd72842af5211a88bd25d"
+        }
+      ]
+    },
+    "72f8de96-4813-4cff-b2d9-41534f1c32a8": {
+      "name": "CounterScenarios",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.CounterScenarios",
+      "citations": [
+        "tests/e2e/counter.spec.ts:1-31",
+        "playwright.config.ts:6-17"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/counter.spec.ts",
+          "name": "independent counters with derived values",
+          "fingerprint": "sha256:854cc3685962849946eb36b8bdb201d5e0dd8bd55816d062ef8f032d9af99d77"
+        },
+        {
+          "file": "tests/e2e/counter.spec.ts",
+          "name": "keyboard use keeps focus",
+          "fingerprint": "sha256:cfd54134b7e340b80a0c47f4c008a2fa5b8148d083c57885f1f96f30e0ae63ec"
+        },
+        {
+          "file": "tests/e2e/counter.spec.ts",
+          "name": "has no detectable accessibility problems",
+          "fingerprint": "sha256:1e60457378475d426784ea544def0e6b53822c9d2b93548f992f2ee98c1697e0"
+        }
+      ]
+    },
+    "d4ffc9b2-0ab8-46be-bac0-019202fe34e4": {
+      "name": "CounterSite",
+      "kind": "Deployable",
+      "qualifiedName": "::Axiom.CounterSite",
+      "citations": [
+        "examples/counter/package.json:5-9",
+        "examples/counter/src/main.ts"
+      ]
+    },
+    "5a4cbfe9-edef-4b1f-b88f-f0b715640ede": {
+      "name": "DashboardScenarios",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.DashboardScenarios",
+      "citations": [
+        "tests/e2e/admin.spec.ts:16-161"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "keeps the layout while navigating between summary and list",
+          "fingerprint": "sha256:98c31b54d2edeb52d6a9cecc13ccd2488a4502f0fe6075a2b4a2fcc2ff9c2174"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "redirects editing without permission, while the service refuses independently",
+          "fingerprint": "sha256:cdf1c17340e5af3fde4dc76d116f207963632eb30c97f836514749428abfed8e"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "validates, saves once, and updates the list and summary",
+          "fingerprint": "sha256:22aeab486c380ad7555ee3f3423453028b99343204496abf79f74e294def4438"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "keeps edits after server validation and server failure",
+          "fingerprint": "sha256:069aaeed6aebae215d58bace3ac5fe8ec208967b1e69e0db84f05f407d44cabd"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "resets, and a late response does not touch a page that was left",
+          "fingerprint": "sha256:c8945b77f03e7669d4fea3e734c847b01549d7cf64fa6b39d2471a15386c29e8"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "applies the current permission to deep links, back and forward",
+          "fingerprint": "sha256:40e74f91b97b20b9c521c02348f6eac184af8103951800335cf82663b5c52fa7"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "recovers from a failed list",
+          "fingerprint": "sha256:239fbe480ea677f705dbcfe75660ff84b875f31d0f117cf41ebe161a772e6a42"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "explains state changes without exposing the token",
+          "fingerprint": "sha256:0260be7c102f4498099e0131ae2bccc3aec14f5b23ea59f8aa2e04fa9604b400"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "works with the keyboard, and has no detectable accessibility problems",
+          "fingerprint": "sha256:cd70ace505d7ee423ee96744a8e6db1aef64389827210336297aa0c51ad544f8"
+        }
+      ]
+    },
+    "45900201-a266-40e0-9fed-5fd4bc0fe395": {
+      "name": "FormSuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.FormSuite",
+      "citations": [
+        "packages/axiomjs/test/browser/forms.test.ts:6-94"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/forms.test.ts",
+          "name": "is usable by keyboard, with accessible error messages",
+          "fingerprint": "sha256:a6d4385ad297d8b7cee98ac00c1346b5eb89358ab34132107a22b0b8738da165"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/forms.test.ts",
+          "name": "shows a message after leaving a field",
+          "fingerprint": "sha256:94783a5bd64645ce5e230f78f8a434d989d452fa4ecfaf0a2e48db2b3057ab58"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/forms.test.ts",
+          "name": "does not lose a click to a message that appears when the field is left",
+          "fingerprint": "sha256:37627f3146cdf285c96d9bb376f896908bb69bc75c20a5499740b87a4dca2786"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/forms.test.ts",
+          "name": "aborts a pending resource when its component is removed",
+          "fingerprint": "sha256:f22e9abb39be06662ea1df7dc23f965fb2299e1ee0717c11254f13d08e61fd34"
+        }
+      ]
+    },
+    "7b32d77d-baec-475c-8cc1-4a481b78f249": {
+      "name": "Framework",
+      "kind": "Domain",
+      "qualifiedName": "::Axiom.Framework",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:5-7",
+        "packages/axiomjs/src/index.ts:1-19"
+      ]
+    },
+    "af49478d-0b13-464a-b63b-98091b6295c1": {
+      "name": "ApplicationDevelopment",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.ApplicationDevelopment",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:23",
+        "package.json:7-25"
+      ]
+    },
+    "fff44084-8555-4fb4-ade9-75a37f3d0e97": {
+      "name": "ReproducibleSetup",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ApplicationDevelopment.ReproducibleSetup",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:11",
+        "package.json:7-25",
+        "README.md:102-116"
+      ]
+    },
+    "6d070f60-46e9-438d-a8b2-5fadc958956b": {
+      "name": "TypedMistakesAreReported",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ApplicationDevelopment.TypedMistakesAreReported",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:12",
+        "packages/axiomjs/src/view.ts:118-119",
+        "packages/axiomjs/src/store.ts:7-26",
+        "packages/axiomjs/test/types/api.ts:1-118"
+      ]
+    },
+    "143f5aa2-438b-4b22-aa74-08951ecacf92": {
+      "name": "ApplicationDiagnostics",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.ApplicationDiagnostics",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:31",
+        "packages/axiomjs/src/devtools.ts:9-36",
+        "packages/axiomjs/src/devtools.ts:106-128"
+      ]
+    },
+    "806b9a92-4525-4da9-8699-62db9e7d4cd7": {
+      "name": "ObservableActions",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ApplicationDiagnostics.ObservableActions",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:23",
+        "packages/axiomjs/src/store.ts:167-227",
+        "packages/axiomjs/src/reactive.ts:384-393",
+        "packages/axiomjs/test/unit/store.test.ts:220-244"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "observe > reports outcomes, isolates failures, and stops",
+          "fingerprint": "sha256:747caeca5d3bcd14da19ab3215cda87cac963af7c3c417e41af4648b80877b9b"
+        }
+      ]
+    },
+    "2faed74e-8542-427d-b894-31fc1920a35e": {
+      "name": "SafeReplay",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ApplicationDiagnostics.SafeReplay",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:35",
+        "packages/axiomjs/src/devtools.ts:51-104",
+        "packages/axiomjs/test/unit/store.test.ts:276-330"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > is bounded, and replays in isolation without side effects",
+          "fingerprint": "sha256:1317f206d876e55b71623f0cb3f59a44d81e09e0bdf4191b180bfcc41ff46987"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > restores earlier states, stops and clears",
+          "fingerprint": "sha256:96b46103ef0407b39cbdb7ac856a2658f6152b7aa743c3c651d8bdd11ee61f68"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > identifies actions that cannot be replayed",
+          "fingerprint": "sha256:aa057e804c664b95432359c9b9aa3a81ef7f378b512283e50bbdd4ef7ddbda03"
+        }
+      ]
+    },
+    "384e6358-1483-48c3-8545-c37d2026db15": {
+      "name": "SeparableTools",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ApplicationDiagnostics.SeparableTools",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:31",
+        "packages/axiomjs/src/devtools.ts:38-162",
+        "docs/GUIDE.md:379-412",
+        "packages/axiomjs/test/unit/store.test.ts:265-274",
+        "tests/e2e/todo.spec.ts:99-105",
+        "tests/e2e/admin.spec.ts:135-145"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > hides redacted values but can still restore them",
+          "fingerprint": "sha256:5b4ef9c5cd624495087b08697dfc0a4606617aa12390465a1bb11f6b2dc81b9b"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "has no detectable accessibility problems, and loads devtools only on request",
+          "fingerprint": "sha256:084feb544ba653ee763c68371a07def95e57292f3b396348c6914166dd1e19b3"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "explains state changes without exposing the token",
+          "fingerprint": "sha256:0260be7c102f4498099e0131ae2bccc3aec14f5b23ea59f8aa2e04fa9604b400"
+        }
+      ]
+    },
+    "3d7f1036-b316-44d7-90a3-98835ba61b86": {
+      "name": "AsyncData",
+      "kind": "BoundedContext",
+      "qualifiedName": "::Axiom.Framework.AsyncData",
+      "citations": [
+        "packages/axiomjs/src/index.ts:17-19",
+        "docs/HTTP-AND-ASYNC.md"
+      ]
+    },
+    "8e22bb13-ab57-47c1-b0f2-5fa722de9648": {
+      "name": "FailuresAreDistinguished",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.AsyncData.FailuresAreDistinguished",
+      "citations": [
+        "packages/axiomjs/src/http.ts:29-51",
+        "packages/axiomjs/src/http.ts:65-131",
+        "packages/axiomjs/test/unit/async.test.ts:130-163"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http > distinguishes network, status, decoding and parsing failures",
+          "fingerprint": "sha256:15a6446cba934420db680f7fe0cc4ca9e2c5107449f068b0b4d73b1b8619b5e7"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http > reports cancellation as AbortError, not as a failure",
+          "fingerprint": "sha256:3fc5105266c2b3b9861e2d4eda968d209883448f8442312990d13e60e09705b8"
+        }
+      ]
+    },
+    "20a4d634-d427-408c-84e2-1b30400bdf9d": {
+      "name": "HttpClient",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.AsyncData.HttpClient",
+      "citations": [
+        "packages/axiomjs/src/http.ts:5-131"
+      ]
+    },
+    "ef709080-4c07-4fe3-be49-f2e0746b35be": {
+      "name": "HttpApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.AsyncData.HttpClient.HttpApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:19"
+      ]
+    },
+    "1d458580-3278-454f-bad6-1cd6d779a99d": {
+      "name": "CreateHttp",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.AsyncData.HttpClient.HttpApi.CreateHttp",
+      "citations": [
+        "packages/axiomjs/src/http.ts:53-65"
+      ]
+    },
+    "63438e0e-18f0-4b16-98e5-bf19b732e4e6": {
+      "name": "LatestLoadWins",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.AsyncData.LatestLoadWins",
+      "citations": [
+        "packages/axiomjs/src/resource.ts:28-86",
+        "packages/axiomjs/test/unit/async.test.ts:29-97"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > reloads when inputs change and ignores stale results",
+          "fingerprint": "sha256:6db5a04db07f64696a59bc384a4a222f99ddcf05df7f8bf81d3314eeceadc214"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > keeps data while reloading, and clears it on error",
+          "fingerprint": "sha256:74840c2c0142f8e408c40ba337162c386dc7a1468e27ec4b352647b04467cd18"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > cancels without an error",
+          "fingerprint": "sha256:f4fbb2231d3f3e51926799f8063a0129f3638d0333e3133785f8acc2e53d5753"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > debounces changes but not the first load or reload, and disposal cancels",
+          "fingerprint": "sha256:900e144881397ea817a2bbe3f19452c7939a07fc8400f0d94e532757ce02333f"
+        }
+      ]
+    },
+    "79b3cc7b-21dd-4664-af81-d47cf6aab73d": {
+      "name": "RequestsAreNeverRepeated",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.AsyncData.RequestsAreNeverRepeated",
+      "citations": [
+        "packages/axiomjs/src/http.ts:65-131",
+        "IMPLEMENTATION-REPORT.md:127",
+        "packages/axiomjs/test/unit/async.test.ts:165-176"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http > intercepts, and never repeats a request",
+          "fingerprint": "sha256:0a300e50b429ad127914d594b8b132437e0a9282e790a8526b7b10649e14ff59"
+        }
+      ]
+    },
+    "b5eb66d6-4824-4774-8116-ee378c89827a": {
+      "name": "Resources",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.AsyncData.Resources",
+      "citations": [
+        "packages/axiomjs/src/resource.ts:3-86"
+      ]
+    },
+    "c93a5b99-fe9b-48c4-b1df-57c566bce920": {
+      "name": "ResourceApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.AsyncData.Resources.ResourceApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:18"
+      ]
+    },
+    "bad4560d-2696-4f10-8811-b4fd954986fb": {
+      "name": "CreateResource",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.AsyncData.Resources.ResourceApi.CreateResource",
+      "citations": [
+        "packages/axiomjs/src/resource.ts:28-86"
+      ]
+    },
+    "2795c6f8-b8dd-49ae-ae2b-439226e1f542": {
+      "name": "AsynchronousData",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.AsynchronousData",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:30",
+        "packages/axiomjs/src/resource.ts:3-20",
+        "packages/axiomjs/src/http.ts:5-63"
+      ]
+    },
+    "709d7aa0-c08a-4888-ab22-fa44fdec2ed0": {
+      "name": "NoStaleData",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.AsynchronousData.NoStaleData",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:30",
+        "packages/axiomjs/src/resource.ts:28-86",
+        "packages/axiomjs/src/http.ts:65-131",
+        "packages/axiomjs/test/unit/async.test.ts:12-65",
+        "packages/axiomjs/test/unit/async.test.ts:125-176",
+        "tests/e2e/catalog.spec.ts:64-74"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > goes from pending to data, and recovers from an error",
+          "fingerprint": "sha256:ad62c2f9cb4461cfb61c533a4591ddc4d20858e1026cc84cfd08d37360436e90"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > reloads when inputs change and ignores stale results",
+          "fingerprint": "sha256:6db5a04db07f64696a59bc384a4a222f99ddcf05df7f8bf81d3314eeceadc214"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > keeps data while reloading, and clears it on error",
+          "fingerprint": "sha256:74840c2c0142f8e408c40ba337162c386dc7a1468e27ec4b352647b04467cd18"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "resource > cancels without an error",
+          "fingerprint": "sha256:f4fbb2231d3f3e51926799f8063a0129f3638d0333e3133785f8acc2e53d5753"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http > handles no content and text",
+          "fingerprint": "sha256:c0a4008ad4d71e8f5fb4f05c7a5edadd2340c2ac47ff2eb075a734860a454974"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http > distinguishes network, status, decoding and parsing failures",
+          "fingerprint": "sha256:15a6446cba934420db680f7fe0cc4ca9e2c5107449f068b0b4d73b1b8619b5e7"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http > reports cancellation as AbortError, not as a failure",
+          "fingerprint": "sha256:3fc5105266c2b3b9861e2d4eda968d209883448f8442312990d13e60e09705b8"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "http > intercepts, and never repeats a request",
+          "fingerprint": "sha256:0a300e50b429ad127914d594b8b132437e0a9282e790a8526b7b10649e14ff59"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "shows the latest search when an older response arrives last",
+          "fingerprint": "sha256:9ae8f44bbcf5bdbf49537eb642445debe570bee1c1211cb385a40d66e5350385"
+        }
+      ]
+    },
+    "f6ebe939-4086-4725-b511-2a6aa5d02951": {
+      "name": "CompactDelivery",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.CompactDelivery",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:32",
+        "docs/DESIGN-PRINCIPLES.md:89-94"
+      ]
+    },
+    "9ca5c3b6-fd12-40a8-bad7-84b1f9c4a192": {
+      "name": "AccessibleInteraction",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.CompactDelivery.AccessibleInteraction",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:26",
+        "packages/axiomjs/src/bind.ts:48-128",
+        "packages/axiomjs/src/view.ts:268-348",
+        "packages/axiomjs/test/browser/binding.test.ts:173-221",
+        "tests/e2e/counter.spec.ts:23-29",
+        "tests/e2e/todo.spec.ts:84-97"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > keeps the caret when the application adjusts the text",
+          "fingerprint": "sha256:964c3a65e0eadcbe8d8179aad5f9ad304989ce31f98fbad21c315ef93df9ffda"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > accepts a final input event that follows the end of composition",
+          "fingerprint": "sha256:437eb3b3e607b221f385d8fc88ee2fb02e9cd57059eaf42d780a1a08d01c3591"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > does not write during composition",
+          "fingerprint": "sha256:3e6e489494972350e036dc06fbf7ddd67b41027348fcd5cbffc1713d8118bbde"
+        },
+        {
+          "file": "tests/e2e/counter.spec.ts",
+          "name": "keyboard use keeps focus",
+          "fingerprint": "sha256:cfd54134b7e340b80a0c47f4c008a2fa5b8148d083c57885f1f96f30e0ae63ec"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "works with the keyboard alone",
+          "fingerprint": "sha256:5e58a5039a20e4e47c6c0619719e1d4b3b2c133d93cec57b10063b205cce9bea"
+        }
+      ]
+    },
+    "2d8ea816-1c8e-4401-91a3-6a76d37da25c": {
+      "name": "CoreSizeBudget",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.CompactDelivery.CoreSizeBudget",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:24",
+        "docs/DESIGN-PRINCIPLES.md:89",
+        "scripts/size.mjs:8-32",
+        "scripts/size.mjs:73"
+      ]
+    },
+    "bae1382a-bc31-4a03-9dd9-13d2c64fd3fb": {
+      "name": "NoRuntimeDependencies",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.CompactDelivery.NoRuntimeDependencies",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:25",
+        "docs/DESIGN-PRINCIPLES.md:90",
+        "packages/axiomjs/package.json:1-17",
+        "scripts/size.mjs:66-70"
+      ]
+    },
+    "450f11d1-31ec-42b0-9483-16990fa46e39": {
+      "name": "UnusedModulesAreAbsent",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.CompactDelivery.UnusedModulesAreAbsent",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:32",
+        "packages/axiomjs/src/index.ts:1-19",
+        "scripts/size.mjs:34-54",
+        "scripts/size.mjs:71-72"
+      ]
+    },
+    "65674ca5-35a0-4b8d-b256-ef2560939ded": {
+      "name": "ComponentComposition",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.ComponentComposition",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:24",
+        "packages/axiomjs/src/view.ts:118-188"
+      ]
+    },
+    "9b73bbce-6fab-42ea-9bc4-cbd6303563cf": {
+      "name": "CleanLifecycle",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ComponentComposition.CleanLifecycle",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:14",
+        "packages/axiomjs/src/reactive.ts:219-267",
+        "packages/axiomjs/src/view.ts:108-114",
+        "packages/axiomjs/test/browser/components.test.ts:92-145"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "lifecycle > cleans up once on removal, and starts fresh when shown again",
+          "fingerprint": "sha256:92428479c2ba656c9ab91f11b69245cd13a772559e0224b6e1cff54531d45a6d"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "lifecycle > does not run a child whose parent removes it in the same update",
+          "fingerprint": "sha256:5c6cc10f8569b2fa380f605868a70d94213a073d1762ef0af978a8543a110f5f"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "lifecycle > unmounts one root without affecting another",
+          "fingerprint": "sha256:29de03fc038c3d63269fecfb594c26e2c464ffb0a9ebe21a9372d50aeb76f69a"
+        }
+      ]
+    },
+    "fe90bcfb-f63e-4208-92b8-caa4452a65c3": {
+      "name": "IndependentApplications",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ComponentComposition.IndependentApplications",
+      "citations": [
+        "docs/USE-CASES.md:16",
+        "docs/ACCEPTANCE-CRITERIA.md:34",
+        "packages/axiomjs/src/view.ts:372-399",
+        "packages/axiomjs/test/browser/instances.test.ts:8-28"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/instances.test.ts",
+          "name": "runs the same application in two hosts with isolated state, errors and cleanup",
+          "fingerprint": "sha256:b5323a8697a8347b52c7ef442465acd20191aa32adb961daca586e00c548eade"
+        }
+      ]
+    },
+    "dd1cae1d-2076-4f70-ab57-a57f3f75d48b": {
+      "name": "IndependentComposition",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ComponentComposition.IndependentComposition",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:13",
+        "packages/axiomjs/src/view.ts:135-188",
+        "packages/axiomjs/test/browser/components.test.ts:18-34"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "composition > keeps independent state, reacts to inputs and reports output",
+          "fingerprint": "sha256:f053d5d5e5f18b6aa4d648dec5c848dbccf85a868b6f23c1896f4e7c6ebe2bce"
+        }
+      ]
+    },
+    "9ad6f3c9-1ba7-43ec-ac53-7b346128ccb9": {
+      "name": "DataBinding",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.DataBinding",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:27",
+        "packages/axiomjs/src/template.ts:119-292",
+        "packages/axiomjs/src/bind.ts:14-128"
+      ]
+    },
+    "1cf7eaf0-785d-407b-83bd-f9b0d10cf0ec": {
+      "name": "HostileValuesDoNotExecute",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.DataBinding.HostileValuesDoNotExecute",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:22",
+        "packages/axiomjs/src/template.ts:36-38",
+        "packages/axiomjs/src/template.ts:119-175",
+        "packages/axiomjs/src/template.ts:300-326",
+        "packages/axiomjs/test/browser/binding.test.ts:310-394"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > keeps hostile text and attributes inert",
+          "fingerprint": "sha256:411c811c21038ed307b312902af5e6ad0a689d35ad06c4e3fafc03c12c602e05"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > does not trust data that imitates a template",
+          "fingerprint": "sha256:26c403c9f60be6d037df68e81cfbcbf0bca366796faf0a1200a34187be65de0d"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > examines every entry of a list of animation values",
+          "fingerprint": "sha256:71f7b52e15b27836e199c95ebe31c692f661cee8755eab1158868441ea08f705"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > allows ordinary URLs, and data URLs for images",
+          "fingerprint": "sha256:3f323ee2aef61bb9abdcfe49adc20fccbac1de501e360bca71ca485283fcb18e"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > rejects unsafe or unsupported places with an explanation",
+          "fingerprint": "sha256:72878d9df42c6308dd428a4442fd4c0c3205e5185760398af12c383668133ab1"
+        }
+      ]
+    },
+    "7d092b95-9ce9-4a79-92af-62f7daaf3704": {
+      "name": "StableIdentity",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.DataBinding.StableIdentity",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:21",
+        "packages/axiomjs/src/view.ts:268-341",
+        "packages/axiomjs/test/browser/binding.test.ts:223-274",
+        "packages/axiomjs/test/browser/binding.test.ts:288-307"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists > reorders, inserts and removes while keeping identity, text and focus",
+          "fingerprint": "sha256:5be323a2289e85c6ab24e9d32dac1206c1a908b92a5ace618b2253c88cba13af"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists > keeps focus when the focused item itself moves",
+          "fingerprint": "sha256:5113065593f3acd4706d12280a0b981bd29e2a2137902dbd267e418958756eb2"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists > updates one item without rendering the others",
+          "fingerprint": "sha256:8329e94bf5f02ae10a9a2c1411582b7ba35e882fc3cf1de2f2acbc4ac2be33a0"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists > keeps local component state with its key",
+          "fingerprint": "sha256:af5d7cae7cfe04336ace338736af86abd8c36f2d2ce143816e1aa399f9792e3b"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists > matches a model under random edits",
+          "fingerprint": "sha256:36453bc06e4179d308a29d40c89f0164478382d9efcf0a5b09cc5b376e5fe9e5"
+        }
+      ]
+    },
+    "78b70205-f7e1-4d05-98b8-1f9275cc337a": {
+      "name": "TwoWayAgreement",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.DataBinding.TwoWayAgreement",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:20",
+        "packages/axiomjs/src/template.ts:238-280",
+        "packages/axiomjs/src/bind.ts:14-128",
+        "packages/axiomjs/test/browser/binding.test.ts:100-171"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > connects text, textarea, checkbox, select, multiple select, radio and number",
+          "fingerprint": "sha256:4c77e19d1169ac2b2916c887bead96290400b96574cb9ee8ab9974555b6efdcf"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > selects the bound option when options arrive later",
+          "fingerprint": "sha256:d67012eee6369b032962182111db2c5ef21203091693edbef135e0545560fc34"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > dispatches store actions through explicit functions, and reverts rejected edits",
+          "fingerprint": "sha256:2c84aeab3bdfbe3780819864ab2dca284fa8a87a96813630f79dafcfbb2cb5df"
+        }
+      ]
+    },
+    "8531f824-fbc9-4557-a51b-d9c24ad091cb": {
+      "name": "Diagnostics",
+      "kind": "BoundedContext",
+      "qualifiedName": "::Axiom.Framework.Diagnostics",
+      "citations": [
+        "packages/axiomjs/package.json:9-12",
+        "packages/axiomjs/src/devtools.ts:1-8"
+      ]
+    },
+    "8365d941-a452-48c8-92ab-6129fc80b8dd": {
+      "name": "History",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.History",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:9-104"
+      ]
+    },
+    "fcc5eed5-5e90-40ad-a2d3-13b708df1fb9": {
+      "name": "HistoryApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.History.HistoryApi",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:24-51"
+      ]
+    },
+    "6406c068-783f-43ff-a5dd-8716793819d5": {
+      "name": "CreateHistory",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.History.HistoryApi.CreateHistory",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:51-104"
+      ]
+    },
+    "1fd2da6a-705e-4602-8815-b336ef4d3099": {
+      "name": "Inspector",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.Inspector",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:106-162"
+      ]
+    },
+    "257fd41f-7028-4121-89f0-c338bea9f6b3": {
+      "name": "InspectorApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.Inspector.InspectorApi",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:121-130"
+      ]
+    },
+    "8fc00086-d139-4f75-91e2-c14da462f9ce": {
+      "name": "Inspect",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.Inspector.InspectorApi.Inspect",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:130-162"
+      ]
+    },
+    "d8530b28-5ed6-4975-ae57-3019a00657b1": {
+      "name": "OneInspectorAtATime",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.OneInspectorAtATime",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:130-133"
+      ]
+    },
+    "4b1ee5ff-0840-4d0d-ac62-e20cfb7c3b4c": {
+      "name": "RecordingIsOptIn",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.RecordingIsOptIn",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:9-83",
+        "docs/GUIDE.md:409",
+        "packages/axiomjs/test/unit/store.test.ts:265-296"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > hides redacted values but can still restore them",
+          "fingerprint": "sha256:5b4ef9c5cd624495087b08697dfc0a4606617aa12390465a1bb11f6b2dc81b9b"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > is bounded, and replays in isolation without side effects",
+          "fingerprint": "sha256:1317f206d876e55b71623f0cb3f59a44d81e09e0bdf4191b180bfcc41ff46987"
+        }
+      ]
+    },
+    "c8991748-b39c-491c-9301-954f8c6cb2a1": {
+      "name": "ReplayUsesACopy",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Diagnostics.ReplayUsesACopy",
+      "citations": [
+        "packages/axiomjs/src/devtools.ts:71-104",
+        "docs/GUIDE.md:410",
+        "packages/axiomjs/test/unit/store.test.ts:276-296",
+        "packages/axiomjs/test/unit/store.test.ts:317-330"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > is bounded, and replays in isolation without side effects",
+          "fingerprint": "sha256:1317f206d876e55b71623f0cb3f59a44d81e09e0bdf4191b180bfcc41ff46987"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history > identifies actions that cannot be replayed",
+          "fingerprint": "sha256:aa057e804c664b95432359c9b9aa3a81ef7f378b512283e50bbdd4ef7ddbda03"
+        }
+      ]
+    },
+    "9c4b26f1-6a86-4b9a-b937-d7fce41ece52": {
+      "name": "FormHandling",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.FormHandling",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:29",
+        "packages/axiomjs/src/form.ts:8-48"
+      ]
+    },
+    "132c192c-931e-4c77-ba44-cc0ce84a95b3": {
+      "name": "PredictableSubmission",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.FormHandling.PredictableSubmission",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:29",
+        "packages/axiomjs/src/form.ts:67-225",
+        "packages/axiomjs/test/unit/async.test.ts:194-299",
+        "packages/axiomjs/test/browser/forms.test.ts:6-44"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > blocks invalid submission and shows messages",
+          "fingerprint": "sha256:1bdcb9e33b24053c51f0b1c2c7be2b712f3d0a29ffeb8292a0232518b3ee59bf"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > shows pending, prevents duplicates, then succeeds",
+          "fingerprint": "sha256:f8775101f9ceeaeb70be9071aeddd3e5c19a6ea3731329aa9415c7f529a8efb4"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > maps server messages, keeps values, and clears a message when its field changes",
+          "fingerprint": "sha256:be94b2cd073059170b273d15ea0402a7b05e0c504aa1c53032a10ddf9b2ca121"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > exposes other failures and allows a retry",
+          "fingerprint": "sha256:caee4458eb773a309bd2ec511a23abefc259b03d946b210e1b47178992c2e23f"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > tracks touched and dirty, and reset clears everything",
+          "fingerprint": "sha256:df84f4f25a6aad144ae2f48b022ec6763007c7a07eabbc2f9ac18dd8dca2a0dc"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > supports each validation time",
+          "fingerprint": "sha256:3b3e49e93eb9415f7a73a9610acd164c84427c22ec6bdb0e28474c0eefdb221f"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > ignores a late asynchronous validation result",
+          "fingerprint": "sha256:d2d872ef4cb716cc83086fddce7f82fae453a7c138efbc87b3138a9144342b45"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > runs asynchronous validation before submitting",
+          "fingerprint": "sha256:4be62e87d110f8e87e08b816f96e4e819178859d78a1aac89fbd525e9f64bfb0"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/forms.test.ts",
+          "name": "is usable by keyboard, with accessible error messages",
+          "fingerprint": "sha256:a6d4385ad297d8b7cee98ac00c1346b5eb89358ab34132107a22b0b8738da165"
+        }
+      ]
+    },
+    "15f056d3-b07d-48a1-b005-f0b3f77c6959": {
+      "name": "FormManagement",
+      "kind": "BoundedContext",
+      "qualifiedName": "::Axiom.Framework.FormManagement",
+      "citations": [
+        "packages/axiomjs/src/index.ts:14-15",
+        "docs/FORMS.md"
+      ]
+    },
+    "683855c6-30af-4620-a57e-d5c3e05de554": {
+      "name": "BrowserValidationIsGuidance",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.FormManagement.BrowserValidationIsGuidance",
+      "citations": [
+        "docs/GUIDE.md:331",
+        "examples/admin-dashboard/src/api.ts:23-27",
+        "tests/e2e/admin.spec.ts:70-88"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "keeps edits after server validation and server failure",
+          "fingerprint": "sha256:069aaeed6aebae215d58bace3ac5fe8ec208967b1e69e0db84f05f407d44cabd"
+        }
+      ]
+    },
+    "42bb5732-9fbf-45a3-9421-b923aad31217": {
+      "name": "Forms",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.FormManagement.Forms",
+      "citations": [
+        "packages/axiomjs/src/form.ts:1-5",
+        "packages/axiomjs/src/form.ts:50-225"
+      ]
+    },
+    "25a34d23-0285-4a0c-a991-03cb24fc994c": {
+      "name": "FormApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.FormManagement.Forms.FormApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:15"
+      ]
+    },
+    "6c93388d-4a7d-4b70-b7c5-b3f9ce5c71d4": {
+      "name": "CreateForm",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.FormManagement.Forms.FormApi.CreateForm",
+      "citations": [
+        "packages/axiomjs/src/form.ts:8-73"
+      ]
+    },
+    "46ca9179-9ad9-447b-9830-36933b534110": {
+      "name": "MessagesBelongToTheirValues",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.FormManagement.MessagesBelongToTheirValues",
+      "citations": [
+        "packages/axiomjs/src/form.ts:90-132",
+        "packages/axiomjs/test/unit/async.test.ts:220-231",
+        "packages/axiomjs/test/unit/async.test.ts:275-288"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > maps server messages, keeps values, and clears a message when its field changes",
+          "fingerprint": "sha256:be94b2cd073059170b273d15ea0402a7b05e0c504aa1c53032a10ddf9b2ca121"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > ignores a late asynchronous validation result",
+          "fingerprint": "sha256:d2d872ef4cb716cc83086fddce7f82fae453a7c138efbc87b3138a9144342b45"
+        }
+      ]
+    },
+    "2afecd06-2259-4104-b340-ada65252281c": {
+      "name": "OneSubmissionAtATime",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.FormManagement.OneSubmissionAtATime",
+      "citations": [
+        "packages/axiomjs/src/form.ts:145-177",
+        "packages/axiomjs/test/unit/async.test.ts:194-218",
+        "packages/axiomjs/test/browser/forms.test.ts:6-44"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > blocks invalid submission and shows messages",
+          "fingerprint": "sha256:1bdcb9e33b24053c51f0b1c2c7be2b712f3d0a29ffeb8292a0232518b3ee59bf"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/async.test.ts",
+          "name": "form > shows pending, prevents duplicates, then succeeds",
+          "fingerprint": "sha256:f8775101f9ceeaeb70be9071aeddd3e5c19a6ea3731329aa9415c7f529a8efb4"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/forms.test.ts",
+          "name": "is usable by keyboard, with accessible error messages",
+          "fingerprint": "sha256:a6d4385ad297d8b7cee98ac00c1346b5eb89358ab34132107a22b0b8738da165"
+        }
+      ]
+    },
+    "6b87251e-5376-4197-af45-f8ae090708af": {
+      "name": "ReactiveCore",
+      "kind": "BoundedContext",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore",
+      "citations": [
+        "packages/axiomjs/src/index.ts:1-5",
+        "scripts/size.mjs:8",
+        "scripts/size.mjs:71-73"
+      ]
+    },
+    "b59f6a43-6c1a-46dc-8945-049adf6c0479": {
+      "name": "ChangesSettleTogether",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.ChangesSettleTogether",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:1-8",
+        "packages/axiomjs/src/reactive.ts:310-342",
+        "IMPLEMENTATION-REPORT.md:123",
+        "packages/axiomjs/test/unit/reactivity.test.ts:181-190",
+        "packages/axiomjs/test/browser/components.test.ts:81-90"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "effect > groups synchronous changes into one run",
+          "fingerprint": "sha256:2d8e01a1e51b23278269f95baa6dd5bd9a6dd38913b28758622f886aa4df239c"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "lifecycle > runs effects after mounting, with the DOM available",
+          "fingerprint": "sha256:6de3ac9c53d44782fc9cd0ecbe7e7aa5433d9bb756de46c883edfa925c481ae8"
+        }
+      ]
+    },
+    "d9877a6a-2afd-43ca-af03-518ee5766720": {
+      "name": "ControlShowsActualState",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.ControlShowsActualState",
+      "citations": [
+        "packages/axiomjs/src/bind.ts:48-128",
+        "packages/axiomjs/test/browser/binding.test.ts:140-171",
+        "packages/axiomjs/test/browser/binding.test.ts:196-219"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > dispatches store actions through explicit functions, and reverts rejected edits",
+          "fingerprint": "sha256:2c84aeab3bdfbe3780819864ab2dca284fa8a87a96813630f79dafcfbb2cb5df"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "two-way bindings > does not write during composition",
+          "fingerprint": "sha256:3e6e489494972350e036dc06fbf7ddd67b41027348fcd5cbffc1713d8118bbde"
+        }
+      ]
+    },
+    "f48bae0e-44cc-49b9-84de-a5b071bfea16": {
+      "name": "Controls",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Controls",
+      "citations": [
+        "packages/axiomjs/src/bind.ts:4-128"
+      ]
+    },
+    "b6c963fd-60b6-4798-9ee4-02c333f7691b": {
+      "name": "BindingApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Controls.BindingApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:5"
+      ]
+    },
+    "198c5d1f-0467-49a4-8919-8fabeba12ff7": {
+      "name": "Bind",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Controls.BindingApi.Bind",
+      "citations": [
+        "packages/axiomjs/src/bind.ts:14-22"
+      ]
+    },
+    "4826f56f-6c2e-44b3-ab45-0171bb71bcaa": {
+      "name": "EffectCyclesAreBounded",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.EffectCyclesAreBounded",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:308-329",
+        "packages/axiomjs/src/reactive.ts:159-167",
+        "packages/axiomjs/test/unit/reactivity.test.ts:155-159",
+        "packages/axiomjs/test/unit/reactivity.test.ts:222-231"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "computed > reports cycles instead of hanging",
+          "fingerprint": "sha256:198506a4eb6e5729cf3dbe49f07aa1f1cfde3334bc8f9941e12965c72b796c42"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "effect > bounds self-triggering effects without affecting others",
+          "fingerprint": "sha256:d108edd9b2865dfc53b442f8e7ca24260f428186df1624eeca2177b722862880"
+        }
+      ]
+    },
+    "239bb827-4ca5-4fbf-999d-60eda2ce3974": {
+      "name": "FailuresStayLocal",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.FailuresStayLocal",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:384-393",
+        "packages/axiomjs/src/view.ts:84-99",
+        "packages/axiomjs/src/template.ts:272-280",
+        "docs/GUIDE.md:381-382",
+        "packages/axiomjs/test/browser/components.test.ts:175-209"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors > isolates failures in setup, render, events, effects and cleanup",
+          "fingerprint": "sha256:246fb2b0b3fe1268916b9dcf78dd0462ae08492e453cc2a4c6195f5feaa2f705"
+        }
+      ]
+    },
+    "a9b6d824-4e06-4b93-a73d-63072b29e68c": {
+      "name": "KeysCarryIdentity",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.KeysCarryIdentity",
+      "citations": [
+        "packages/axiomjs/src/view.ts:268-341",
+        "packages/axiomjs/test/browser/binding.test.ts:263-286"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists > keeps local component state with its key",
+          "fingerprint": "sha256:af5d7cae7cfe04336ace338736af86abd8c36f2d2ce143816e1aa399f9792e3b"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "keyed lists > reports duplicate keys and keeps the previous list",
+          "fingerprint": "sha256:0a0a8543d38bf0954c3df06a3ba0641ea13dab3392601d2e13c868bc75fcf328"
+        }
+      ]
+    },
+    "8333ec72-ee45-4b2e-9abc-fd9454144ecf": {
+      "name": "OneApplicationPerHost",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.OneApplicationPerHost",
+      "citations": [
+        "packages/axiomjs/src/view.ts:377-399",
+        "packages/axiomjs/test/browser/components.test.ts:147-153"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "lifecycle > can mount again after disposal, but not twice",
+          "fingerprint": "sha256:1b6f30242ceb3bd301b4bce12b9b15fc8ba0ece079de0891c9b8f873886e0c49"
+        }
+      ]
+    },
+    "19185e9e-e131-47cb-b4ec-529ea68c0422": {
+      "name": "Reactivity",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:1-8",
+        "packages/axiomjs/src/reactive.ts:52-139",
+        "packages/axiomjs/src/reactive.ts:290-342",
+        "packages/axiomjs/src/reactive.ts:395-573",
+        "IMPLEMENTATION-REPORT.md:122"
+      ]
+    },
+    "e8bfb539-decd-4d55-8889-f689f08147ad": {
+      "name": "ReactivityApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:2"
+      ]
+    },
+    "eaf08d15-0aa5-43d7-9feb-274e9b25bcf4": {
+      "name": "Computed",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Computed",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:206-211"
+      ]
+    },
+    "ed1f883e-88df-4988-961f-0d3a2ddb5439": {
+      "name": "Effect",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Effect",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:373-382"
+      ]
+    },
+    "0eeec3db-371d-498e-8377-c05350c127d9": {
+      "name": "OnCleanup",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.OnCleanup",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:363-371"
+      ]
+    },
+    "3010e668-1623-4614-a74a-2bad30a18cda": {
+      "name": "Settled",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.Settled",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:339-342"
+      ]
+    },
+    "11defe5e-5250-4053-ab41-5c18e1dc502c": {
+      "name": "State",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Reactivity.ReactivityApi.State",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:564-573"
+      ]
+    },
+    "d4f6db33-240e-4227-87b7-0bd321b9062e": {
+      "name": "Rendering",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Rendering",
+      "citations": [
+        "packages/axiomjs/src/view.ts:84-399",
+        "IMPLEMENTATION-REPORT.md:121"
+      ]
+    },
+    "2c175d00-2c3b-4fe2-a452-0645971b2fed": {
+      "name": "RenderingApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:3"
+      ]
+    },
+    "e48900e4-7576-4375-9fa5-454416fc8e2e": {
+      "name": "Component",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.Component",
+      "citations": [
+        "packages/axiomjs/src/view.ts:183-188"
+      ]
+    },
+    "48af6664-2087-4644-adc8-c43e4d447728": {
+      "name": "Each",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.Each",
+      "citations": [
+        "packages/axiomjs/src/view.ts:212-218"
+      ]
+    },
+    "92bb08e4-d19d-4347-b341-8eb53ad2f40d": {
+      "name": "Mount",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.Mount",
+      "citations": [
+        "packages/axiomjs/src/view.ts:372-399"
+      ]
+    },
+    "cbd42283-232e-4a40-a888-e47af0dd362a": {
+      "name": "When",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Rendering.RenderingApi.When",
+      "citations": [
+        "packages/axiomjs/src/view.ts:190-196"
+      ]
+    },
+    "84e6558b-1ffa-475e-a5fe-5e4fb98106b0": {
+      "name": "RenderingIsPure",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.RenderingIsPure",
+      "citations": [
+        "packages/axiomjs/src/reactive.ts:127-137",
+        "packages/axiomjs/test/unit/reactivity.test.ts:172-179",
+        "packages/axiomjs/test/browser/components.test.ts:217-222"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "computed > rejects writes and creation of state",
+          "fingerprint": "sha256:763f5728e7e01c581ecf6ef35c3120c669741b671e3113f49835e5bf0d34192d"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "errors > rejects state changes while rendering",
+          "fingerprint": "sha256:9fda65f62f59e37595d5e54e1b3e7827b3369c8faeb9769503b9e2076975d7bc"
+        }
+      ]
+    },
+    "ecf0d4f9-fcf7-4623-8014-85c047a4b9a3": {
+      "name": "ScriptUrlsAreBlocked",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.ScriptUrlsAreBlocked",
+      "citations": [
+        "packages/axiomjs/src/template.ts:38",
+        "packages/axiomjs/src/template.ts:315-326",
+        "packages/axiomjs/test/browser/binding.test.ts:326-367"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > examines every entry of a list of animation values",
+          "fingerprint": "sha256:71f7b52e15b27836e199c95ebe31c692f661cee8755eab1158868441ea08f705"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > allows ordinary URLs, and data URLs for images",
+          "fingerprint": "sha256:3f323ee2aef61bb9abdcfe49adc20fccbac1de501e360bca71ca485283fcb18e"
+        }
+      ]
+    },
+    "baa17a06-8d01-41c7-924c-686320d1bb0c": {
+      "name": "SetupRunsOnce",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.SetupRunsOnce",
+      "citations": [
+        "packages/axiomjs/src/view.ts:135-177",
+        "packages/axiomjs/test/browser/components.test.ts:36-51"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "composition > sets up once, and inputs are read-only",
+          "fingerprint": "sha256:811438e65b4188633cceab780fd169e82e956d16fe37847be518a0d939f4c123"
+        }
+      ]
+    },
+    "d90392cc-176f-4867-a22a-ff31f1db1a70": {
+      "name": "Templates",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Templates",
+      "citations": [
+        "packages/axiomjs/src/template.ts:42-326",
+        "IMPLEMENTATION-REPORT.md:120"
+      ]
+    },
+    "6e5175b1-fe19-4159-85a5-6707903a7481": {
+      "name": "TemplateApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Templates.TemplateApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:4"
+      ]
+    },
+    "76e4ee8d-4e7c-4753-927a-200923de1336": {
+      "name": "Html",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.Templates.TemplateApi.Html",
+      "citations": [
+        "packages/axiomjs/src/template.ts:42-44"
+      ]
+    },
+    "b5f11ea3-8a21-4a03-96f2-212e7e3d76e3": {
+      "name": "TemplatesAreStaticMarkup",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.ReactiveCore.TemplatesAreStaticMarkup",
+      "citations": [
+        "packages/axiomjs/src/template.ts:36",
+        "packages/axiomjs/src/template.ts:61-175",
+        "packages/axiomjs/test/browser/binding.test.ts:311-324",
+        "packages/axiomjs/test/browser/binding.test.ts:369-394"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > keeps hostile text and attributes inert",
+          "fingerprint": "sha256:411c811c21038ed307b312902af5e6ad0a689d35ad06c4e3fafc03c12c602e05"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > does not trust data that imitates a template",
+          "fingerprint": "sha256:26c403c9f60be6d037df68e81cfbcbf0bca366796faf0a1200a34187be65de0d"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/binding.test.ts",
+          "name": "safety > rejects unsafe or unsupported places with an explanation",
+          "fingerprint": "sha256:72878d9df42c6308dd428a4442fd4c0c3205e5185760398af12c383668133ab1"
+        }
+      ]
+    },
+    "6f582a33-feea-4415-a4fa-842455d759c9": {
+      "name": "ReactiveState",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.ReactiveState",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:25",
+        "packages/axiomjs/src/reactive.ts:1-8"
+      ]
+    },
+    "06f6a191-d153-47d1-9b05-d910cde8c2d3": {
+      "name": "AutomaticDependencies",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ReactiveState.AutomaticDependencies",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:15",
+        "packages/axiomjs/src/reactive.ts:52-125",
+        "packages/axiomjs/test/unit/reactivity.test.ts:12-25",
+        "packages/axiomjs/test/unit/reactivity.test.ts:123-138",
+        "packages/axiomjs/test/unit/reactivity.test.ts:256-274"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > is deeply reactive for objects and arrays",
+          "fingerprint": "sha256:6a8bf6728ff1c83d301dd5cd619a47e0e38bf4fa9528c2e55feb35a706d9d98b"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "computed > drops inactive branches",
+          "fingerprint": "sha256:f79e91140b60ffc4ff5c8ecdaf491a4d8d5ce26694eab7443973e8b2069be3b1"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "agrees with a plain model under random dependency changes",
+          "fingerprint": "sha256:c7f871dbb7fc35b7d89613da98fed0c07d3614f8097b4e04cd1c440b997748fc"
+        }
+      ]
+    },
+    "a88b8d49-a31c-4a13-afb4-061a38eb368f": {
+      "name": "ConsistentUpdates",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:16",
+        "packages/axiomjs/src/reactive.ts:290-342",
+        "packages/axiomjs/test/unit/reactivity.test.ts:140-159",
+        "packages/axiomjs/test/unit/reactivity.test.ts:181-190",
+        "packages/axiomjs/test/unit/reactivity.test.ts:222-231"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "computed > has no glitches in a diamond, and stops at unchanged results",
+          "fingerprint": "sha256:926cda70f3414719d41e0801a7126c33e641d274bc01a7f1c51489dd8f93ca66"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "computed > reports cycles instead of hanging",
+          "fingerprint": "sha256:198506a4eb6e5729cf3dbe49f07aa1f1cfde3334bc8f9941e12965c72b796c42"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "effect > groups synchronous changes into one run",
+          "fingerprint": "sha256:2d8e01a1e51b23278269f95baa6dd5bd9a6dd38913b28758622f886aa4df239c"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "effect > bounds self-triggering effects without affecting others",
+          "fingerprint": "sha256:d108edd9b2865dfc53b442f8e7ca24260f428186df1624eeca2177b722862880"
+        }
+      ]
+    },
+    "2b2e0663-c995-4158-8cc7-25bad3358c71": {
+      "name": "Routing",
+      "kind": "BoundedContext",
+      "qualifiedName": "::Axiom.Framework.Routing",
+      "citations": [
+        "packages/axiomjs/src/index.ts:11-12",
+        "docs/ROUTING.md"
+      ]
+    },
+    "f9d6b61d-4897-41ab-bf17-ba6f53432445": {
+      "name": "GuardsDecideFirst",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Routing.GuardsDecideFirst",
+      "citations": [
+        "packages/axiomjs/src/router.ts:187-246",
+        "IMPLEMENTATION-REPORT.md:125",
+        "packages/axiomjs/test/browser/router.test.ts:125-138",
+        "packages/axiomjs/test/browser/router.test.ts:152-225"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > allows, denies and redirects",
+          "fingerprint": "sha256:608bace3cd0c0ba50b58a7c810aac6103501d63d299088a4da1246caeb732ade"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > restores the address after a denied back",
+          "fingerprint": "sha256:3966cea36171070d229365308d62dbbc193be87aee296e058b803c087cbc5940"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > restores the address after a denied back over jumps within the page",
+          "fingerprint": "sha256:ce62b8dddcc3335ff1d2a1b57a7eb7f35c9cacc1a8e1c376d75c50faf5c369cd"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > shows not-found when the first page is denied, and treats a failing guard as a denial",
+          "fingerprint": "sha256:987f3469a33f1fdc813349fe6a1bd052498d06f2c6d7da7592aec06442c3f9e0"
+        }
+      ]
+    },
+    "7154ae0b-d7a4-469d-801f-d52f856e58f7": {
+      "name": "GuardsDoNotProtectData",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Routing.GuardsDoNotProtectData",
+      "citations": [
+        "docs/GUIDE.md:276",
+        "examples/admin-dashboard/src/api.ts:14-20",
+        "tests/e2e/admin.spec.ts:30-44"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "redirects editing without permission, while the service refuses independently",
+          "fingerprint": "sha256:cdf1c17340e5af3fde4dc76d116f207963632eb30c97f836514749428abfed8e"
+        }
+      ]
+    },
+    "004b361e-2a95-4c54-a292-6dd577c85e6d": {
+      "name": "LatestNavigationWins",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Routing.LatestNavigationWins",
+      "citations": [
+        "packages/axiomjs/src/router.ts:187-189",
+        "packages/axiomjs/src/router.ts:233-237",
+        "packages/axiomjs/test/browser/router.test.ts:140-150"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > ignores a late answer for an abandoned navigation",
+          "fingerprint": "sha256:15f1c7c85664ccc3482de9b067432c014756cab71cc7dad3c789105f0088de1f"
+        }
+      ]
+    },
+    "35604867-77c4-4575-b88d-afcac9be6053": {
+      "name": "NativeLinksAreKept",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Routing.NativeLinksAreKept",
+      "citations": [
+        "packages/axiomjs/src/router.ts:276-287",
+        "packages/axiomjs/test/browser/router.test.ts:239-277",
+        "tests/e2e/catalog.spec.ts:107-113"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "links > handles ordinary internal links only, and stops with the outlet",
+          "fingerprint": "sha256:2601a8b87cc50618e8a2925bf94e06efdcbc53f58d71e4cd785498f5ee480934"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "leaves modified clicks to the browser",
+          "fingerprint": "sha256:2fcc3d3e6b5a9b54112488d97228f66b657df90d5f470ac22085a8df7068d366"
+        }
+      ]
+    },
+    "a99324ee-fbd7-4876-8a44-5970073680b6": {
+      "name": "Router",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.Routing.Router",
+      "citations": [
+        "packages/axiomjs/src/router.ts:82-314"
+      ]
+    },
+    "4deeb86a-c202-4984-9e85-c43409d8c0c1": {
+      "name": "RouterApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.Routing.Router.RouterApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:12"
+      ]
+    },
+    "63c141b2-525b-4c4b-a8bc-efa86a801c79": {
+      "name": "CreateRouter",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.Routing.Router.RouterApi.CreateRouter",
+      "citations": [
+        "packages/axiomjs/src/router.ts:50-77",
+        "packages/axiomjs/src/router.ts:137-185"
+      ]
+    },
+    "3eb2f147-4596-4628-90f6-a88c3f249c95": {
+      "name": "SpecificRouteWins",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.Routing.SpecificRouteWins",
+      "citations": [
+        "packages/axiomjs/src/router.ts:82-129",
+        "packages/axiomjs/test/browser/router.test.ts:44-76"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "matching > prefers specific routes regardless of order, and handles unknown and malformed paths",
+          "fingerprint": "sha256:de9e4782f5fdcbc8b5f3b62d77e8ac9e9838a67ba41d661cf7111986271a6f55"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "matching > explains invalid route tables",
+          "fingerprint": "sha256:370a0aa96afd40d4ae72e55efe791a15cd4b46daaa88057b6281e9e9271323ec"
+        }
+      ]
+    },
+    "10c679ad-d1d2-46c6-96dd-2f965a0e2247": {
+      "name": "SharedState",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.SharedState",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:26",
+        "packages/axiomjs/src/store.ts:133-201"
+      ]
+    },
+    "2665eab5-126b-4163-bec4-7036eecfc693": {
+      "name": "AtomicTransitions",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.SharedState.AtomicTransitions",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:18",
+        "packages/axiomjs/src/store.ts:68-165",
+        "packages/axiomjs/test/unit/store.test.ts:74-80"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > leaves state unchanged when an action fails",
+          "fingerprint": "sha256:f1f6c83b9e17daf6e085ce9bf68ef4197755f18d719df8c64b640718d5c72297"
+        }
+      ]
+    },
+    "9ef061c2-860f-44e1-ad21-4d341f614b86": {
+      "name": "CompatiblePersistence",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.SharedState.CompatiblePersistence",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:36",
+        "packages/axiomjs/src/persist.ts:33-87",
+        "packages/axiomjs/test/unit/store.test.ts:356-407"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "persist > saves only included state and restores it",
+          "fingerprint": "sha256:2b13bed49c8ccaeaa11091dbb253295729d1437caff47561b13a9f1106ab84cc"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "persist > handles corrupt, incompatible, migrated and unavailable storage",
+          "fingerprint": "sha256:82b804c450b03300cc7f03664a1a7bd2cf4f6c427aabb6d7d1d2fb2364013046"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "persist > reports failed writes without breaking actions",
+          "fingerprint": "sha256:e63c6df81082f8b7c8af002e326a3b6b1fa360d4b090235de3a1b7a69985e7d8"
+        }
+      ]
+    },
+    "647cf6b3-dfba-41b5-8fb0-c1bf6af301f7": {
+      "name": "IsolatedStores",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.SharedState.IsolatedStores",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:19",
+        "packages/axiomjs/src/store.ts:133-201",
+        "packages/axiomjs/test/unit/store.test.ts:166-171",
+        "examples/todo/test/todos.test.ts:22-27"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > isolates instances",
+          "fingerprint": "sha256:4369a5e50f37c89f427c818d4c79cd02ff7a9081f9e5fc21a03391435bbb371a"
+        },
+        {
+          "file": "examples/todo/test/todos.test.ts",
+          "name": "creates independent stores",
+          "fingerprint": "sha256:55eebd0d72f08a416d9a1da32f2921d47f8ba10c49fc99b19bab5cfda6bfd59a"
+        }
+      ]
+    },
+    "24438f20-03b3-4fd8-915a-c699344e9972": {
+      "name": "NamedActionsOnly",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.SharedState.NamedActionsOnly",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:17",
+        "packages/axiomjs/src/store.ts:133-201",
+        "packages/axiomjs/test/unit/store.test.ts:45-72",
+        "packages/axiomjs/test/browser/components.test.ts:225-253"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > commits named actions and reuses unchanged parts",
+          "fingerprint": "sha256:693efdc80524f686ee73f2271ea09b729615dd5aca59054174a875ee0f966397"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > prevents direct and nested mutation",
+          "fingerprint": "sha256:dd453defa99c692248a53e8d7bd99befb48dabfb56adb0ecabc256ff999e7d18"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/components.test.ts",
+          "name": "shared state > updates every reader of a store, together with local state",
+          "fingerprint": "sha256:2de5894b66922b3cf26f44b9022714a13f59893c125062f6e56e405d329ecdce"
+        }
+      ]
+    },
+    "fd44a06c-ac34-4b44-8a87-c6b1985f775c": {
+      "name": "StateManagement",
+      "kind": "BoundedContext",
+      "qualifiedName": "::Axiom.Framework.StateManagement",
+      "citations": [
+        "packages/axiomjs/src/index.ts:7-9",
+        "docs/STATE-MANAGEMENT.md"
+      ]
+    },
+    "e34cdaf7-5aaa-4ee2-bcae-f1e0909380e4": {
+      "name": "ActionOutcome",
+      "kind": "TypeDefinition",
+      "qualifiedName": "::Axiom.Framework.StateManagement.ActionOutcome",
+      "citations": [
+        "packages/axiomjs/src/store.ts:28-38"
+      ]
+    },
+    "8c4a40fb-b6c1-4a0e-aab0-a6ba1ce347b5": {
+      "name": "ActionRecord",
+      "kind": "TypeDefinition",
+      "qualifiedName": "::Axiom.Framework.StateManagement.ActionRecord",
+      "citations": [
+        "packages/axiomjs/src/store.ts:28-38"
+      ]
+    },
+    "8921890e-b95e-4ff4-9940-fdce98fc105d": {
+      "name": "ActionRecorded",
+      "kind": "Event",
+      "qualifiedName": "::Axiom.Framework.StateManagement.ActionRecorded",
+      "citations": [
+        "packages/axiomjs/src/store.ts:28-38",
+        "packages/axiomjs/src/store.ts:167-185",
+        "packages/axiomjs/src/store.ts:220-227"
+      ]
+    },
+    "a5fc30fb-3e07-44b6-bdea-c7a51d9bbe8e": {
+      "name": "ObserversCannotAlterATransition",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.StateManagement.ObserversCannotAlterATransition",
+      "citations": [
+        "packages/axiomjs/src/store.ts:167-185",
+        "packages/axiomjs/test/unit/store.test.ts:220-244"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "observe > reports outcomes, isolates failures, and stops",
+          "fingerprint": "sha256:747caeca5d3bcd14da19ab3215cda87cac963af7c3c417e41af4648b80877b9b"
+        }
+      ]
+    },
+    "caf8249d-2e94-4f56-becc-a28d2037b27a": {
+      "name": "OnlyActionsChangeState",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.StateManagement.OnlyActionsChangeState",
+      "citations": [
+        "packages/axiomjs/src/store.ts:133-218",
+        "docs/GUIDE.md:207",
+        "packages/axiomjs/test/unit/store.test.ts:64-72",
+        "packages/axiomjs/test/unit/store.test.ts:206-216"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > prevents direct and nested mutation",
+          "fingerprint": "sha256:dd453defa99c692248a53e8d7bd99befb48dabfb56adb0ecabc256ff999e7d18"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > restores a snapshot as an observable transition",
+          "fingerprint": "sha256:40bd3d3aa8ca259659b6ef4d56711816f4cfeae55a7b60f43144009bde257f04"
+        }
+      ]
+    },
+    "2e045b61-ea1a-4d49-ada6-9b0ebfdd5f9a": {
+      "name": "Persistence",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Persistence",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:33-87"
+      ]
+    },
+    "46847ff6-052b-4622-98b0-793e5f30f34c": {
+      "name": "PersistenceApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Persistence.PersistenceApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:9"
+      ]
+    },
+    "6edeb2d3-a934-46a5-9dad-59c415c18bd4": {
+      "name": "Persist",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Persistence.PersistenceApi.Persist",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:33-87"
+      ]
+    },
+    "78a78bbc-4763-4199-b2da-7225bc2a6146": {
+      "name": "PersistenceIsExplicit",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.StateManagement.PersistenceIsExplicit",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:33-87",
+        "packages/axiomjs/test/unit/store.test.ts:356-373"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "persist > saves only included state and restores it",
+          "fingerprint": "sha256:2b13bed49c8ccaeaa11091dbb253295729d1437caff47561b13a9f1106ab84cc"
+        }
+      ]
+    },
+    "4d15c2bf-0734-4e7e-bdee-772201af6b6a": {
+      "name": "SavedState",
+      "kind": "Resource",
+      "qualifiedName": "::Axiom.Framework.StateManagement.SavedState",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:43-85",
+        "examples/todo/src/main.ts:8-12",
+        "examples/admin-dashboard/src/main.ts:8-9"
+      ]
+    },
+    "85b111d8-2d1b-44fe-9cfc-8b9c21428dc5": {
+      "name": "Store",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Store",
+      "citations": [
+        "packages/axiomjs/src/store.ts:68-227",
+        "IMPLEMENTATION-REPORT.md:122"
+      ]
+    },
+    "a99f355a-bf3b-41ae-a8b1-fdda64c1e5e2": {
+      "name": "StoreApi",
+      "kind": "API",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Store.StoreApi",
+      "citations": [
+        "packages/axiomjs/src/index.ts:8"
+      ]
+    },
+    "d4593a46-4b36-4f03-acbf-fe294f5d7d7d": {
+      "name": "CreateStore",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Store.StoreApi.CreateStore",
+      "citations": [
+        "packages/axiomjs/src/store.ts:133-201"
+      ]
+    },
+    "56735679-4715-4e06-a11e-f39bc28cfc09": {
+      "name": "Observe",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Store.StoreApi.Observe",
+      "citations": [
+        "packages/axiomjs/src/store.ts:219-227"
+      ]
+    },
+    "5349701b-69e8-4276-8e77-cfcf485eb469": {
+      "name": "Restore",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Store.StoreApi.Restore",
+      "citations": [
+        "packages/axiomjs/src/store.ts:211-217"
+      ]
+    },
+    "bf374f3e-4f98-4904-b152-179aad2b5ad0": {
+      "name": "Snapshot",
+      "kind": "Operation",
+      "qualifiedName": "::Axiom.Framework.StateManagement.Store.StoreApi.Snapshot",
+      "citations": [
+        "packages/axiomjs/src/store.ts:203-206"
+      ]
+    },
+    "2b0aee0a-9fa1-4cca-89c1-c604e96d9dc4": {
+      "name": "StoreDataIsPlain",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.StateManagement.StoreDataIsPlain",
+      "citations": [
+        "packages/axiomjs/src/store.ts:100-125",
+        "packages/axiomjs/src/store.ts:151-160",
+        "packages/axiomjs/test/unit/store.test.ts:96-132"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > rejects async actions, nested actions, undeclared state and special objects",
+          "fingerprint": "sha256:ccc010feb1c6043a9adde7bf8cb1df9edd4626b2803365f2706aa97e9a8c4b0e"
+        }
+      ]
+    },
+    "3109b3dd-d377-453f-83fe-652504b2fbb8": {
+      "name": "TransitionsAreAtomic",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.StateManagement.TransitionsAreAtomic",
+      "citations": [
+        "packages/axiomjs/src/store.ts:137-165",
+        "IMPLEMENTATION-REPORT.md:124",
+        "packages/axiomjs/test/unit/store.test.ts:74-80",
+        "packages/axiomjs/test/unit/store.test.ts:96-132",
+        "packages/axiomjs/test/unit/store.test.ts:149-164"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > leaves state unchanged when an action fails",
+          "fingerprint": "sha256:f1f6c83b9e17daf6e085ce9bf68ef4197755f18d719df8c64b640718d5c72297"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > rejects async actions, nested actions, undeclared state and special objects",
+          "fingerprint": "sha256:ccc010feb1c6043a9adde7bf8cb1df9edd4626b2803365f2706aa97e9a8c4b0e"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > validates with check before committing",
+          "fingerprint": "sha256:8f7b151a3d02f0ef525aa60c45d7cd87d392b8eac23d9bbe087b28ff92d4abb9"
+        }
+      ]
+    },
+    "3bb368ec-0bcb-4807-94fc-feb23591ae6b": {
+      "name": "UnusableSavedDataIsIgnored",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.Framework.StateManagement.UnusableSavedDataIsIgnored",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:43-85",
+        "packages/axiomjs/test/unit/store.test.ts:375-406"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "persist > handles corrupt, incompatible, migrated and unavailable storage",
+          "fingerprint": "sha256:82b804c450b03300cc7f03664a1a7bd2cf4f6c427aabb6d7d1d2fb2364013046"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "persist > reports failed writes without breaking actions",
+          "fingerprint": "sha256:e63c6df81082f8b7c8af002e326a3b6b1fa360d4b090235de3a1b7a69985e7d8"
+        }
+      ]
+    },
+    "0c5af188-5e40-4c77-9eba-c3772377e294": {
+      "name": "UrlNavigation",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.Framework.UrlNavigation",
+      "citations": [
+        "docs/PRODUCT-REQUIREMENTS.md:28",
+        "packages/axiomjs/src/router.ts:137-314"
+      ]
+    },
+    "1e8794d9-6318-4f15-baf7-001ce199695c": {
+      "name": "CorrectNavigation",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.Framework.UrlNavigation.CorrectNavigation",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:28",
+        "packages/axiomjs/src/router.ts:82-314",
+        "packages/axiomjs/test/browser/router.test.ts:24-68",
+        "packages/axiomjs/test/browser/router.test.ts:78-225",
+        "tests/e2e/catalog.spec.ts:23-62"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "matching > renders deep links, decodes parameters and follows back and forward",
+          "fingerprint": "sha256:a8b23d6f7a74e13cc3612c32e44a195d242c9512e32f2eebd483ecbdb7223080"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "matching > prefers specific routes regardless of order, and handles unknown and malformed paths",
+          "fingerprint": "sha256:de9e4782f5fdcbc8b5f3b62d77e8ac9e9838a67ba41d661cf7111986271a6f55"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "nested routes > keeps layouts and cleans up the child that was left",
+          "fingerprint": "sha256:7caa8a20586c70cbc62f731b6c5ad54ce13e7ef8a8642fa1b5fe3a8c663a1d84"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > allows, denies and redirects",
+          "fingerprint": "sha256:608bace3cd0c0ba50b58a7c810aac6103501d63d299088a4da1246caeb732ade"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > ignores a late answer for an abandoned navigation",
+          "fingerprint": "sha256:15f1c7c85664ccc3482de9b067432c014756cab71cc7dad3c789105f0088de1f"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > restores the address after a denied back",
+          "fingerprint": "sha256:3966cea36171070d229365308d62dbbc193be87aee296e058b803c087cbc5940"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > restores the address after a denied back over jumps within the page",
+          "fingerprint": "sha256:ce62b8dddcc3335ff1d2a1b57a7eb7f35c9cacc1a8e1c376d75c50faf5c369cd"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards > shows not-found when the first page is denied, and treats a failing guard as a denial",
+          "fingerprint": "sha256:987f3469a33f1fdc813349fe6a1bd052498d06f2c6d7da7592aec06442c3f9e0"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "fills the cart across pages, and follows back and forward",
+          "fingerprint": "sha256:46cd9e54c527294f20f33a7c8821d3f2be4b8d7af69120e40d13b8b0c66ce30f"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "opens and refreshes deep links, unknown products and unknown pages",
+          "fingerprint": "sha256:aece7b4bf2f3b76e938f0b2e91f2780905fa9fe799c982f382ddb493e0d26e24"
+        }
+      ]
+    },
+    "0eb9d9d1-38eb-4fa9-ba8d-8461aa4c9ee9": {
+      "name": "HttpService",
+      "kind": "ExternalSystem",
+      "qualifiedName": "::Axiom.HttpService",
+      "citations": [
+        "packages/axiomjs/src/http.ts:5-18",
+        "packages/axiomjs/src/http.ts:65-131",
+        "examples/product-catalog/src/api.ts:17-18",
+        "examples/admin-dashboard/src/api.ts:32-36"
+      ]
+    },
+    "73189527-f922-425e-9c84-4527247c5daf": {
+      "name": "InstanceSuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.InstanceSuite",
+      "citations": [
+        "packages/axiomjs/test/browser/instances.test.ts:8-28"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/instances.test.ts",
+          "name": "runs the same application in two hosts with isolated state, errors and cleanup",
+          "fingerprint": "sha256:b5323a8697a8347b52c7ef442465acd20191aa32adb961daca586e00c548eade"
+        }
+      ]
+    },
+    "efec0028-a92d-49cf-9106-b226830f6517": {
+      "name": "LocalDevelopment",
+      "kind": "Environment",
+      "qualifiedName": "::Axiom.LocalDevelopment",
+      "citations": [
+        "package.json:12-15",
+        "playwright.config.ts:1-17"
+      ]
+    },
+    "f334ce47-85ad-4a9e-958c-e3a65cab3d68": {
+      "name": "ProductCatalogueSite",
+      "kind": "Deployable",
+      "qualifiedName": "::Axiom.ProductCatalogueSite",
+      "citations": [
+        "examples/product-catalog/package.json:5-9",
+        "examples/product-catalog/src/main.ts",
+        "docs/GUIDE.md:280"
+      ]
+    },
+    "72955c28-507f-4c4a-9443-0eed2a6aee7a": {
+      "name": "ReactivitySuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.ReactivitySuite",
+      "citations": [
+        "packages/axiomjs/test/unit/reactivity.test.ts:12-274"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > is deeply reactive for objects and arrays",
+          "fingerprint": "sha256:6a8bf6728ff1c83d301dd5cd619a47e0e38bf4fa9528c2e55feb35a706d9d98b"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > copies its initial value, so instances are independent",
+          "fingerprint": "sha256:77ffd8b54f694ab1ccabbb9534b056ab142f3f917d5902490416281575821105"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > tracks added and deleted properties, and large dictionaries",
+          "fingerprint": "sha256:eb9c502f46b69332c86072baff0bc2c19634eec6b3a7a81e073f0344046d98bd"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > ignores assignments that change nothing",
+          "fingerprint": "sha256:1528af7c4449037d133af8721df47b6315406356a788e689804a03d0eae82cd6"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > keeps the identity of reactive items",
+          "fingerprint": "sha256:8db478dcfb5871640bee7a5b46486bd9ea28d5644298def55d5e336e8c0043b8"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > rejects unsupported values with an explanation",
+          "fingerprint": "sha256:f837f24480bcd89a91be84af479a14b4414960dfa08cd36585d82e595a6cae2b"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > keeps class instances by reference",
+          "fingerprint": "sha256:15e78207930c5c13e2b292f2b440fa4c4a48029233cfafe198dccd0f10f011b1"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > does not let untrusted keys replace the prototype",
+          "fingerprint": "sha256:bf6040d90db5d473a8b23ffef127dc92568e7a4b54b1b9a5244a967928328e20"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "state > does not subscribe an effect to an array it only changes",
+          "fingerprint": "sha256:aa8c14d67c73a1faeb11a5306efa25d2837152a42e800bd200255f926ab9b2e4"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "computed",
+          "fingerprint": "sha256:0ccceec5045c7c2a79ce947262264764032c79d0c8fc4550e532e4faa17c9025"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "effect",
+          "fingerprint": "sha256:6675e5c0ef0e6a7700cf74e968e3e2a63189e164876655e926203812250dc8db"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/reactivity.test.ts",
+          "name": "agrees with a plain model under random dependency changes",
+          "fingerprint": "sha256:c7f871dbb7fc35b7d89613da98fed0c07d3614f8097b4e04cd1c440b997748fc"
+        }
+      ]
+    },
+    "d4969a38-b8e4-4f9a-a359-19bcffa3910d": {
+      "name": "ReferenceApplications",
+      "kind": "Domain",
+      "qualifiedName": "::Axiom.ReferenceApplications",
+      "citations": [
+        "README.md:134-147",
+        "IMPLEMENTATION-REPORT.md:23"
+      ]
+    },
+    "e38297de-873c-4dae-ba73-04346b1e9ba4": {
+      "name": "Examples",
+      "kind": "BoundedContext",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples",
+      "citations": [
+        "package.json:6",
+        "IMPLEMENTATION-REPORT.md:23"
+      ]
+    },
+    "0ffa49be-6d6f-4444-ad0f-789f4a52ef0b": {
+      "name": "AdminDashboard",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.AdminDashboard",
+      "citations": [
+        "examples/admin-dashboard/src/Dashboard.ts",
+        "examples/admin-dashboard/src/EditUser.ts",
+        "examples/admin-dashboard/src/router.ts",
+        "examples/admin-dashboard/src/session.ts",
+        "examples/admin-dashboard/src/main.ts"
+      ]
+    },
+    "71b89048-82b7-4830-baae-2ffbc73e24a0": {
+      "name": "CartKeepsWholeQuantities",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.CartKeepsWholeQuantities",
+      "citations": [
+        "examples/product-catalog/src/cart.ts:9-29",
+        "tests/e2e/catalog.spec.ts:23-50"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "fills the cart across pages, and follows back and forward",
+          "fingerprint": "sha256:46cd9e54c527294f20f33a7c8821d3f2be4b8d7af69120e40d13b8b0c66ce30f"
+        }
+      ]
+    },
+    "5c16780e-ef44-4b6b-beea-bedb6b695f95": {
+      "name": "Counter",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.Counter",
+      "citations": [
+        "examples/counter/src/App.ts",
+        "examples/counter/src/Counter.ts"
+      ]
+    },
+    "8d2291fa-6482-421f-a493-8420a0598217": {
+      "name": "ExampleKit",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.ExampleKit",
+      "citations": [
+        "examples/kit/src/mock-api.ts",
+        "examples/kit/src/devtools.ts"
+      ]
+    },
+    "83cab728-a366-4de3-8e88-f5621d8ed81d": {
+      "name": "ProductCatalogue",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.ProductCatalogue",
+      "citations": [
+        "examples/product-catalog/src/pages.ts",
+        "examples/product-catalog/src/cart.ts",
+        "examples/product-catalog/src/router.ts",
+        "examples/product-catalog/src/api.ts"
+      ]
+    },
+    "3a09e8b7-64fb-4033-8604-2e8fd6881e03": {
+      "name": "ServiceAuthorizesWrites",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.ServiceAuthorizesWrites",
+      "citations": [
+        "examples/admin-dashboard/src/api.ts:14-20",
+        "examples/admin-dashboard/src/router.ts:18-22",
+        "tests/e2e/admin.spec.ts:30-44"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "redirects editing without permission, while the service refuses independently",
+          "fingerprint": "sha256:cdf1c17340e5af3fde4dc76d116f207963632eb30c97f836514749428abfed8e"
+        }
+      ]
+    },
+    "feac6d10-44ea-45e9-b10c-a1e4397cbc6e": {
+      "name": "TasksHaveTitles",
+      "kind": "BusinessRule",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.TasksHaveTitles",
+      "citations": [
+        "examples/todo/src/todos.ts:16-19",
+        "examples/todo/test/todos.test.ts:6-12"
+      ],
+      "tests": [
+        {
+          "file": "examples/todo/test/todos.test.ts",
+          "name": "adds trimmed titles, and ignores blank titles and known IDs",
+          "fingerprint": "sha256:db871dd43eb8161307c1b378e5906b480c7b88615f5061c51d2a5c4e7f4000f0"
+        }
+      ]
+    },
+    "5ff287dc-4e9c-4bea-918c-277b220b32c4": {
+      "name": "Todo",
+      "kind": "Service",
+      "qualifiedName": "::Axiom.ReferenceApplications.Examples.Todo",
+      "citations": [
+        "examples/todo/src/App.ts",
+        "examples/todo/src/todos.ts",
+        "examples/todo/src/main.ts"
+      ]
+    },
+    "6700b488-7316-4779-9f1c-161cb591cb36": {
+      "name": "WorkingExamples",
+      "kind": "Capability",
+      "qualifiedName": "::Axiom.ReferenceApplications.WorkingExamples",
+      "citations": [
+        "docs/USE-CASES.md:9-12"
+      ]
+    },
+    "a206a8ca-8709-42d8-ae8c-0ef9931b9c62": {
+      "name": "CatalogueAndDashboardWork",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.ReferenceApplications.WorkingExamples.CatalogueAndDashboardWork",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:33",
+        "docs/USE-CASES.md:11",
+        "docs/USE-CASES.md:12",
+        "examples/product-catalog/src/pages.ts",
+        "examples/admin-dashboard/src/EditUser.ts",
+        "tests/e2e/catalog.spec.ts:5-128",
+        "tests/e2e/admin.spec.ts:16-161"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "searches, and reflects the query in the URL",
+          "fingerprint": "sha256:7a34eff9ebca923a39efaf9d8f96cc6adb16e52eaa68957ab9befba5d72c163d"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "fills the cart across pages, and follows back and forward",
+          "fingerprint": "sha256:46cd9e54c527294f20f33a7c8821d3f2be4b8d7af69120e40d13b8b0c66ce30f"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "opens and refreshes deep links, unknown products and unknown pages",
+          "fingerprint": "sha256:aece7b4bf2f3b76e938f0b2e91f2780905fa9fe799c982f382ddb493e0d26e24"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "shows the latest search when an older response arrives last",
+          "fingerprint": "sha256:9ae8f44bbcf5bdbf49537eb642445debe570bee1c1211cb385a40d66e5350385"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "sends one request for quick typing",
+          "fingerprint": "sha256:1c4e455d1a018ea96427f655a4e78192e9068ea4c16aded5505926e4b76e8710"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "offers a retry after a failure",
+          "fingerprint": "sha256:15162705187837e3448fc3e123caf93b6429e68e1a828faadf64088420aa8de6"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "ignores a detail request that was left pending",
+          "fingerprint": "sha256:a444b288c6ded03e5a4e388b614a406fe3550566837a04f94af43db740ff5213"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "leaves modified clicks to the browser",
+          "fingerprint": "sha256:2fcc3d3e6b5a9b54112488d97228f66b657df90d5f470ac22085a8df7068d366"
+        },
+        {
+          "file": "tests/e2e/catalog.spec.ts",
+          "name": "works with the keyboard, and has no detectable accessibility problems",
+          "fingerprint": "sha256:be47d47b9357465f0ad8bd0d47d10c7a5e87e7228624224c299af4f4e2689343"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "keeps the layout while navigating between summary and list",
+          "fingerprint": "sha256:98c31b54d2edeb52d6a9cecc13ccd2488a4502f0fe6075a2b4a2fcc2ff9c2174"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "redirects editing without permission, while the service refuses independently",
+          "fingerprint": "sha256:cdf1c17340e5af3fde4dc76d116f207963632eb30c97f836514749428abfed8e"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "validates, saves once, and updates the list and summary",
+          "fingerprint": "sha256:22aeab486c380ad7555ee3f3423453028b99343204496abf79f74e294def4438"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "keeps edits after server validation and server failure",
+          "fingerprint": "sha256:069aaeed6aebae215d58bace3ac5fe8ec208967b1e69e0db84f05f407d44cabd"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "resets, and a late response does not touch a page that was left",
+          "fingerprint": "sha256:c8945b77f03e7669d4fea3e734c847b01549d7cf64fa6b39d2471a15386c29e8"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "applies the current permission to deep links, back and forward",
+          "fingerprint": "sha256:40e74f91b97b20b9c521c02348f6eac184af8103951800335cf82663b5c52fa7"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "recovers from a failed list",
+          "fingerprint": "sha256:239fbe480ea677f705dbcfe75660ff84b875f31d0f117cf41ebe161a772e6a42"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "explains state changes without exposing the token",
+          "fingerprint": "sha256:0260be7c102f4498099e0131ae2bccc3aec14f5b23ea59f8aa2e04fa9604b400"
+        },
+        {
+          "file": "tests/e2e/admin.spec.ts",
+          "name": "works with the keyboard, and has no detectable accessibility problems",
+          "fingerprint": "sha256:cd70ace505d7ee423ee96744a8e6db1aef64389827210336297aa0c51ad544f8"
+        }
+      ]
+    },
+    "d0dfb059-99a9-4abf-8226-4c4a79dc5652": {
+      "name": "CounterAndTodoWork",
+      "kind": "Requirement",
+      "qualifiedName": "::Axiom.ReferenceApplications.WorkingExamples.CounterAndTodoWork",
+      "citations": [
+        "docs/ACCEPTANCE-CRITERIA.md:27",
+        "docs/USE-CASES.md:9",
+        "docs/USE-CASES.md:10",
+        "examples/counter/src/Counter.ts",
+        "examples/todo/src/App.ts",
+        "tests/e2e/counter.spec.ts:5-31",
+        "tests/e2e/todo.spec.ts:11-105"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/counter.spec.ts",
+          "name": "independent counters with derived values",
+          "fingerprint": "sha256:854cc3685962849946eb36b8bdb201d5e0dd8bd55816d062ef8f032d9af99d77"
+        },
+        {
+          "file": "tests/e2e/counter.spec.ts",
+          "name": "keyboard use keeps focus",
+          "fingerprint": "sha256:cfd54134b7e340b80a0c47f4c008a2fa5b8148d083c57885f1f96f30e0ae63ec"
+        },
+        {
+          "file": "tests/e2e/counter.spec.ts",
+          "name": "has no detectable accessibility problems",
+          "fingerprint": "sha256:1e60457378475d426784ea544def0e6b53822c9d2b93548f992f2ee98c1697e0"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "adds, completes, filters and removes tasks, with a history of actions",
+          "fingerprint": "sha256:4436f42ab4ef9dd2dbee13ed947a7efc5ac699c4d5f8624c4a87b4dadeb0fa6b"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "rejects blank titles",
+          "fingerprint": "sha256:067e7a6b846040b00661a6ac373e2a7e385ab55abb7cebab780a9836753adaea"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "keeps list elements while filtering",
+          "fingerprint": "sha256:925ce76dafb86ecdb571a869add4c942af58c9eca5abe505905c0f6f9a4fbb5d"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "restores persisted tasks after a reload, and survives corrupt data",
+          "fingerprint": "sha256:d02e8cf33a622203b1a306e0eeafeda66c8552857849e07143e5997207b4e491"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "shows hostile titles as text",
+          "fingerprint": "sha256:27954bc1677bc54232c7bdde86ca4e17714f1a8443cf0dc26942279f2e9b8ed4"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "works with the keyboard alone",
+          "fingerprint": "sha256:5e58a5039a20e4e47c6c0619719e1d4b3b2c133d93cec57b10063b205cce9bea"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "has no detectable accessibility problems, and loads devtools only on request",
+          "fingerprint": "sha256:084feb544ba653ee763c68371a07def95e57292f3b396348c6914166dd1e19b3"
+        }
+      ]
+    },
+    "67b72525-e049-4159-b890-7e9f13298343": {
+      "name": "RouterSuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.RouterSuite",
+      "citations": [
+        "packages/axiomjs/test/browser/router.test.ts:24-277"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "matching > renders deep links, decodes parameters and follows back and forward",
+          "fingerprint": "sha256:a8b23d6f7a74e13cc3612c32e44a195d242c9512e32f2eebd483ecbdb7223080"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "matching > prefers specific routes regardless of order, and handles unknown and malformed paths",
+          "fingerprint": "sha256:de9e4782f5fdcbc8b5f3b62d77e8ac9e9838a67ba41d661cf7111986271a6f55"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "matching > explains invalid route tables",
+          "fingerprint": "sha256:370a0aa96afd40d4ae72e55efe791a15cd4b46daaa88057b6281e9e9271323ec"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "nested routes",
+          "fingerprint": "sha256:dd8fa11a1f97eef60178b13376866873f3e6e88606de0fc7cd3dd7d9c87a5919"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "guards",
+          "fingerprint": "sha256:b0ff2a61fd0d146e75d813cf93226de840a63b5102d6a883ff01a213e5c36eda"
+        },
+        {
+          "file": "packages/axiomjs/test/browser/router.test.ts",
+          "name": "links",
+          "fingerprint": "sha256:dc30ebfbfdc4f8c2f0b95ab0751dae442bd92639b1929e3f1223befbe5c8d809"
+        }
+      ]
+    },
+    "1be271f8-b24b-4323-b15f-392fd98eea68": {
+      "name": "SizeCheck",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.SizeCheck",
+      "citations": [
+        "scripts/size.mjs:1-80"
+      ]
+    },
+    "25b570e7-4aa0-4814-a8b6-91e4f4bc4314": {
+      "name": "StoreSuite",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.StoreSuite",
+      "citations": [
+        "packages/axiomjs/test/unit/store.test.ts:45-407"
+      ],
+      "tests": [
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > commits named actions and reuses unchanged parts",
+          "fingerprint": "sha256:693efdc80524f686ee73f2271ea09b729615dd5aca59054174a875ee0f966397"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > prevents direct and nested mutation",
+          "fingerprint": "sha256:dd453defa99c692248a53e8d7bd99befb48dabfb56adb0ecabc256ff999e7d18"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > leaves state unchanged when an action fails",
+          "fingerprint": "sha256:f1f6c83b9e17daf6e085ce9bf68ef4197755f18d719df8c64b640718d5c72297"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > does not adopt or change payload objects",
+          "fingerprint": "sha256:265208f18363a425f96d65b6ef649d06f54a60a01abd1fe8b12a91461eda506d"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > rejects async actions, nested actions, undeclared state and special objects",
+          "fingerprint": "sha256:ccc010feb1c6043a9adde7bf8cb1df9edd4626b2803365f2706aa97e9a8c4b0e"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > deeply freezes shallowly frozen payloads",
+          "fingerprint": "sha256:ed51bc455c6f4624d56fd266e32d0eae49ec5c50edbbcf084171e1f5b1138b36"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > validates with check before committing",
+          "fingerprint": "sha256:8f7b151a3d02f0ef525aa60c45d7cd87d392b8eac23d9bbe087b28ff92d4abb9"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > isolates instances",
+          "fingerprint": "sha256:4369a5e50f37c89f427c818d4c79cd02ff7a9081f9e5fc21a03391435bbb371a"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > ignores the event when used as a handler",
+          "fingerprint": "sha256:f2c44ad90e3e1a397a0e574dcddbdbb5500c2567183fc663d7bbd7b66f6b69dd"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > publishes one coherent result to effects and computeds",
+          "fingerprint": "sha256:ad04001d0120c499c30c78e6c78d9866d5aa1049195f4b998dd4240c9252d0f7"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "transitions > restores a snapshot as an observable transition",
+          "fingerprint": "sha256:40bd3d3aa8ca259659b6ef4d56711816f4cfeae55a7b60f43144009bde257f04"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "observe",
+          "fingerprint": "sha256:16eb2c4027a4f6c417800357fc5aeba70ac8bdc6117e981edb714010d62d31cb"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "history",
+          "fingerprint": "sha256:3e1083b5828eb5d27d8b13bfa420b3bde278841e329edcaf35a72d188d915deb"
+        },
+        {
+          "file": "packages/axiomjs/test/unit/store.test.ts",
+          "name": "persist",
+          "fingerprint": "sha256:359aa7802f1165c8dc55e58beff46d8db7eb820a60aed85cd295f733470b1bea"
+        }
+      ]
+    },
+    "3a07ffe1-78f6-48fd-8adf-c2a52944b1df": {
+      "name": "TodoScenarios",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.TodoScenarios",
+      "citations": [
+        "tests/e2e/todo.spec.ts:11-105"
+      ],
+      "tests": [
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "adds, completes, filters and removes tasks, with a history of actions",
+          "fingerprint": "sha256:4436f42ab4ef9dd2dbee13ed947a7efc5ac699c4d5f8624c4a87b4dadeb0fa6b"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "rejects blank titles",
+          "fingerprint": "sha256:067e7a6b846040b00661a6ac373e2a7e385ab55abb7cebab780a9836753adaea"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "keeps list elements while filtering",
+          "fingerprint": "sha256:925ce76dafb86ecdb571a869add4c942af58c9eca5abe505905c0f6f9a4fbb5d"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "restores persisted tasks after a reload, and survives corrupt data",
+          "fingerprint": "sha256:d02e8cf33a622203b1a306e0eeafeda66c8552857849e07143e5997207b4e491"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "shows hostile titles as text",
+          "fingerprint": "sha256:27954bc1677bc54232c7bdde86ca4e17714f1a8443cf0dc26942279f2e9b8ed4"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "works with the keyboard alone",
+          "fingerprint": "sha256:5e58a5039a20e4e47c6c0619719e1d4b3b2c133d93cec57b10063b205cce9bea"
+        },
+        {
+          "file": "tests/e2e/todo.spec.ts",
+          "name": "has no detectable accessibility problems, and loads devtools only on request",
+          "fingerprint": "sha256:084feb544ba653ee763c68371a07def95e57292f3b396348c6914166dd1e19b3"
+        }
+      ]
+    },
+    "07695d42-cce9-4595-882c-0a05a01ae9c1": {
+      "name": "TodoSite",
+      "kind": "Deployable",
+      "qualifiedName": "::Axiom.TodoSite",
+      "citations": [
+        "examples/todo/package.json:5-9",
+        "examples/todo/src/main.ts"
+      ]
+    },
+    "af4f81dc-be15-4288-9a32-25d3b925951b": {
+      "name": "TypeChecks",
+      "kind": "Test",
+      "qualifiedName": "::Axiom.TypeChecks",
+      "citations": [
+        "packages/axiomjs/test/types/api.ts:1-118",
+        "package.json:16"
+      ]
+    },
+    "dc7f7acb-0093-47f8-9247-dee882899bcb": {
+      "name": "vite-static-site for Axiom.AdminDashboardSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/admin-dashboard/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    },
+    "e283be4d-67cf-4e6f-84e4-801bb3c9457d": {
+      "name": "es-module-package for Axiom.AxiomjsPackage",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/package.json:8-16",
+        "packages/axiomjs/tsconfig.build.json"
+      ]
+    },
+    "fe8e51d8-5b4d-4ed0-a762-1dc5500e85ad": {
+      "name": "vite-static-site for Axiom.CounterSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/counter/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    },
+    "a04725d2-cdb0-485c-94e3-53aba9c88e3c": {
+      "name": "fetch-api for Axiom.Framework.AsyncData.HttpClient",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/http.ts:65-131"
+      ]
+    },
+    "08141917-af58-43a6-b98c-83bf5b93fd2d": {
+      "name": "history-api for Axiom.Framework.Routing.Router",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/router.ts:248-313"
+      ]
+    },
+    "67a853d5-a773-4bbd-afb0-20bb4aa92e42": {
+      "name": "in-page-callback for Axiom.Framework.StateManagement.ActionRecorded",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/store.ts:167-185",
+        "packages/axiomjs/src/store.ts:220-227"
+      ]
+    },
+    "84119ab0-ee69-4f98-83db-647bff697506": {
+      "name": "web-storage for Axiom.Framework.StateManagement.SavedState",
+      "kind": "Binding",
+      "citations": [
+        "packages/axiomjs/src/persist.ts:43-85",
+        "examples/admin-dashboard/src/main.ts:8-9"
+      ]
+    },
+    "6c1c47ec-e227-4d81-ac05-06f42045aa61": {
+      "name": "vite-static-site for Axiom.ProductCatalogueSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/product-catalog/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    },
+    "32146397-d976-4454-830e-2900c66b63a9": {
+      "name": "vite-static-site for Axiom.TodoSite",
+      "kind": "Binding",
+      "citations": [
+        "examples/todo/package.json:5-9",
+        "playwright.config.ts:3",
+        "playwright.config.ts:16"
+      ]
+    }
+  }
+}

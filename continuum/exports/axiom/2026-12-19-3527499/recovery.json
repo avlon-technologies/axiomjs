@@ -1,0 +1,60 @@
+{
+  "continuum-recovery": "continuum-recovery/1",
+  "normative": false,
+  "note": "An architecture RECOVERY SESSION: an evidence-backed attempt to recover the architecture of one repository at one revision. Not accepted architecture, not the ecosystem model, not a development package, and not proof that the recovered model is correct.",
+  "session": {
+    "lifecycleState": "compiled",
+    "verificationState": "unchecked",
+    "note": "lifecycleState is DERIVED from what the session holds and is recomputed on every status; verificationState is awarded by `recovery verify` only. `verified` is deliberately not a state here — it is an evidence status a verifier awards, and an author must never be able to reach it."
+  },
+  "repository": {
+    "identity": "github.com/avlon-technologies/axiomjs",
+    "name": "axiom",
+    "originUrl": "git@github.com:avlon-technologies/axiomjs.git",
+    "commit": "35274996451f6a459c2679973e6b6c87197527c5",
+    "shortCommit": "3527499",
+    "branch": "main",
+    "treeDirty": false,
+    "treeDirtyDetail": null,
+    "note": "No repository LOCATION is recorded — not an absolute root, not a folder name. It describes one machine, and an export must be readable on another."
+  },
+  "recoveredAt": "2026-12-19",
+  "recoveredAtPrecision": "date",
+  "context": "greenfield",
+  "toolchain": null,
+  "adl": {
+    "corePin": null,
+    "note": "the pins the recovered model declares are read from its manifest once one is authored"
+  },
+  "model": {
+    "manifestPath": "model/axiom.adl-manifest.json",
+    "package": {
+      "name": "axiom",
+      "version": "35274996451f6a459c2679973e6b6c87197527c5"
+    },
+    "documents": [
+      "axiom.adl"
+    ],
+    "projections": [
+      "model/axiom.canonical.json",
+      "model/axiom.adl.txt"
+    ],
+    "note": "authored by the agent under model/; Continuum compiles and packages it, and decides nothing about what it should contain."
+  },
+  "identity": {
+    "source": null,
+    "priorElements": {},
+    "note": "A first recovery mints identities. A later one passes the previous recovery as an identity source and reuses the ids of elements it judges to be the same entity — a judgment made from repository evidence, never from name equality, and never made here."
+  },
+  "documents": {
+    "observations": "observations.json",
+    "gaps": "gaps/gaps.json",
+    "evidence": "evidence.json",
+    "compileProof": "compile-proof.json"
+  },
+  "export": {
+    "continuum-recovery-export-history": "continuum-recovery-export-history/1",
+    "note": "Append-only. An export is an event; a retraction is another event naming the one it retracts. Nothing here is rewritten, and which export is ACTIVE is derived from this plus the authored digest — never recorded.",
+    "entries": []
+  }
+}
