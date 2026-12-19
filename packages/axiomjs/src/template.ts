@@ -160,7 +160,9 @@ function prepare(strings: TemplateStringsArray): Template {
       const hole = HOLE.exec((node as CharacterData).data);
       if (!hole) return;
       const index = Number(hole[1]);
-      if (!(node instanceof Comment)) fail(strings, index, `<${parent.nodeName.toLowerCase()}> cannot contain a value. Bind a property or attribute instead`);
+      // HTML keeps the marker of a script or style as text, but SVG parses it into a comment like any other.
+      const raw = node instanceof Comment ? (parent as Element).closest?.("script, style") : parent;
+      if (raw) fail(strings, index, `<${raw.nodeName.toLowerCase()}> cannot contain a value. Bind a property or attribute instead`);
       // An empty text node marks the place, and then holds the text itself.
       node.replaceWith(new Text());
       parts.push({ kind: CHILD, name: "", index, count: 1, text: undefined, path: at });

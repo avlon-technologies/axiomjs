@@ -208,6 +208,37 @@ describe("errors", () => {
     expect(errors).toEqual(["[axiom] Cleanup failed: cleanup!"]);
   });
 
+  it("keeps every application updating when an error handler itself fails", async () => {
+    const s = state({ n: 0 });
+    const Bad = component(() => () => {
+      if (s.n === 1) throw new Error("render!");
+      return html`<i>${s.n}</i>`;
+    });
+    const reported: string[] = [];
+    const onError = (event: ErrorEvent) => {
+      event.preventDefault();
+      reported.push(event.error.message);
+    };
+    addEventListener("error", onError);
+    const host = document.createElement("div");
+    const dispose = mount(Bad, host, { onError: () => { throw new Error("handler!"); } });
+    const other = render(component(() => () => html`<b>${s.n}</b>`));
+    try {
+      s.n = 1;
+      await settled();
+      expect(other.text()).toBe("1");
+      expect(reported).toEqual(["[axiom] Error handler failed: handler!"]);
+      s.n = 2;
+      await settled();
+      expect(host.textContent).toBe("2");
+      expect(other.text()).toBe("2");
+      expect(render(component(() => () => html`<b>${s.n}</b>`)).text()).toBe("2");
+    } finally {
+      dispose();
+      removeEventListener("error", onError);
+    }
+  });
+
   it("explains lifecycle mistakes", async () => {
     const { errors } = render(component(() => () => html`${component(() => () => (state({ n: 1 }), ""))()}${component((() => html``) as never)()}`));
     expect(errors[0]).toMatch(/state\(\) cannot be created while rendering/);

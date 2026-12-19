@@ -385,8 +385,14 @@ export function report(cause: unknown, by: Owner | undefined, doing: string): vo
   const error = new Error(`[axiom] ${doing}: ${cause instanceof Error ? cause.message : String(cause)}`, { cause });
   let at = by;
   while (at && !at.onError) at = at.owner;
-  if (at) at.onError!(error);
-  else if (globalThis.reportError) globalThis.reportError(error);
+  if (at) {
+    // A handler that throws must not interrupt the update, which other applications share.
+    try {
+      at.onError!(error);
+    } catch (failure) {
+      report(failure, undefined, "Error handler failed");
+    }
+  } else if (globalThis.reportError) globalThis.reportError(error);
   else console.error(error);
 }
 

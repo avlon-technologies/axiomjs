@@ -393,6 +393,23 @@ describe("safety", () => {
     }
   });
 
+  it("rejects values in SVG scripts and styles, however deep", () => {
+    const code = "window.hacked = true";
+    const attempts: [() => unknown, RegExp][] = [
+      [() => html`<svg><script>${code}</script></svg>`, /<script> cannot contain a value/],
+      [() => html`<svg><script>${html`${code}`}</script></svg>`, /<script> cannot contain a value/],
+      [() => html`<svg><script><g>${code}</g></script></svg>`, /<script> cannot contain a value/],
+      [() => html`<svg><style>${"* { color: red }"}</style></svg>`, /<style> cannot contain a value/],
+    ];
+    for (const [view, message] of attempts) {
+      const { errors, host } = show(view);
+      expect(errors, String(view)).toHaveLength(1);
+      expect(errors[0]).toMatch(message);
+      expect(host.querySelector("script, style")).toBeNull();
+    }
+    expect("hacked" in window).toBe(false);
+  });
+
   it("parses quotes, comparison signs and unquoted attributes correctly", () => {
     const { host } = show(() => html`<a title="1 > 0 ${"x"}" id=${"i"} data-a='q"${1}' class = ${"c"}>a < b ${"y"}</a><!-- c --><br>`);
     expect(host.innerHTML).toBe(`<a title="1 > 0 x" id="i" data-a="q&quot;1" class="c">a &lt; b y</a><!-- c --><br>`.replace("1 > 0", host.innerHTML.includes("&gt; 0") ? "1 &gt; 0" : "1 > 0"));

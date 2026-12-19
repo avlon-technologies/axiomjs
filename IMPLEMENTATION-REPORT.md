@@ -122,7 +122,7 @@ Recommendation: adopt the proposed budgets, with the memory definition made expl
 | Deep proxies for local state; frozen plain objects for stores | Simple local edits; shared state that really cannot change outside actions |
 | Changes are grouped in a microtask, DOM before effects | No intermediate states; one documented boundary, `settled()` |
 | Stores reject async actions, nested actions and special objects | Keeps transitions atomic and replayable, with a clear error instead of a subtle fault |
-| Guards finish before the URL and view change | A denied page never appears |
+| Guards finish before the view changes, and before the URL changes except where the browser changes it first | A denied page never appears |
 | A field's message waits until the pointer is released | Acceptance tests showed that a message could move the Save button away during a click |
 | Requests are never repeated automatically | Avoids duplicate writes |
 | Plain ES modules built with `tsc` | The application's bundler removes what is unused |

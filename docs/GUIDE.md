@@ -235,7 +235,7 @@ const saved = persist(todos, {
 console.log(saved.status); // "restored", "empty", "incompatible", "corrupt" or "unavailable"
 ```
 
-Nothing is saved unless you call `persist`, and then only the listed properties, as JSON in `localStorage` or the given `storage`. Data that is corrupt, has another version without a migration, or has the wrong shape is ignored, and the store keeps its initial state. JSON cannot represent `undefined`, `NaN` or `bigint`. Do not save secrets.
+Nothing is saved unless you call `persist`, and then only the listed properties, as JSON in `localStorage` or the given `storage`. Data that is corrupt, has another version without a migration, or has a listed property missing or of another top-level type is ignored, and the store keeps its initial state. Only the top level is compared, and `null` is accepted for any property: pass `validate` to check the contents of lists and objects. JSON cannot represent `undefined`, `NaN` or `bigint`. Do not save secrets.
 
 ## Routing
 
@@ -273,7 +273,7 @@ await router.navigate("/users?q=ada", { replace: true });
 - **Links** are ordinary `<a href>` elements. The router handles plain clicks on URLs that match a route. New tabs, downloads, other sites and unknown files are left to the browser.
 - **Reading the location:** `router.path`, `router.params`, `router.query` and `router.pending` are reactive. For a current link, write `aria-current=${router.path === "/users" ? "page" : null}`.
 - `navigate` takes a path or a `"?query"`, and resolves to whether it was opened. With `replace`, no history entry is added.
-- **Guards** return `true`, `false` or `{ redirect }`, or a promise of one. The URL and the view change only after all guards agree, and a late answer for an abandoned navigation is ignored. `false` keeps the current page; if it was the first page, the not-found route is shown. A guard that throws counts as `false` and is reported. Guards guide the user. **They do not protect data; the server must.**
+- **Guards** return `true`, `false` or `{ redirect }`, or a promise of one. The view changes only after all guards agree, and so does the URL, except that on back, forward and the first load the browser has already changed it; if a guard then denies back or forward, the router restores it. A late answer for an abandoned navigation is ignored. `false` keeps the current page; if it was the first page, the not-found route (`*`) is shown, or nothing if there is none. A guard that throws counts as `false` and is reported. Guards guide the user. **They do not protect data; the server must.**
 - The router follows the address bar while an outlet is mounted. Opening a new path scrolls to the top, or to the `#anchor`.
 - **Accessibility:** after navigation, move focus to the new content and update the title. `examples/product-catalog/src/App.ts` shows a short way.
 
@@ -378,7 +378,7 @@ Only the latest load counts: starting another, or removing the component, aborts
 
 ## Diagnostics
 
-Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. One failing component, effect or handler does not stop the others; a failed update keeps the previous DOM and is tried again on the next change. Guards, observers and `persist` report globally.
+Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. An error thrown by `onError` itself goes there too. One failing component, effect or handler does not stop the others; a failed update keeps the previous DOM and is tried again on the next change. Guards, observers and `persist` report globally.
 
 To find out what happened, and why:
 
