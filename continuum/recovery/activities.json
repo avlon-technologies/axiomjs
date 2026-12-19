@@ -136,6 +136,20 @@
         "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
       },
       "limits": "The assessor does not drive the repository's chained test script, so it obtained no test results. conformance report, which can read them from CI, had not been run at this revision."
+    },
+    {
+      "activity": "clean-checkout-verification",
+      "method": "continuum recover status and continuum recover evidence check in a fresh clone of commit f449b70, which holds this session.",
+      "revision": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+      "artifacts": [
+        "compile-proof.json",
+        "evidence.json"
+      ],
+      "outcome": "Both exit 0: compile current, all citations intact, bindings valid, conformance CONTRADICTED, export ready.",
+      "actor": {
+        "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
+      },
+      "limits": "Same computer and tool version as the recovery. It repeats the mechanical checks, not the reading."
     }
   ]
 }
