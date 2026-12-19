@@ -9,7 +9,7 @@ A page contains two independent counters initialized to zero. The user can incre
 ## Illustrative developer experience
 
 ```ts
-import { component, state, computed, html } from "axiom";
+import { component, state, computed, html } from "axiomjs";
 
 const Counter = component((props: { label: string }) => {
   const count = state({ value: 0 });

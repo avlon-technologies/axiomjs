@@ -9,7 +9,7 @@ Application URLs represent navigable views. The developer can declare routes, pa
 ## Example
 
 ```ts
-import { createRouter, component, html } from "axiom";
+import { createRouter, component, html } from "axiomjs";
 import Home from "./Home";
 import Product from "./Product";
 import NotFound from "./NotFound";

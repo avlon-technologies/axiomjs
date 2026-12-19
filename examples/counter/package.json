@@ -1,0 +1,13 @@
+{
+  "name": "counter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5171 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5171 --strictPort"
+  },
+  "dependencies": {
+    "axiomjs": "*"
+  }
+}

@@ -38,7 +38,7 @@ A developer should be able to create a component, maintain local state, compose 
 An illustrative component:
 
 ```typescript
-import { component, state, html } from "axiom";
+import { component, state, html } from "axiomjs";
 
 export default component(() => {
     const counter = state({ value: 0 });
@@ -63,7 +63,7 @@ AxiomJS embraces Redux's core architectural ideas: unidirectional data flow, exp
 Rather than requiring an external Redux integration, AxiomJS should offer a first-party reactive store with a concise API.
 
 ```typescript
-import { store } from "axiom";
+import { store } from "axiomjs";
 
 export const counter = store({
     state: {
@@ -83,7 +83,7 @@ export const counter = store({
 Components consume reactive state and invoke actions:
 
 ```typescript
-import { component, html } from "axiom";
+import { component, html } from "axiomjs";
 import { counter } from "./counter";
 
 export default component(() => () => html`

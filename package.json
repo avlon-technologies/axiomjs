@@ -1,0 +1,35 @@
+{
+  "name": "axiomjs-workspace",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "workspaces": ["packages/*", "examples/*"],
+  "scripts": {
+    "prepare": "npm run build:lib",
+    "build:lib": "npm run build -w axiomjs",
+    "build:examples": "npm run build -w counter -w todo -w product-catalog -w admin-dashboard",
+    "build": "npm run build:lib && npm run build:examples",
+    "dev:counter": "npm run dev -w counter",
+    "dev:todo": "npm run dev -w todo",
+    "dev:catalog": "npm run dev -w product-catalog",
+    "dev:admin": "npm run dev -w admin-dashboard",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run test:unit && npm run test:browser && npm run test:e2e",
+    "test:unit": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
+    "test:e2e": "playwright test",
+    "check:docs": "node scripts/check-docs.mjs",
+    "size": "node scripts/size.mjs",
+    "bench": "node scripts/bench.mjs",
+    "verify": "npm run build && npm run typecheck && npm run check:docs && npm run size && npm run test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

@@ -9,7 +9,7 @@ Developers connect reactive data to native DOM properties, text, element attribu
 ## Example
 
 ```ts
-import { component, state, html, when, each, bind } from "axiom";
+import { component, state, html, when, each, bind } from "axiomjs";
 
 const Profile = component(() => {
   const user = state({

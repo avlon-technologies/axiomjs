@@ -6,9 +6,9 @@ AxiomJS is a compact, TypeScript-first frontend framework for building reactive 
 
 It combines composable UI components, Redux-inspired state management, routing, forms, and HTTP in one modular toolkit. It uses direct DOM updates instead of a virtual DOM, requires no framework-specific compiler, and has no third-party runtime dependencies.
 
-[Get started](#getting-started) · [Developer guide](https://github.com/avlon-technologies/axiomjs/blob/axiomjs-implementation/docs/GUIDE.md) · [Examples](#reference-applications) · [Vision](VISION.md) · [License](LICENSE)
+[Get started](#getting-started) · [Developer guide](docs/GUIDE.md) · [Examples](#reference-applications) · [Vision](VISION.md) · [License](LICENSE)
 
-> **Early development — v0.1.0.** The framework is currently available from the [implementation branch](https://github.com/avlon-technologies/axiomjs/tree/axiomjs-implementation). It has not been published to npm. APIs may evolve as the project matures.
+> **Early development — v0.1.0.** The framework has not been published to npm. APIs may evolve as the project matures.
 
 ## A simpler way to build reactive applications
 
@@ -82,7 +82,7 @@ Action drafts are editable within synchronous transitions. Committed state is re
 | HTTP and async | Request helpers, reactive resources, cancellation, retry and stale response protection |
 | Developer tools | Action history, state inspection, redaction and time-travel capabilities |
 
-The [developer guide](https://github.com/avlon-technologies/axiomjs/blob/axiomjs-implementation/docs/GUIDE.md) describes the delivered APIs and their limitations.
+The [developer guide](docs/GUIDE.md) describes the delivered APIs and their limitations.
 
 ## Small by design
 
@@ -97,14 +97,14 @@ Measured on the initial v0.1.0 implementation; sizes are minified and gzip-compr
 
 The core is below its 10 KB target. The measurement uses esbuild with an ES2022 target and gzip level 9; it is reproducible with `npm run size`. Actual application bundles vary according to imports, application code and build settings.
 
-In the initial benchmark, AxiomJS completed a representative 1,000-row DOM workload in 1.11× the time of a hand-written DOM implementation. This is a workload-specific result on one machine, not a claim of universal performance or superiority over other frameworks. See the [implementation report](https://github.com/avlon-technologies/axiomjs/blob/axiomjs-implementation/IMPLEMENTATION-REPORT.md) for methodology, individual operations and memory observations.
+In the initial benchmark, AxiomJS completed a representative 1,000-row DOM workload in 1.11× the time of a hand-written DOM implementation. This is a workload-specific result on one machine, not a claim of universal performance or superiority over other frameworks. See the [implementation report](IMPLEMENTATION-REPORT.md) for methodology, individual operations and memory observations.
 
 ## Getting started
 
 Requires Node.js 22 or later, npm, and a modern browser.
 
 ```sh
-git clone --branch axiomjs-implementation https://github.com/avlon-technologies/axiomjs.git
+git clone https://github.com/avlon-technologies/axiomjs.git
 cd axiomjs
 npm install
 npm run dev:counter
@@ -137,10 +137,10 @@ Explore four progressively richer examples, all built with AxiomJS.
 
 | Application | What it demonstrates | Run |
 | --- | --- | --- |
-| [Counter](https://github.com/avlon-technologies/axiomjs/tree/axiomjs-implementation/examples/counter) | Components, independent local state and derived values | `npm run dev:counter` |
-| [Todo](https://github.com/avlon-technologies/axiomjs/tree/axiomjs-implementation/examples/todo) | Shared state, filters, keyed lists, history and persistence | `npm run dev:todo` |
-| [Product catalogue](https://github.com/avlon-technologies/axiomjs/tree/axiomjs-implementation/examples/product-catalog) | Routing, search, asynchronous data and shopping cart | `npm run dev:catalog` |
-| [Admin dashboard](https://github.com/avlon-technologies/axiomjs/tree/axiomjs-implementation/examples/admin-dashboard) | Nested routes, forms, validation, permissions-aware UI and errors | `npm run dev:admin` |
+| [Counter](examples/counter) | Components, independent local state and derived values | `npm run dev:counter` |
+| [Todo](examples/todo) | Shared state, filters, keyed lists, history and persistence | `npm run dev:todo` |
+| [Product catalogue](examples/product-catalog) | Routing, search, asynchronous data and shopping cart | `npm run dev:catalog` |
+| [Admin dashboard](examples/admin-dashboard) | Nested routes, forms, validation, permissions-aware UI and errors | `npm run dev:admin` |
 
 The catalogue and dashboard use an in-page mock API, so no backend or credentials are needed. The mock authorization scenarios illustrate behavior; production authorization must be enforced on the server.
 
@@ -166,21 +166,23 @@ npm run verify
 | `npm run bench` | Measure representative rendering and memory behavior |
 | `npm run verify` | Run the build, type, documentation, size and automated test checks |
 
+Set `BROWSERS=chromium` to run the framework tests in one browser. To run the acceptance tests of one example, name its file, and optionally an engine: `npm run test:e2e -- todo --project=chromium`. Logic tests of an example belong in its `test/*.test.ts`.
+
 The initial implementation report records 327 passing tests, 26 satisfied acceptance criteria and production example tests in Chromium, Firefox, and WebKit. These results describe that implementation run; they do not substitute for continuous integration or independent validation.
 
 ## Project status
 
 AxiomJS is an early-stage framework. It is currently seeking feedback on its API, developer experience, correctness and efficiency. Production readiness has not been established.
 
-Current limitations include no server-side rendering, limited dynamic SVG support, and additional work needed for real-device, assistive-technology and performance validation. The [implementation report](https://github.com/avlon-technologies/axiomjs/blob/axiomjs-implementation/IMPLEMENTATION-REPORT.md) records known limitations and evidence.
+Current limitations include no server-side rendering, limited dynamic SVG support, and additional work needed for real-device, assistive-technology and performance validation. The [implementation report](IMPLEMENTATION-REPORT.md) records known limitations and evidence.
 
 ## Documentation
 
 - [Vision](VISION.md) — purpose, principles, and product specifications.
-- [Developer guide](https://github.com/avlon-technologies/axiomjs/blob/axiomjs-implementation/docs/GUIDE.md) — the implemented developer API.
+- [Developer guide](docs/GUIDE.md) — the implemented developer API.
 - [Design principles](docs/DESIGN-PRINCIPLES.md) — simplicity, performance, memory and design trade-offs.
 - [Acceptance criteria](docs/ACCEPTANCE-CRITERIA.md) — observable framework outcomes.
-- [Implementation report](https://github.com/avlon-technologies/axiomjs/blob/axiomjs-implementation/IMPLEMENTATION-REPORT.md) — delivery evidence and limitations.
+- [Implementation report](IMPLEMENTATION-REPORT.md) — delivery evidence and limitations.
 
 ## Contributing
 

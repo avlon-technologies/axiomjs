@@ -11,7 +11,7 @@ Initial fixtures: "Write tests" incomplete; "Read docs" complete. Empty or white
 ## Illustrative developer experience
 
 ```ts
-import { component, store, state, computed, html, each, bind } from "axiom";
+import { component, store, state, computed, html, each, bind } from "axiomjs";
 
 type Task = { id: string; title: string; done: boolean };
 const todos = store({

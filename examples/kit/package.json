@@ -1,0 +1,13 @@
+{
+  "name": "example-kit",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./mock-api": "./src/mock-api.ts",
+    "./devtools": "./src/devtools.ts",
+    "./style.css": "./src/style.css"
+  },
+  "dependencies": {
+    "axiomjs": "*"
+  }
+}
