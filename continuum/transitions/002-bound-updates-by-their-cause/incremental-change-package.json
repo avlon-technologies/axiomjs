@@ -1,0 +1,33 @@
+{
+  "incremental-change-package": "continuum-incremental-change-package/2",
+  "package": "axiom",
+  "reason": "REASON.md",
+  "base": {
+    "package": "axiom",
+    "version": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
+    "changeState": "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d",
+    "attestation": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27",
+    "sequence": 1
+  },
+  "delta": {
+    "semantic": "changed",
+    "bindings": "unchanged",
+    "acceptance": "unchanged"
+  },
+  "semantic": {
+    "change": "changes/scheduler-redesign.adl-change",
+    "result": {
+      "changeState": "sha256:cac990f6ca56506b7e078b8509e24ec22acb78a1f2fdc7e6977190290fa435f8",
+      "attestation": "sha256:e38f940e9d6413f8e957424ccf07492968eb577365ddf37d11fc328193e3839e",
+      "changeDigest": "sha256:d69ad2f92d8ada5986f744198ebfb573203c8322646d331d5ba1818343de023a"
+    }
+  },
+  "expected": {
+    "sequence": 2
+  },
+  "transitionId": "sha256:ea39b1a256f12d6a75779161b23a030da03bf834f54cef49835de81f29a88b12",
+  "files": {
+    "REASON.md": "sha256:266ba7cd7e640fa383696dcb70868d23db38bfe60d872929e12e9bf3d2ea7530",
+    "changes/scheduler-redesign.adl-change": "sha256:17d3d62472417ce438c653abe01153c421685a522d2ef7f511214b4f8bfed88b"
+  }
+}

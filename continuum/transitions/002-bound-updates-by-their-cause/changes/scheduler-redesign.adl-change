@@ -1,4 +1,4 @@
-// PROPOSAL, not adopted. The rules that describe the update loop, as the branch scheduler-redesign implements it.
+// The rules that describe the update loop, as the scheduler redesign implements it, with its known exceptions.
 // The requirements ConsistentUpdates (AC06) and IndependentApplications (UC05) are deliberately unchanged.
 change BoundUpdatesByTheirCause core adl/1.9 {
   base package axiom version "11c7dcbb42298e8cc7eda03713797ee9bd39e90c" state "sha256:94af639e107bce233bda2464561965e3151e2f79778da05091f7c231043acb7d"
