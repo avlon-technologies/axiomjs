@@ -323,7 +323,7 @@ describe("errors", () => {
       }));
       own.n++;
       await settled();
-      expect(looping.errors.join()).toMatch(/Application stopped after/);
+      expect(looping.errors.join()).toMatch(/Application stopped in round/);
       expect(neighbour.text()).toBe(String(own.n));
       own.n = 6000;
       await settled();
@@ -351,7 +351,7 @@ describe("errors", () => {
       } });
       await expectOthersToFollow(() => own.n++);
       expect(calls).toBeLessThanOrEqual(1010);
-      expect(received.filter((message) => message.includes("Application stopped after"))).toHaveLength(1);
+      expect(received.filter((message) => message.includes("Application stopped in round"))).toHaveLength(1);
       expect(reported).toEqual([]);
       // The limit belongs to one update: a later error reaches the handler again.
       calls = 4999;

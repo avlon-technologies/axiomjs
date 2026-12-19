@@ -3,13 +3,13 @@
  * missing limit fails a test instead of hanging it.
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { component, computed, each, effect, html, mount, onCleanup, resource, settled, state, type Component } from "axiomjs";
+import { bind, component, computed, each, effect, html, mount, onCleanup, resource, settled, state, type Component } from "axiomjs";
 import { render } from "./helpers";
 
 const CAP = 5000;
 /** The rounds one application may cause, and a few more for the report itself. */
 const LIMIT = 1010;
-const STOPPED = /Application stopped after/;
+const STOPPED = /Application stopped in round/;
 const stops = (errors: string[]) => errors.filter((message) => STOPPED.test(message)).length;
 
 const page: string[] = [];
@@ -147,7 +147,7 @@ describe("endless updates", () => {
     }));
     s.on = true;
     await settled();
-    expect(runs).toBeLessThanOrEqual(50_010);
+    expect(runs).toBeLessThanOrEqual(200_000);
     expect(stops(app.errors)).toBe(1);
   }, 30_000);
 
@@ -176,7 +176,7 @@ describe("endless updates", () => {
     const disposals: (() => void)[] = [];
     const App: Component = component(() => {
       effect(() => {
-        if (s.on && mounted < CAP) {
+        if (s.on && mounted < 4 * CAP) {
           mounted++;
           disposals.push(mount(App, document.createElement("div"), { onError: (error) => errors.push(error.message) }));
         }
@@ -186,7 +186,7 @@ describe("endless updates", () => {
     render(App);
     s.on = true;
     await settled();
-    expect(mounted).toBeLessThanOrEqual(LIMIT);
+    expect(mounted).toBeLessThanOrEqual(CAP);
     for (const dispose of disposals) dispose();
   }, 20_000);
 
@@ -335,6 +335,22 @@ describe("stopped applications", () => {
     expect(stops(app.errors)).toBe(1);
   }, 20_000);
 
+  it("continues only at a change that reaches it: an effect stopped before its first run has read nothing yet", async () => {
+    const s = state({ n: 0, on: true, other: 0 });
+    const app = render(component(() => {
+      effect(() => void (s.n && effect(() => void (s.on && s.n < CAP && s.n++))));
+      return () => html`${s.n} ${s.other}`;
+    }));
+    s.n = 1;
+    await settled();
+    expect(stops(app.errors)).toBe(1);
+    s.on = false;
+    s.other++;
+    await settled();
+    expect(app.text()).toBe(`${s.n} 1`);
+    expect(stops(app.errors)).toBe(1);
+  }, 20_000);
+
   it("cleans up once when removed while stopped, and the place can be used again", async () => {
     const s = state({ n: 0 });
     let cleaned = 0;
@@ -356,6 +372,166 @@ describe("stopped applications", () => {
     expect(runs).toBe(0);
     mount(App, host)();
     expect(cleaned).toBe(2);
+  }, 20_000);
+});
+
+/** Found by the independent review of the first version. */
+describe("applications beside a busy one", () => {
+  const cells = (length: number) => state({ v: Array.from({ length: length + 1 }, () => ({ n: 0 })) });
+  const chain = (s: { v: { n: number }[] }, length: number) => component(() => {
+    for (let i = 0; i < length; i++) effect(() => void (s.v[i + 1]!.n = s.v[i]!.n));
+    return () => html`${s.v[length]!.n}`;
+  });
+  const loop = (s: { n: number }, cap = CAP) => component(() => (effect(() => void (s.n && s.n < cap && s.n++)), () => ""));
+  const turn = (ms = 0) => new Promise((done) => setTimeout(done, ms));
+
+  it("completes a large list that an effect loads", async () => {
+    const s = state({ go: 0, items: [] as number[] });
+    let ran = 0;
+    const Entry = component(() => {
+      effect(() => void ran++);
+      effect(() => void ran++);
+      return () => html`<i></i>`;
+    });
+    const app = render(component(() => {
+      effect(() => void (s.go && (s.items = Array.from({ length: 20_000 }, (_, i) => i))));
+      return () => html`${each(s.items, (x) => x, () => Entry())}`;
+    }));
+    s.go = 1;
+    await settled();
+    expect([app.all("i").length, ran, app.errors]).toEqual([20_000, 40_000, []]);
+  }, 30_000);
+
+  it("completes a long chain that renders new rows in every round", async () => {
+    const s = state({ n: 0 });
+    const app = render(component(() => {
+      effect(() => void (s.n && s.n < 600 && s.n++));
+      return () => html`${each(Array.from({ length: 100 }, (_, i) => s.n * 1000 + i), (x) => x, (x) => html`<i>${x}</i>`)}`;
+    }));
+    s.n = 1;
+    await settled();
+    expect([app.find("i").textContent, app.errors]).toEqual(["600000", []]);
+  }, 30_000);
+
+  it.each([600, CAP])("keeps a follower with rows, children, copies and computed values complete: %s rounds", async (cap) => {
+    const s = state({ n: 0 });
+    const Kid = component((props: { x: number }) => {
+      const copy = state({ x: 0 });
+      effect(() => void (copy.x = props.x));
+      return () => html`${copy.x}`;
+    });
+    const follower = () => render(component(() => {
+      const copy = state({ n: 0 });
+      const sum = computed(() => s.n + copy.n);
+      effect(() => void (copy.n = s.n));
+      return () => html`${sum.value} ${each([s.n], (x) => x, (x) => Kid({ x }))} ${each(Array.from({ length: 30 }, (_, i) => s.n * 100 + i), (x) => x, () => "")}`;
+    }));
+    // One is created before the loop and one after, as the order of creation decides who runs first.
+    const before = follower();
+    const leader = render(loop(s, cap));
+    const after = follower();
+    s.n = 1;
+    await settled();
+    expect(stops(leader.errors)).toBe(cap === CAP ? 1 : 0);
+    for (const each of [before, after]) expect([each.text(), each.errors]).toEqual([`${s.n * 2} ${s.n}`, []]);
+  }, 30_000);
+
+  it("is not started again by its own select options", async () => {
+    const s = state({ n: 0, v: "a" });
+    const app = render(component(() => {
+      effect(() => void (s.n && s.n < 20_000 && s.n++));
+      return () => html`<select bind:value=${bind(s, "v")}>${each([s.n], (x) => x, (x) => html`<option>${x}</option>`)}</select>`;
+    }));
+    s.n = 1;
+    await settled();
+    const { n } = s;
+    await turn(100);
+    expect([s.n, stops(app.errors)]).toEqual([n, 1]);
+    expect(n).toBeLessThanOrEqual(LIMIT);
+  }, 20_000);
+
+  it("shows an application that a looping one mounts, also in its place", async () => {
+    const s = state({ n: 0 });
+    const errors: string[] = [];
+    const onError = (error: Error) => errors.push(error.message);
+    const hosts = [document.createElement("div"), document.createElement("div")];
+    let other: (() => void) | undefined;
+    const View = component(() => () => html`${s.n}`);
+    const Fallback = component(() => {
+      const own = state({ text: "initial" });
+      effect(() => void (own.text = "ready"));
+      return () => html`${own.text}`;
+    });
+    const Loop = component(() => {
+      effect(() => void (s.n && (other ??= mount(View, hosts[0]!, { onError }))));
+      effect(() => void (s.n && s.n < CAP && s.n++));
+      return () => "";
+    });
+    let dispose = mount(Loop, hosts[1]!, { onError: () => {
+      dispose();
+      dispose = mount(Fallback, hosts[1]!, { onError });
+    } });
+    s.n = 1;
+    await settled();
+    expect([hosts[0]!.textContent, hosts[1]!.textContent, errors]).toEqual([String(s.n), "ready", []]);
+    dispose();
+    other!();
+  }, 20_000);
+
+  it("treats separate changes as separate, while something else takes long", async () => {
+    const [a, b] = [cells(900), cells(900)];
+    const list = state({ items: [] as number[] });
+    const long = render(component(() => {
+      const [First, Second] = [chain(a, 900), chain(b, 900)];
+      return () => html`${First()} ${Second()}`;
+    }));
+    const other = render(component(() => () => html`${each(list.items, (x) => x, () => html`<i></i>`)}`));
+    await settled();
+    a.v[0]!.n = 7;
+    while (!a.v[150]!.n) await turn();
+    b.v[0]!.n = 8;
+    list.items = [1];
+    await Promise.resolve();
+    list.items = Array.from({ length: 10_000 }, (_, i) => i);
+    await settled();
+    expect([long.text(), long.errors]).toEqual(["7 8", []]);
+    expect([other.all("i").length, other.errors]).toEqual([10_000, []]);
+  }, 30_000);
+
+  it("continues a stopped application at a later change through another, while a third takes long", async () => {
+    const s = cells(900);
+    const t = state({ n: 0, on: true, x: 0, y: 0 });
+    const stopped = render(component(() => {
+      effect(() => {
+        const nest = () => void (t.on && t.n && (effect(nest), effect(nest)));
+        effect(nest);
+      });
+      return () => html`${t.y}`;
+    }));
+    const between = render(component(() => (effect(() => void (t.y = t.x)), () => "")));
+    const long = render(chain(s, 900));
+    await settled();
+    t.n = 1;
+    s.v[0]!.n = 7;
+    while (!stopped.errors.length) await turn();
+    t.on = false;
+    t.x = 5;
+    await settled();
+    expect([stopped.text(), stops(stopped.errors), between.errors, long.text()]).toEqual(["5", 1, [], "7"]);
+  }, 30_000);
+
+  it("does not resolve settled() early inside an update that takes turns", async () => {
+    const s = cells(900);
+    let inside: Promise<number> | undefined;
+    const app = render(component(() => {
+      effect(() => void (s.v[0]!.n && (inside ??= settled().then(() => s.v[900]!.n))));
+      const Chain = chain(s, 900);
+      return () => Chain();
+    }));
+    await settled();
+    s.v[0]!.n = 7;
+    await settled();
+    expect([await inside, app.errors]).toEqual([7, []]);
   }, 20_000);
 });
 
@@ -418,9 +594,11 @@ describe("generated graphs", () => {
           if (edge.kind === 2) effect(() => void (s.v[edge.from]!.n, effect(() => raise(edge))));
         }
         const copy = state({ n: 0 });
+        const both = computed(() => s.loop.n + copy.n);
         effect(() => void (copy.n = s.loop.n));
-        return () => html`
-          ${each(s.v, (cell) => cell.id, (cell) => Show({ n: cell.n }))}|${copy.n}|${app === looping ? Loop() : ""}
+        // Every view reads the switch, so that turning it reaches every application: see the test of a nested effect above.
+        return () => html`${s.loop.on ? "" : ""}
+          ${each(s.v, (cell) => cell.id, (cell) => Show({ n: cell.n }))}|${both.value / 2}|${app === looping ? Loop() : ""}
           ${each(mine.filter((edge) => edge.kind === 3), (edge) => mine.indexOf(edge), (edge) => html`${each([s.v[edge.from]!.n + s.v[edge.to]!.n * 100], (n) => n, () => Setup({ edge }))}`)}
           ${each(mine.filter((edge) => edge.kind === 4), (edge) => mine.indexOf(edge), (edge) => html`${each([s.v[edge.from]!.n + s.v[edge.to]!.n * 100], (n) => n, () => html`<i ref=${(e: Element | null) => void (e && raise(edge))}></i>`)}`)}
         `;

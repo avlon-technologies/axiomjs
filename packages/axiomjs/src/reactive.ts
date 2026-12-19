@@ -97,12 +97,6 @@ function mark(source: Source, status: number): void {
   }
 }
 
-function refresh(target: Target): void {
-  for (let link = target.deps; link; link = link.nextDep) {
-    if (link.source instanceof Computed) link.source.refresh();
-  }
-}
-
 function isStale(target: Target): boolean {
   for (let link = target.deps; link && target.status === CHECK; link = link.nextDep) {
     if (link.source instanceof Computed) link.source.refresh();
@@ -156,6 +150,7 @@ class Computed<T> extends Target implements Source, ReadonlyValue<T> {
   #failed = false;
   #busy = false;
   #epoch = -1;
+  #heard = 0;
   readonly #fn: () => T;
 
   constructor(fn: () => T) {
@@ -186,6 +181,14 @@ class Computed<T> extends Target implements Source, ReadonlyValue<T> {
 
   stale(): void {
     mark(this, CHECK);
+  }
+
+  /** Waiting readers hear of every cause, but of each only once. */
+  override wake(): void {
+    const { id } = now();
+    if (this.#heard === id) return;
+    this.#heard = id;
+    for (let link = this.subs; link; link = link.nextSub) link.target.wake();
   }
 
   #compute(): void {
@@ -223,85 +226,58 @@ export interface Owner {
   readonly onError?: ((error: Error) => void) | undefined;
 }
 
-/** The work that an application has caused during one update. */
-class Bill {
-  readonly update = update;
-  round = 0;
-  rounds = 0;
-  work = 0;
-  reported = false;
-  get exceeded(): boolean {
-    return this.rounds > MAX_ROUNDS || this.work > MAX_WORK;
+/**
+ * The chain of changes that led to some work: how often it went through each
+ * application, latest first. It starts with a change from outside, whose number
+ * is `root`. An endless update must go through some application without end,
+ * while one that merely follows a loop appears only a few times in each chain.
+ */
+class Trace {
+  readonly id = ++ids;
+  constructor(
+    readonly root: number,
+    readonly app?: App,
+    readonly count = 0,
+    readonly depth = 0,
+    readonly up?: Trace,
+  ) {}
+
+  countOf(app: App): number {
+    for (let at: Trace | undefined = this; at; at = at.up) if (at.app === app) return at.count;
+    return 0;
+  }
+
+  without(app: App): Trace {
+    return this.app === app ? this.up! : new Trace(this.root, this.app, this.count, this.depth, this.up!.without(app));
   }
 }
 
-/**
- * The unit of isolation: one mounted application, or one effect outside of any.
- *
- * Work continues only by being queued and grows only by being created, and
- * whatever is queued or created while an application's code runs is charged to
- * that application, whoever it is for.
- * So every endless update exhausts the bill of an application that causes it,
- * and one that merely follows is not charged. Exceeding the bill holds the
- * application's work, without losing it, until a later change reaches it.
- */
+/** The unit of isolation: one mounted application, or one effect outside of any. */
 export class App implements Owner {
   readonly owner = undefined;
   readonly app = this;
-  /** Shared with the application that created this one during an update. */
-  #bill: Bill | undefined = running?.app.bill;
-  /** Work set aside while the application is stopped or lets the browser have a turn. */
+  /** What was caused in one round. Applications mounted during an update share it, so they cannot multiply either. */
+  readonly tally: { round: number; work: number; over: number } = running ? running.app.tally : { round: 0, work: 0, over: 0 };
+  /** The work that waits while the application is stopped. */
   held: Reaction[] | undefined = undefined;
-  /** The update in which the application was stopped. */
-  stopped = 0;
-  #round = 0;
-  /** Rounds since the browser last had a turn, counted roughly. */
-  turns = 0;
+  #stopped = 0;
 
   constructor(readonly onError?: ((error: Error) => void) | undefined) {}
 
-  get bill(): Bill {
-    return this.#bill?.update === update ? this.#bill : (this.#bill = new Bill());
-  }
-
-  charge(): void {
-    const { bill } = this;
-    if (bill.round !== round) {
-      bill.round = round;
-      bill.rounds++;
-    }
-    // What follows directly from a change is as large as the data, such as a long list. Only work that causes work can grow without end.
-    if (bill.rounds > 1) bill.work++;
-  }
-
-  /** Whether the application may run now. If not, its work is held. */
-  admit(): boolean {
-    if (this.held) return false;
-    if (this.bill.exceeded) {
-      this.stopped = update;
-      stopped.push(this);
-    } else {
-      if (this.#round === round) return true;
-      this.#round = round;
-      if (++this.turns === TURNS) rest(this);
-      if (this.turns < 2 * TURNS) return true;
-    }
+  stop(root: number): void {
     this.held = [];
-    return false;
+    this.#stopped = root;
   }
 
-  /** Continues stopped work, unless the change belongs to the update that was stopped. */
+  /** Continues stopped work, unless this change still follows from what was stopped. */
   wake(): void {
-    if (!this.stopped || (running && this.stopped === update)) return;
-    this.#bill = undefined;
-    this.stopped = 0;
-    this.release();
-  }
-
-  release(): void {
     const { held } = this;
+    if (!held || now().root <= this.#stopped) return;
     this.held = undefined;
-    if (held) for (const reaction of held) reaction.enqueue();
+    for (const reaction of held) {
+      reaction.cause = now();
+      reaction.enqueue();
+    }
   }
 }
 
@@ -310,13 +286,15 @@ export abstract class Reaction extends Target implements Owner {
   readonly id = ++ids;
   readonly owner: Owner | undefined;
   readonly app: App;
+  /** Why it waits to run. */
+  cause: Trace | undefined = undefined;
   cleanups: (() => void)[] | undefined = undefined;
 
   constructor(by: Owner | undefined) {
     super();
     this.owner = by;
     this.app = by ? by.app : new App();
-    running?.app.charge();
+    charge();
   }
 
   abstract execute(): void;
@@ -326,13 +304,16 @@ export abstract class Reaction extends Target implements Owner {
   }
 
   stale(): void {
-    running?.app.charge();
+    charge();
     this.app.wake();
+    this.cause = now();
     this.enqueue();
   }
 
+  /** With several reasons to run, the one that went through this application least counts. */
   override wake(): void {
     this.app.wake();
+    if (this.cause && now().countOf(this.app) < this.cause.countOf(this.app)) this.cause = now();
   }
 
   update(): void {
@@ -390,11 +371,16 @@ export class Effect extends Reaction {
   }
 }
 
-/** How much an application may cause in one update: rounds that each follow from the last, and reactions queued or created after the first of them. */
+/** How often one chain of changes may go through one application, and through all of them. */
 const MAX_ROUNDS = 1000;
-const MAX_WORK = 50_000;
-/** Rounds after which an application arranges for the browser to have a turn; after twice as many it waits for it. */
-const TURNS = 100;
+const MAX_DEPTH = 5000;
+/**
+ * What an application may cause in one round. Large data arrives early in a
+ * chain, so the allowance shrinks with its length: only growth exceeds it.
+ */
+const allowance = (rounds: number): number => Math.max(20_000, 400_000 / rounds);
+/** Rounds after which the browser is given a turn. */
+const TURNS = 200;
 /** Taken now, so that tests with simulated timers do not hold up updates. */
 const later = globalThis.setTimeout;
 
@@ -402,18 +388,37 @@ let queue: Reaction[] = [];
 let effects: Reaction[] = [];
 let pending: Promise<void> | undefined;
 let flushing = false;
+let round = 0;
+
 /** The reaction whose code runs during a flush. Undefined means that a change comes from outside. */
 let running: Reaction | undefined;
-let round = 0;
-/** An update lasts until no work is left except that of stopped applications. */
-let update = 1;
-let stopped: App[] = [];
-let resting: App[] = [];
-let turn: Promise<void> | undefined;
+/** Why it runs, and how often that chain has now gone through its application. */
+let cause: Trace;
+let rounds = 0;
+/** The cause of whatever changes now, created when something does. */
+let trace: Trace | undefined;
+let roots = 0;
+
+function now(): Trace {
+  return (trace ??= running
+    ? new Trace(cause.root, running.app, rounds, cause.depth + 1, rounds > 1 ? cause.without(running.app) : cause)
+    : new Trace(++roots));
+}
+
+/** Counts work that is queued or created. What follows directly from an outside change is finite, so it is free. */
+function charge(): void {
+  if (!running || !cause.depth) return;
+  const { tally } = running.app;
+  if (tally.round !== round) {
+    tally.round = round;
+    tally.work = 0;
+  }
+  if (++tally.work > allowance(rounds)) tally.over = cause.root;
+}
 
 function enqueue(reaction: Reaction, into: Reaction[]): void {
   into.push(reaction);
-  if (!flushing) pending ??= Promise.resolve().then(flush);
+  if (!flushing) pending ??= Promise.resolve().then(() => flush(true));
 }
 
 /** Schedules another run even though nothing the reaction read has changed. */
@@ -425,30 +430,67 @@ export function rerun(reaction: Reaction): void {
   else reaction.wake();
 }
 
-/** Gives the browser a turn, after which the application continues. */
-function rest(app: App): void {
-  resting.push(app);
+/** The same, but for a reason inside the framework, which does not continue a stopped application. */
+export function refresh(reaction: Reaction): void {
+  if (reaction.disposed || reaction.status !== CLEAN) return;
+  reaction.status = DIRTY;
+  reaction.cause = now();
+  reaction.enqueue();
+}
+
+/** Rounds since the browser last had a turn, counted roughly, and the turn that has been asked for. */
+let turns = 0;
+let turn: Promise<void> | undefined;
+
+function askForTurn(): void {
   turn ??= new Promise((done) => {
     later(() => {
-      const apps = resting;
-      resting = [];
+      turns = 0;
       turn = undefined;
-      for (const app of apps) {
-        app.turns = 0;
-        if (!app.stopped) app.release();
-      }
       done();
     });
   });
 }
 
-/** Whether an application continues after the browser's turn. */
-const waiting = (): boolean => resting.some((app) => app.held && !app.stopped);
+function run(reaction: Reaction): void {
+  const { app } = reaction;
+  if (reaction.disposed) return;
+  if (app.held) {
+    app.held.push(reaction);
+    return;
+  }
+  running = reaction;
+  cause = reaction.cause!;
+  rounds = cause.countOf(app) + 1;
+  trace = undefined;
+  // Every application shares this loop, so nothing may escape from one of them.
+  try {
+    if (rounds > MAX_ROUNDS || cause.depth >= MAX_DEPTH || cause.root <= app.tally.over) {
+      app.stop(cause.root);
+      app.held!.push(reaction);
+      report(new Error("changes keep causing more changes. The rest waits for the next change from outside"), reaction, `Application stopped in round ${cause.depth + 1} of an update`);
+    } else {
+      reaction.update();
+      if (reaction.status === CLEAN) reaction.cause = undefined;
+    }
+  } catch (error) {
+    report(error, reaction, "Update failed");
+  }
+  running = trace = undefined;
+}
 
-export function flush(): void {
+/** With `yields`, work that goes on for long continues after a turn of the browser. */
+export function flush(yields = false): void {
   if (flushing) return;
   flushing = true;
+  trace = undefined;
+  let rest: Promise<void> | undefined;
   while (queue.length || effects.length) {
+    if (turns >= TURNS && yields) {
+      rest = turn!.then(() => flush(true));
+      break;
+    }
+    if (++turns >= TURNS / 2) askForTurn();
     round++;
     let batch = queue;
     if (batch.length) queue = [];
@@ -458,41 +500,15 @@ export function flush(): void {
     }
     // Parents are created before children, so they update (or remove) them first.
     batch.sort((a, b) => a.id - b.id);
-    for (const reaction of batch) {
-      const { app } = reaction;
-      if (reaction.disposed) continue;
-      if (!app.admit()) {
-        app.held!.push(reaction);
-        continue;
-      }
-      running = reaction;
-      // Every application shares this loop, so nothing may escape from one of them.
-      try {
-        reaction.update();
-      } catch (error) {
-        report(error, reaction, "Update failed");
-      }
-      const { bill } = app;
-      if (bill.exceeded && !bill.reported) {
-        bill.reported = true;
-        report(new Error("its changes keep causing more updates. The rest waits for the next change"), reaction, `Application stopped after ${bill.rounds} rounds and ${bill.work} pieces of work`);
-      }
-      running = undefined;
-    }
-  }
-  // Waiting work hears of a change behind a computed value only if that value is up to date.
-  for (const { held } of stopped) if (held) for (const reaction of held) refresh(reaction);
-  if (!waiting()) {
-    stopped = [];
-    update++;
+    batch.forEach(run);
   }
   flushing = false;
-  pending = undefined;
+  pending = rest;
 }
 
 /** Resolves once every change made so far has reached the DOM and effects have run. */
 export async function settled(): Promise<void> {
-  while (pending || waiting()) await (pending ?? turn);
+  while (pending) await pending;
 }
 
 /** Runs `fn` with `reaction` collecting the cleanup of whatever it creates. */
@@ -530,7 +546,8 @@ export function effect(fn: () => void | (() => void)): () => void {
   const stop = () => reaction.dispose();
   whenDisposed(stop);
   if (owner) {
-    reaction.wake();
+    reaction.app.wake();
+    reaction.cause = now();
     reaction.enqueue();
   }
   else reaction.execute();

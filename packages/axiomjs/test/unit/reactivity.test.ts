@@ -226,7 +226,7 @@ describe("effect", () => {
     effect(() => void (seen = s.other));
     s.other = 7;
     await settled();
-    expect(errors[0]).toMatch(/Application stopped after 1001 rounds/);
+    expect(errors[0]).toMatch(/Application stopped in round \d+/);
     expect(seen).toBe(7);
   });
 

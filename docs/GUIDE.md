@@ -77,13 +77,13 @@ await settled(); // now the DOM is updated and effects have run
 stop();
 ```
 
-**When things update.** Computed values are always current when you read them. The DOM and effects update together in a microtask after the current code finishes, so several changes in a row cause one update and nobody sees a half-finished state. Await `settled()` in tests, or before measuring or focusing new DOM.
+**When things update.** Computed values are always current when you read them. The DOM and effects update together in a microtask after the current code finishes, so several changes in a row cause one update and nobody sees a half-finished state. Only when updates follow each other 200 times without a pause for the browser does the next one wait for that pause. Await `settled()` in tests, or before measuring or focusing new DOM.
 
 **What can be reactive.** Plain objects and arrays, at any depth, including added and deleted properties. `state` copies its initial value. Other objects, such as `Date`, `File` or class instances, are kept as they are: replacing them updates the view, changing them internally does not. `Map`, `Set` and getters are rejected with an error. An assignment that does not change the value does nothing.
 
 **Computed values** are cached, read-only and free of side effects. They follow reactive values only, so the clock does not update them. If "today" matters, keep it in `state` and set it from a timer in an effect. Changing state in one is an error, as it is while rendering.
 
-**Effects** are for work outside the view. In a component, the first run comes after the DOM is in the page; elsewhere it runs at once. The returned function, and any passed to `onCleanup`, run before the next run and on removal. An effect that keeps triggering itself is stopped after 100 runs and reported. To use a stream library, subscribe in an effect and return the unsubscribe function.
+**Effects** are for work outside the view. In a component, the first run comes after the DOM is in the page; elsewhere it runs at once. The returned function, and any passed to `onCleanup`, run before the next run and on removal. An effect that keeps triggering itself is stopped and reported: see [endless updates](#endless-updates). To use a stream library, subscribe in an effect and return the unsubscribe function.
 
 ## Templates
 
@@ -378,9 +378,16 @@ Only the latest load counts: starting another, or removing the component, aborts
 
 ## Diagnostics
 
-Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. An error thrown by `onError` itself goes there too. One failing component, effect or handler does not stop the others; a view that fails to render keeps the previous DOM and is tried again on the next change. If something outside the framework removed elements of a list, the list may miss items until they are replaced. After 100 rounds of one update in which an `onError` ran, further errors of that update, from any application in the page, go to the global `error` event. Guards, observers and `persist` report globally.
+Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. An error thrown by `onError` itself goes there too. One failing component, effect or handler does not stop the others; a view that fails to render keeps the previous DOM and is tried again on the next change. If something outside the framework removed elements of a list, the list may miss items until they are replaced. Guards, observers and `persist` report globally.
 
-**Known limit: endless updates.** Only loops of effects and of `onError` are stopped. The page can hang if the setup or cleanup of a child, a `ref`, or a listener for the page's `error` event keeps changing state that its parent or the failing view reads, if every effect or list entry creates several more, or if an effect changes its own state through a promise that resolves at once. An effect that waits while loops are stopped may not run again if it reads a computed value, even in another application. See [Scheduler redesign](SCHEDULER-REDESIGN.md).
+### Endless updates
+
+Changes can cause further changes without end: an effect that writes what it reads, a child whose setup changes its parent, an `onError` that causes the next error. Each application, meaning one `mount` or one effect outside a component, is stopped when one chain of changes has gone through it 1,000 times, or when that chain keeps producing more work in every round. The error is reported once to its `onError`. During a long update the browser gets a turn about every 200 rounds.
+
+- Nothing is lost. The work that was left waits, and continues at the next change from outside that reaches the application, meaning a change of something it has read. Until then its page may be out of date. If the cause is still there, it is stopped and reported again.
+- Other applications continue, also when they read what the stopped one changes.
+- Loops across separate updates, such as an effect that changes its own state after a promise or through a `resource`, are not stopped, as each step looks like an ordinary change. The browser keeps getting its turn, so the page still responds.
+- The framework cannot interrupt your own code. A `while (true)`, very slow functions called again and again, or promises that keep calling `mount` or each other can still block the page.
 
 To find out what happened, and why:
 
