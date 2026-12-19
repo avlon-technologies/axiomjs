@@ -454,17 +454,18 @@ function askForTurn(): void {
 
 function run(reaction: Reaction): void {
   const { app } = reaction;
-  if (reaction.disposed) return;
+  // It may be up to date already, because its parent has updated it since it was queued.
+  if (reaction.disposed || reaction.status === CLEAN) return;
   if (app.held) {
     app.held.push(reaction);
     return;
   }
   running = reaction;
   cause = reaction.cause!;
-  rounds = cause.countOf(app) + 1;
   trace = undefined;
   // Every application shares this loop, so nothing may escape from one of them.
   try {
+    rounds = cause.countOf(app) + 1;
     if (rounds > MAX_ROUNDS || cause.depth >= MAX_DEPTH || cause.root <= app.tally.over) {
       app.stop(cause.root);
       app.held!.push(reaction);

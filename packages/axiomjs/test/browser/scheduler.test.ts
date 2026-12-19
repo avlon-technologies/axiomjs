@@ -230,6 +230,19 @@ describe("loops across separate updates", () => {
 });
 
 describe("ordinary work", () => {
+  it("updates an entry that its list has updated already, and that changes again in the same round", async () => {
+    const s = state({ items: [{ id: 1 }], x: 0 });
+    const Writer = component(() => (s.x++, () => ""));
+    const app = render(component(() => () => html`${each(s.items, (item) => item.id, (item) => html`${s.x}${item.id > 1 ? Writer() : ""};`)}`));
+    s.x = 5;
+    s.items = [{ id: 1 }, { id: 2 }];
+    await settled();
+    expect([app.text(), app.errors]).toEqual(["6;6;", []]);
+    s.x = 9;
+    await settled();
+    expect(app.text()).toBe("9;9;");
+  });
+
   it("completes a chain of 900 effects", async () => {
     const s = state({ v: Array.from({ length: 901 }, () => ({ n: 0 })) });
     const app = render(component(() => {
