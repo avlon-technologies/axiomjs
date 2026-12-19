@@ -180,3 +180,40 @@ An AI coding agent should be able to understand an existing AxiomJS application,
 This document establishes product intent and design direction. It is not a final architecture specification or a commitment to illustrative API signatures. Detailed architectural decisions, constraints, and implementation conformance should be maintained separately through the repository's Continuum workflow.
 
 The vision should guide architectural decisions, not be silently changed to justify implementation choices.
+
+## Product specification
+
+Read these documents together for the desired outcomes, developer experience, behavior and acceptance scenarios. Examples are illustrative until implemented and validated; they do not prescribe internal architecture.
+
+| Specification | Focus |
+| --- | --- |
+| [Product requirements](docs/PRODUCT-REQUIREMENTS.md) | Scope, capabilities and delivery boundaries |
+| [Design principles](docs/DESIGN-PRINCIPLES.md) | Quality attributes, constraints and trade-offs |
+| [Developer experience](docs/DEVELOPER-EXPERIENCE.md) | Project setup, tooling and conventions |
+| [Components](docs/COMPONENTS.md) | Composition, inputs, events and lifetime |
+| [Reactivity](docs/REACTIVITY.md) | Local state, derived values, dependency tracking and effects |
+| [State management](docs/STATE-MANAGEMENT.md) | Redux-inspired stores, actions, snapshots and side effects |
+| [Data binding](docs/DATA-BINDING.md) | DOM, forms, events, keyed lists and conditional rendering |
+| [Routing](docs/ROUTING.md) | Navigation, nested routes and route guards |
+| [Forms](docs/FORMS.md) | Validation and submission lifecycle |
+| [HTTP and async](docs/HTTP-AND-ASYNC.md) | Requests, resources, errors and cancellation |
+| [Developer tools](docs/DEVELOPER-TOOLS.md) | Diagnostics, action history and debugging |
+| [Use cases](docs/USE-CASES.md) | Representative application scenarios |
+| [Acceptance criteria](docs/ACCEPTANCE-CRITERIA.md) | Observable, testable release gates |
+
+### Reference applications
+
+- [Counter](docs/examples/COUNTER.md) — reactive local state and composition.
+- [Todo](docs/examples/TODO.md) — shared state, actions, forms of binding and lists.
+- [Product catalogue](docs/examples/PRODUCT-CATALOG.md) — routing, HTTP, asynchronous behavior and cart state.
+- [Admin dashboard](docs/examples/ADMIN-DASHBOARD.md) — nested routes, forms, permissions-aware UI and data changes.
+
+### Development and recovery workflow
+
+1. Use the product specifications and examples as the starting context for implementation.
+2. Let the implementing agent decide how to build the framework within the documented outcomes and constraints. Resolve meaningful ambiguities explicitly.
+3. Implement runnable reference applications and execute the acceptance scenarios. Record actual test evidence and any remaining gaps.
+4. Recover the Continuum model from the implementation, including technology bindings and conformance assessment.
+5. Review the recovered architecture and evidence against this vision and the specification set before acceptance.
+
+The specification documents are product intent, not the recovered architecture model. Do not alter requirements just to fit implementation shortcuts.
