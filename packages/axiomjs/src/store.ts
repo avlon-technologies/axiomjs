@@ -1,4 +1,4 @@
-import { assertWritable, evaluate, fields, isObject, isPlain, raw, report, whenDisposed } from "./reactive.js";
+import { assertWritable, evaluate, fields, isObject, isPlain, messageOf, raw, report, whenDisposed } from "./reactive.js";
 
 export type DeepReadonly<T> = T extends (...args: never[]) => unknown ? T : T extends object ? { readonly [K in keyof T]: DeepReadonly<T[K]> } : T;
 
@@ -156,7 +156,7 @@ export function store<S extends object, A extends Transitions<S>>(definition: St
       current = next;
     } catch (cause) {
       failed = true;
-      error = new Error(`Action "${action}" of store "${name}" failed: ${cause instanceof Error ? cause.message : String(cause)}`, { cause });
+      error = new Error(`Action "${action}" of store "${name}" failed: ${messageOf(cause)}`, { cause });
     }
     drafts.done = true;
     if (current !== before) {

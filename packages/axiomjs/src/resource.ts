@@ -1,4 +1,4 @@
-import { Effect, assertSetup, currentOwner, evaluate, fields, whenDisposed } from "./reactive.js";
+import { Effect, assertSetup, currentOwner, evaluate, fields, messageOf, whenDisposed } from "./reactive.js";
 
 export interface ResourceOptions {
   /** Milliseconds to wait for inputs to stop changing before reloading. Off by default. */
@@ -18,7 +18,7 @@ export interface Resource<T> {
   readonly cancel: () => void;
 }
 
-export const toError = (cause: unknown): Error => (cause instanceof Error ? cause : new Error(String(cause), { cause }));
+export const toError = (cause: unknown): Error => (cause instanceof Error ? cause : new Error(messageOf(cause), { cause }));
 
 /**
  * Connects asynchronous work to the view. It loads now, and again whenever a

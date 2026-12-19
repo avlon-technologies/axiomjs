@@ -306,18 +306,26 @@ export function rerun(reaction: Reaction): void {
 }
 
 const MAX_ROUNDS = 100;
+/** Whether an `onError` ran in this round, and the number of such rounds in this flush. */
+let handled = false;
+let handledRounds = 0;
 
 export function flush(): void {
   if (flushing) return;
   flushing = true;
+  handled = false;
   let rounds = 0;
   while (queue.length || effects.length) {
+    if (handled && ++handledRounds === MAX_ROUNDS) {
+      report(new Error("they keep causing the errors they receive"), undefined, `Error handlers stopped after ${MAX_ROUNDS} consecutive runs`);
+    }
+    handled = false;
     let batch = queue;
     if (batch.length) queue = [];
     else {
       batch = effects;
       effects = [];
-      // Rendering cannot write, so only effects can keep a flush going.
+      // Rendering cannot write, so only effects and error handlers can keep a flush going.
       if (++rounds > MAX_ROUNDS) {
         rounds = 0;
         for (const effect of batch) {
@@ -330,9 +338,17 @@ export function flush(): void {
     }
     // Parents are created before children, so they update (or remove) them first.
     batch.sort((a, b) => a.id - b.id);
-    for (const reaction of batch) reaction.update();
+    for (const reaction of batch) {
+      // Every application shares this loop, so nothing may escape from one of them.
+      try {
+        reaction.update();
+      } catch (error) {
+        report(error, reaction, "Update failed");
+      }
+    }
   }
   flushing = false;
+  handledRounds = 0;
   pending = undefined;
 }
 
@@ -380,12 +396,22 @@ export function effect(fn: () => void | (() => void)): () => void {
   return stop;
 }
 
+/** The message of anything thrown, even of a value that has no text. */
+export function messageOf(cause: unknown): string {
+  try {
+    return String(cause instanceof Error ? cause.message : cause);
+  } catch {
+    return "a value that cannot be shown as text";
+  }
+}
+
 /** Sends an error to the nearest `onError`, or to the platform's global error reporting. */
 export function report(cause: unknown, by: Owner | undefined, doing: string): void {
-  const error = new Error(`[axiom] ${doing}: ${cause instanceof Error ? cause.message : String(cause)}`, { cause });
+  const error = new Error(`[axiom] ${doing}: ${messageOf(cause)}`, { cause });
   let at = by;
   while (at && !at.onError) at = at.owner;
-  if (at) {
+  if (at && handledRounds < MAX_ROUNDS) {
+    handled = true;
     // A handler that throws must not interrupt the update, which other applications share.
     try {
       at.onError!(error);

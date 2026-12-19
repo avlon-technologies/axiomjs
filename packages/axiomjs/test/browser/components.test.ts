@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { component, computed, each, effect, html, mount, onCleanup, settled, state, store, when, type Renderable } from "axiomjs";
 import { inspect } from "axiomjs/devtools";
 import { render } from "./helpers";
@@ -237,6 +237,87 @@ describe("errors", () => {
       dispose();
       removeEventListener("error", onError);
     }
+  });
+
+  describe("in one application", () => {
+    const s = state({ n: 0, items: ["a", "b", "c"] });
+    const reported: string[] = [];
+    const onError = (event: ErrorEvent) => {
+      event.preventDefault();
+      reported.push(event.error.message);
+    };
+    const nameless = () => Object.create(null);
+    const Failing = component(() => () => {
+      if (s.n === 1) throw nameless();
+      return html`<i>${s.n}</i>`;
+    });
+
+    /** Updates twice, and expects another application to follow both times. */
+    const expectOthersToFollow = async (change = () => {}) => {
+      const other = render(component(() => () => html`<b>${s.n}</b>`));
+      for (const n of [1, 2]) {
+        s.n = n;
+        if (n === 1) change();
+        await settled();
+        expect(other.text()).toBe(String(n));
+      }
+    };
+
+    beforeEach(() => {
+      s.n = 0;
+      s.items = ["a", "b", "c"];
+      reported.length = 0;
+      addEventListener("error", onError);
+      return () => removeEventListener("error", onError);
+    });
+
+    it("contains a thrown value that cannot become text", async () => {
+      const { errors, text } = render(Failing);
+      await expectOthersToFollow();
+      expect(errors).toEqual(["[axiom] Component failed to render: a value that cannot be shown as text"]);
+      expect(text()).toBe("2");
+    });
+
+    it("contains such a value from the error handler", async () => {
+      const host = document.createElement("div");
+      const dispose = mount(Failing, host, { onError: () => { throw nameless(); } });
+      await expectOthersToFollow();
+      expect(reported).toEqual(["[axiom] Error handler failed: a value that cannot be shown as text"]);
+      dispose();
+    });
+
+    it("contains a list whose elements something else removed", async () => {
+      const { errors, all } = render(component(() => () => html`<ul>${each(s.items, (x) => x, (x) => html`<li>${x}</li>`)}</ul>`));
+      all("li")[2]!.remove();
+      await expectOthersToFollow(() => s.items.splice(2, 0, "new"));
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toMatch(/^\[axiom\] Update failed: /);
+    });
+
+    it.each(["view", "effect"])("stops an error handler that keeps causing the error of a %s", async (kind) => {
+      const own = state({ n: 0 });
+      let calls = 0;
+      const fail = () => {
+        if (own.n) throw new Error("again");
+        return "";
+      };
+      const App = component(() => {
+        if (kind === "effect") effect(() => void fail());
+        return () => (kind === "view" ? fail() : "");
+      });
+      const host = document.createElement("div");
+      // Without a limit this would never end, so the test has its own.
+      const dispose = mount(App, host, { onError: () => { if (++calls < 1000) own.n++; } });
+      await expectOthersToFollow(() => own.n++);
+      expect(calls).toBeLessThanOrEqual(100);
+      expect(reported).toContain("[axiom] Error handlers stopped after 100 consecutive runs: they keep causing the errors they receive");
+      // The limit belongs to one update: a later error reaches the handler again.
+      calls = 999;
+      own.n++;
+      await settled();
+      expect(calls).toBe(1000);
+      dispose();
+    });
   });
 
   it("explains lifecycle mistakes", async () => {

@@ -273,7 +273,7 @@ await router.navigate("/users?q=ada", { replace: true });
 - **Links** are ordinary `<a href>` elements. The router handles plain clicks on URLs that match a route. New tabs, downloads, other sites and unknown files are left to the browser.
 - **Reading the location:** `router.path`, `router.params`, `router.query` and `router.pending` are reactive. For a current link, write `aria-current=${router.path === "/users" ? "page" : null}`.
 - `navigate` takes a path or a `"?query"`, and resolves to whether it was opened. With `replace`, no history entry is added.
-- **Guards** return `true`, `false` or `{ redirect }`, or a promise of one. The view changes only after all guards agree, and so does the URL, except that on back, forward and the first load the browser has already changed it; if a guard then denies back or forward, the router restores it. A late answer for an abandoned navigation is ignored. `false` keeps the current page; if it was the first page, the not-found route (`*`) is shown, or nothing if there is none. A guard that throws counts as `false` and is reported. Guards guide the user. **They do not protect data; the server must.**
+- **Guards** return `true`, `false` or `{ redirect }`, or a promise of one. The view changes only after all guards agree, and so does the URL, except that on back, forward, a jump within the page and the first load the browser has already changed it; if a guard then denies the step, the router restores it. A late answer for an abandoned navigation is ignored. `false` keeps the current page; if it was the first page, the not-found route (`*`) is shown, or nothing if there is none. A guard that throws counts as `false` and is reported. Guards guide the user. **They do not protect data; the server must.**
 - The router follows the address bar while an outlet is mounted. Opening a new path scrolls to the top, or to the `#anchor`.
 - **Accessibility:** after navigation, move focus to the new content and update the title. `examples/product-catalog/src/App.ts` shows a short way.
 
@@ -378,7 +378,7 @@ Only the latest load counts: starting another, or removing the component, aborts
 
 ## Diagnostics
 
-Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. An error thrown by `onError` itself goes there too. One failing component, effect or handler does not stop the others; a failed update keeps the previous DOM and is tried again on the next change. Guards, observers and `persist` report globally.
+Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. An error thrown by `onError` itself goes there too, and so do further errors of an update in which `onError` has already run 100 times in a row because it keeps causing them. One failing component, effect or handler does not stop the others; a failed update keeps the previous DOM and is tried again on the next change. Guards, observers and `persist` report globally.
 
 To find out what happened, and why:
 
