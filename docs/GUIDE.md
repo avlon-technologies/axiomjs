@@ -81,7 +81,7 @@ stop();
 
 **What can be reactive.** Plain objects and arrays, at any depth, including added and deleted properties. `state` copies its initial value. Other objects, such as `Date`, `File` or class instances, are kept as they are: replacing them updates the view, changing them internally does not. `Map`, `Set` and getters are rejected with an error. An assignment that does not change the value does nothing.
 
-**Computed values** are cached, read-only and free of side effects. Changing state in one is an error, as it is while rendering.
+**Computed values** are cached, read-only and free of side effects. They follow reactive values only, so the clock does not update them. If "today" matters, keep it in `state` and set it from a timer in an effect. Changing state in one is an error, as it is while rendering.
 
 **Effects** are for work outside the view. In a component, the first run comes after the DOM is in the page; elsewhere it runs at once. The returned function, and any passed to `onCleanup`, run before the next run and on removal. An effect that keeps triggering itself is stopped after 100 runs and reported. To use a stream library, subscribe in an effect and return the unsubscribe function.
 
@@ -164,7 +164,7 @@ const Preferences = component(() => {
 ```
 
 - `bind(object, key)` connects local state. `bind(get, set)` connects anything else; use it to turn edits of store state into actions.
-- `bind:value` gives a string, an array of strings for `<select multiple>`, and for `number` and `range` inputs a number, or `null` when empty or incomplete.
+- `bind:value` gives a string (for `type="date"`, `YYYY-MM-DD` or `""`), an array of strings for `<select multiple>`, and for `number` and `range` inputs a number, or `null` when empty or incomplete.
 - If `set` rejects or adjusts a change, the control shows the actual state again.
 - The caret is preserved, and nothing is written to a control during text composition (IME).
 
@@ -205,7 +205,7 @@ console.log(before.lines.length, cart.lines.length); // 1 0
 
 - Read state and call actions on the store itself. Reading is reactive everywhere.
 - **Only actions change state.** Committed state is frozen, at every depth. An action edits a draft and everyone sees the complete result at once. If it throws, nothing changes, and the caller gets an error naming the store and the action.
-- **Actions are synchronous and have no side effects**: they cannot be `async`, call other actions or change other state. Do asynchronous work outside and call actions with the results. Pass in IDs, dates and random values as arguments, so that actions can be replayed.
+- **Actions are synchronous and have no side effects**: they cannot be `async`, call other actions or change other state. Do asynchronous work outside and call actions with the results. Pass in IDs, dates and random values as arguments, so that actions can be replayed. Arguments may be optional, as in any function.
 - Store data is plain objects, arrays and primitive values. Anything else is rejected. Declare every top-level property in the initial state.
 - Every call of `store` creates an independent instance. For one per application or test, write `const createCart = () => store({ … })` and pass the result as a component input.
 - `observe` sees every action, including failed ones, after it has finished. The optional `check` can reject a result before it is committed.

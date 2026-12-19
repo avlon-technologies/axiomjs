@@ -63,12 +63,12 @@ An application is an `index.html`, a `src/main.ts` that calls `mount`, and the m
 | `npm run bench` | Speed and memory compared with hand-written DOM code |
 | `npm run verify` | Everything except the benchmark |
 
-The browser tests need `npx playwright install chromium firefox webkit` once. Set `BROWSERS=chromium` to run the framework tests in one browser.
+The browser tests need `npx playwright install chromium firefox webkit` once. Set `BROWSERS=chromium` to run the framework tests in one browser. To run the acceptance tests of one example, name its file, and optionally an engine: `npm run test:e2e -- todo --project=chromium`.
 
 | Path | Content |
 | --- | --- |
 | `packages/axiomjs/src` | The framework |
 | `packages/axiomjs/test` | Unit, browser and type tests |
-| `examples/*` | The four reference applications, and `kit`, which holds their mock API and shared styles |
+| `examples/*` | The four reference applications, with logic tests in `test/*.test.ts`, and `kit`, which holds their mock API and shared styles |
 | `tests/e2e` | Acceptance tests of the reference applications |
 | `scripts` | Size, benchmark and documentation checks |

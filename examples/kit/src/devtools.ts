@@ -8,7 +8,7 @@ const HistoryPanel = component<{ name: string; history: History }>(function Hist
       <ol>
         ${each(history.entries, (entry) => entry.id, (entry) => html`
           <li>
-            <code>${entry.action}(${entry.args.map((arg) => JSON.stringify(arg)).join(", ")})</code> ${entry.outcome}
+            <code>${entry.action}(${entry.args.map((arg) => JSON.stringify(arg) ?? "undefined").join(", ")})</code> ${entry.outcome}
             <button aria-label="Restore the state after ${entry.action} ${entry.id}" @click=${() => history.restore(entry.id)}>Restore</button>
           </li>
         `)}
