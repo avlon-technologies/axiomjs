@@ -1,0 +1,13 @@
+{
+  "adl-json": "adl-json/1.0",
+  "manifest": {
+    "name": "axiom",
+    "version": "package-1",
+    "core": "adl/1.9",
+    "imports": [],
+    "extensions": [],
+    "documents": [
+      "axiom.adl"
+    ]
+  }
+}
