@@ -83,7 +83,7 @@ stop();
 
 **Computed values** are cached, read-only and free of side effects. They follow reactive values only, so the clock does not update them. If "today" matters, keep it in `state` and set it from a timer in an effect. Changing state in one is an error, as it is while rendering.
 
-**Effects** are for work outside the view. In a component, the first run comes after the DOM is in the page; elsewhere it runs at once. The returned function, and any passed to `onCleanup`, run before the next run and on removal. An effect that keeps triggering itself is stopped after 100 runs and reported. To use a stream library, subscribe in an effect and return the unsubscribe function.
+**Effects** are for work outside the view. In a component, the first run comes after the DOM is in the page; elsewhere it runs at once. The returned function, and any passed to `onCleanup`, run before the next run and on removal. An effect that keeps triggering itself is stopped after 100 runs in one update and reported. To use a stream library, subscribe in an effect and return the unsubscribe function.
 
 ## Templates
 
@@ -378,7 +378,7 @@ Only the latest load counts: starting another, or removing the component, aborts
 
 ## Diagnostics
 
-Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. An error thrown by `onError` itself goes there too, and so do further errors of an update in which `onError` has already run 100 times in a row because it keeps causing them. One failing component, effect or handler does not stop the others; a failed update keeps the previous DOM and is tried again on the next change. Guards, observers and `persist` report globally.
+Errors name the operation that failed and keep the original as `cause`. They go to the `onError` option of `mount`, or else to the browser's global `error` event and console. An error thrown by `onError` itself goes there too. One failing component, effect or handler does not stop the others; a view that fails to render keeps the previous DOM and is tried again on the next change. If something outside the framework removed elements of a list, the list may miss items until they are replaced. A component, list, binding or effect whose runs cause more updates 100 times within one update, for example because its setup, `ref`, cleanup or `onError` changes state that it reads, is stopped for that update and reported. So is work that it creates anew each time. Guards, observers and `persist` report globally.
 
 To find out what happened, and why:
 
