@@ -19,7 +19,7 @@ The redesign is a material improvement over `main`, and its remaining limitation
 - **What it leaves needs a rare combination.** Defects A and B each need an application that is being stopped, and a second, unusual condition. Neither occurred in the reference applications or in an ordinary pattern that was tested.
 - **The cost is small:** 623 bytes, no measurable loss of speed, and 0.01 to 0.02 in the memory ratio.
 
-**Conditions:** G-018 stays open, defects A and B are recorded as follow-up work, and UC05 is not reported as met. The owner approved the merge on these terms. The model change waits for its own approval.
+**Conditions:** G-018 stays open, defects A and B are recorded as follow-up work, and UC05 is not reported as met. The owner approved the merge on these terms. The model change was approved, accepted and adopted separately.
 
 ## Original defects and their causes
 
@@ -175,7 +175,7 @@ The status alone does not decide the recommendation; the same two requirements a
 | `IndependentApplications` (UC05, G-018) | **Still contradicted**, by defects A and B and by the follower in a loop of many applications. The cases recorded in G-018 are fixed. The gap stays open |
 | AC24, of which UC05 is a part | Met in part |
 | `ConsistentUpdates` (AC06, G-017) | **Not established.** Loops inside an update end, with good evidence. As it is worded, "cycles do not hang the browser" is still contradicted by a promise loop that calls `mount()` in each step. Whether that belongs to the framework is for the team to decide; the gap stays open until then |
-| Rule `FailuresStayLocal` | Contradicted by A and B, in the same cases |
-| Rules `ChangesSettleTogether` and `EffectCyclesAreBounded` | Describe the old loop. The branch departs from them on purpose |
+| Rule `FailuresStayLocal` | Contradicted by A and B until checkpoint 0002, which names them as exceptions. The requirement it serves, UC05, has no such exception |
+| Rules `ChangesSettleTogether` and `EffectCyclesAreBounded` | Described the old loop; updated with checkpoint 0002 |
 
-The requirements, the model and the gaps were not changed. Three business rules in the accepted model (`ChangesSettleTogether`, `EffectCyclesAreBounded`, `FailuresStayLocal`) describe the old loop and would be wrong after a merge. [A proposed change](continuum/transitions/002-bound-updates-by-their-cause/changes/scheduler-redesign.adl-change) updates them. It names defects A and B as exceptions and leaves both requirements as they are. Continuum confirms that it applies. It is an open transition that waits for a person's approval; it is not adopted.
+The requirements and the gaps were not changed. Three business rules in the model accepted before (`ChangesSettleTogether`, `EffectCyclesAreBounded`, `FailuresStayLocal`) described the old loop. [A change of the model](continuum/transitions/002-bound-updates-by-their-cause/changes/scheduler-redesign.adl-change) updates them. It names defects A and B as exceptions and leaves both requirements as they are. The owner approved and accepted it, and it was adopted on 2026-12-19 as checkpoint 0002. This model has no acceptance scenarios, so the acceptance is a recorded judgment and Continuum ran no tests for it.

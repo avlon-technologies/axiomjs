@@ -5,7 +5,7 @@
     "base": {
       "package": "axiom",
       "version": "11c7dcbb42298e8cc7eda03713797ee9bd39e90c",
-      "canonicalModel": "sha256:edb79750e1721ffc8569cc406c4a26a3502a8d580885370307fc4b9f530bef27"
+      "canonicalModel": "sha256:e38f940e9d6413f8e957424ccf07492968eb577365ddf37d11fc328193e3839e"
     },
     "vocabularies": [
       {
