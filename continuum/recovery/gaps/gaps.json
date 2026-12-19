@@ -9,7 +9,7 @@
     "not-architectural",
     "rejected"
   ],
-  "narrative": "Decisions nobody has recorded, and evidence the repository does not hold. The recovery at 3527499 recorded two contradictions, G-001 (a script URL in an SVG animation) and G-002 (address and view disagreeing after a denied back step); commit 2f2adfa corrected the code, with a test for each, and their numbers are not reused.",
+  "narrative": "Decisions nobody has recorded, and evidence the repository does not hold. The recovery at 3527499 recorded two contradictions, G-001 (a script URL in an SVG animation) and G-002 (address and view disagreeing after a denied back step); commit 2f2adfa corrected the code, with a test for each, and their numbers are not reused. G-006 (no automated pipeline runs the project's own checks) is closed: the Continuum workflow now runs them on every push.",
   "gaps": [
     {
       "id": "G-003",
@@ -26,7 +26,7 @@
       "state": "unknown",
       "nature": "unresolved-question",
       "gap": "The toolkit size, speed, memory and teardown budgets are proposed and have not been adopted or rejected.",
-      "detail": "They are not modelled as requirements. The implementation report recommends adopting them and asks whether the memory budget includes the DOM: it reports 1.44 times by hand with the DOM and 2.41 times for the JavaScript heap alone, against a proposed 1.5. The toolkit size was measured here at 13,464 bytes against 20,000. The benchmark was not run in this recovery. Closing it: an owner decision on each budget and on the definition of memory.",
+      "detail": "They are not modelled as requirements. The implementation report recommends adopting them and asks whether the memory budget includes the DOM: it reports 1.44 times by hand with the DOM and 2.41 times for the JavaScript heap alone, against a proposed 1.5. The toolkit size was measured here at 13,592 bytes against 20,000. The benchmark was not run in this recovery. Closing it: an owner decision on each budget and on the definition of memory.",
       "elements": [
         "::Axiom.Framework.CompactDelivery"
       ],
@@ -51,20 +51,6 @@
       "evidence": [
         "packages/axiomjs/package.json:4",
         "README.md:11"
-      ]
-    },
-    {
-      "id": "G-006",
-      "state": "needs-evidence",
-      "nature": "insufficient-evidence",
-      "gap": "No automated pipeline runs the project's own checks.",
-      "detail": "The only workflow is the architecture gate. Passing results exist only for runs somebody started by hand, including the runs made for this recovery. Closing it: a workflow that runs npm run verify.",
-      "elements": [
-        "::Axiom.Framework.ApplicationDevelopment"
-      ],
-      "evidence": [
-        ".github/workflows/continuum.yml",
-        "IMPLEMENTATION-REPORT.md:152"
       ]
     },
     {

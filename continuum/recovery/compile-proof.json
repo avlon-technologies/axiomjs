@@ -2,18 +2,18 @@
   "continuum-recovery-compile-proof": "continuum-recovery-compile-proof/1",
   "normative": false,
   "note": "The compile the recovery rests on. A compile answers whether the recovered ADL is LEGAL. It does not claim the recovery is complete, and it closes no gap.",
-  "compiledAt": "2026-12-19T06:52:06Z",
+  "compiledAt": "2026-12-19T07:16:17Z",
   "compiledAtPrecision": "second",
   "repository": {
     "name": "axiom",
-    "commit": "2f2adfa514f11b16028da46208014f90770e83cd",
-    "treeDirty": true
+    "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+    "treeDirty": false
   },
   "manifestPath": "model/axiom.adl-manifest.json",
   "documents": [
     "axiom.adl"
   ],
-  "authoredDigest": "sha256:62bc1d6b6033f2a2272c902a2247fa5d778636942a852d3974a739b54b83bb0e",
+  "authoredDigest": "sha256:823c3e2d8f7046d15165d16ba76e9dd669f1386739709313df8ee05399f60890",
   "compiler": {
     "adlc": "0.2.0",
     "surface": "continuum-platform-model/1"
@@ -160,14 +160,14 @@
     },
     "notEvaluated": [],
     "eligible": true,
-    "attestation": "sha256:c6839e7d7386606fd4af257bb649730004bc400a13527d579a1342fb9787d91d",
+    "attestation": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069",
     "changeState": "sha256:1f404a4059b3427f3bf2e11d99779d678a644c6c5f7f4d3365d85a93d4b75e30",
     "exitCode": 0
   },
   "model": {
     "package": {
       "name": "axiom",
-      "version": "2f2adfa514f11b16028da46208014f90770e83cd"
+      "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6"
     },
     "elements": 159,
     "relationships": 200,
@@ -944,7 +944,7 @@
         "documents": [
           "model/local-development.adl-binding.json"
         ],
-        "bindingDigest": "sha256:01f597cf38d72b89e525de8ce833ad1df84a063d9e1d52dc837c58c52183ee2b",
+        "bindingDigest": "sha256:6bd3113b2397be9844cfc30dbe2cef421dd52587801c3fca4afd3a42a1f5a4a1",
         "coverage": {
           "state": "partial",
           "bound": 9,
@@ -1071,10 +1071,10 @@
     ],
     "problems": [],
     "digests": {
-      "::Axiom.LocalDevelopment": "sha256:01f597cf38d72b89e525de8ce833ad1df84a063d9e1d52dc837c58c52183ee2b"
+      "::Axiom.LocalDevelopment": "sha256:6bd3113b2397be9844cfc30dbe2cef421dd52587801c3fca4afd3a42a1f5a4a1"
     },
     "claims": {
-      "axiom.bindings.localdevelopment 2f2adfa514f11b16028da46208014f90770e83cd": "sha256:ddfdec0d4c73d6a6f1ed030445a7a2ad2f1b62fe9b5339df0bd7c5d2c8bdcdd3"
+      "axiom.bindings.localdevelopment e69cc4d5a7239070206a8d9bfbd93f25b17db7d6": "sha256:3d4c653018d189329912c24f527efba0d368173b4f9c261732a9ce2204e2aca6"
     }
   },
   "projections": [

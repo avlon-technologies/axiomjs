@@ -25,7 +25,7 @@
     },
     {
       "id": "O-006",
-      "observation": "npm run verify passed on the content of the recorded revision, immediately before it was committed: 63 unit, 198 browser and 84 end-to-end tests, type checks, 26 documentation examples and the size check, with the core at 8,250 bytes. The documented setup was exercised in a fresh clone at the previous revision only; the package manifests have not changed since. Windows 11, Node.js 24.23.0; browsers were already installed."
+      "observation": "The framework, examples, tests and package manifests are the same as at 2f2adfa. GitHub Actions ran every check of npm run verify at 4547227, from which the recorded revision differs only under continuum/, and all passed (run 50458576379): 63 unit, 198 browser and 84 end-to-end tests, type checks, 26 documentation examples and the size check, with the core at 8,250 bytes. That run started from a fresh checkout with npm ci, on Ubuntu with Node.js 24."
     },
     {
       "id": "O-007",
@@ -41,7 +41,7 @@
     },
     {
       "id": "O-010",
-      "observation": "The tree was recorded as dirty because the previous export and session, both under continuum/, were untracked. No tracked file differed from the commit."
+      "observation": "The recovery was made in a clean clone of the recorded revision."
     },
     {
       "id": "O-011",

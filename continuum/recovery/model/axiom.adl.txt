@@ -1,6 +1,6 @@
 adl-text/0.2
-model axiom 2f2adfa514f11b16028da46208014f90770e83cd core adl/1.9
-source sha256:c6839e7d7386606fd4af257bb649730004bc400a13527d579a1342fb9787d91d (canonical-model attestation)
+model axiom e69cc4d5a7239070206a8d9bfbd93f25b17db7d6 core adl/1.9
+source sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069 (canonical-model attestation)
 
 system Axiom — "AxiomJS: a compact, TypeScript-first reactive frontend framework, delivered as one package of browser-side modules, with four reference applications that use only its public API. Everything recovered here runs in the page of the application that imports it; there is no server component. The bounded contexts are logical groupings of modules inside one package, not separately deployed units."
   actor ApplicationDeveloper [person] | uses: ::Axiom — "Builds interactive browser applications with the framework (documented audience)."

@@ -3,14 +3,14 @@
   "activities": [
     {
       "activity": "semantic-review",
-      "method": "Carried the review of the previous revision forward and reviewed what commit 2f2adfa changed: the URL check, the history positions of the router, their tests, and every element that cites them. Compared the moved citations in the changed files with their text. Ran npm run verify.",
-      "revision": "2f2adfa514f11b16028da46208014f90770e83cd",
+      "method": "Carried forward the review made at 2f2adfa. Outside continuum/, only the two workflow files and scripts/junit.mjs differ from that revision; read them, closed G-006 and corrected the toolkit size in G-004.",
+      "revision": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
       "artifacts": [
         "model/axiom.adl",
         "evidence.json",
         "gaps/gaps.json"
       ],
-      "outcome": "The requirements on hostile values and navigation are satisfied and verified again: their new tests failed before the correction and pass after it, in Chromium, Firefox and WebKit. The rule on script URLs names the added attributes. One narrower question was recorded as G-013.",
+      "outcome": "The model is unchanged from the previous recovery except for the revision it names.",
       "actor": {
         "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
       },
@@ -18,8 +18,8 @@
     },
     {
       "activity": "code-comparison",
-      "method": "At the previous revision, and for the four changed files at this one. Code to model: compared the exports of both package entry points, the imports between framework modules, the storage calls and the example applications with the model. Model to code: checked each service, rule, dependency, event and resource against its citation.",
-      "revision": "2f2adfa514f11b16028da46208014f90770e83cd",
+      "method": "At 3527499, and for the four framework and test files that changed at 2f2adfa; none has changed since. Code to model: compared the exports of both package entry points, the imports between framework modules, the storage calls and the example applications with the model. Model to code: checked each service, rule, dependency, event and resource against its citation.",
+      "revision": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
       "artifacts": [
         "model/axiom.adl",
         "packages/axiomjs/src",
@@ -34,15 +34,15 @@
     {
       "activity": "candidate-conformance",
       "method": "continuum conformance check continuum/recovery --worktree, after pinning the cited tests.",
-      "revision": "2f2adfa514f11b16028da46208014f90770e83cd",
+      "revision": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
       "artifacts": [
         "conformance-assessment.json"
       ],
-      "outcome": "INCOMPLETE: no violations in the checks that ran. The two contradictions of the previous revision are gone because the code was corrected; no requirement was changed.",
+      "outcome": "INCOMPLETE: no violations in the checks that ran.",
       "actor": {
         "id": "Claude Code (Claude Opus 5.5), the author of this recovery"
       },
-      "limits": "The assessor does not drive the repository's chained test script, so it obtained no test results. Six pins were first written from a checkout with CRLF line endings and were called stale; their fingerprints were written again from an LF checkout of the same tests."
+      "limits": "The assessor does not drive the repository's chained test script, so it obtained no test results. continuum conformance report, which can read results from CI, established 53 of the 59 requirements and rules at 4547227."
     }
   ]
 }

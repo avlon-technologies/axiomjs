@@ -2,7 +2,7 @@
   "adl-json": "adl-json/1.0",
   "manifest": {
     "name": "axiom",
-    "version": "2f2adfa514f11b16028da46208014f90770e83cd",
+    "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
     "core": "adl/1.9",
     "imports": [],
     "extensions": [],

@@ -11,11 +11,11 @@
     "identity": "github.com/avlon-technologies/axiomjs",
     "name": "axiom",
     "originUrl": "git@github.com:avlon-technologies/axiomjs.git",
-    "commit": "2f2adfa514f11b16028da46208014f90770e83cd",
-    "shortCommit": "2f2adfa",
-    "branch": "fix-svg-url-and-denied-back",
-    "treeDirty": true,
-    "treeDirtyDetail": "2 untracked (continuum/exports/; continuum/recovery/)",
+    "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+    "shortCommit": "e69cc4d",
+    "branch": "main",
+    "treeDirty": false,
+    "treeDirtyDetail": null,
     "note": "No repository LOCATION is recorded — not an absolute root, not a folder name. It describes one machine, and an export must be readable on another."
   },
   "recoveredAt": "2026-12-19",
@@ -30,7 +30,7 @@
     "manifestPath": "model/axiom.adl-manifest.json",
     "package": {
       "name": "axiom",
-      "version": "2f2adfa514f11b16028da46208014f90770e83cd"
+      "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6"
     },
     "documents": [
       "axiom.adl"
@@ -44,11 +44,11 @@
   "identity": {
     "source": {
       "kind": "previous-recovery",
-      "reference": "continuum/exports/axiom/2026-12-19-3527499",
+      "reference": "continuum/exports/axiom/2026-12-19-2f2adfa",
       "repository": "axiom",
-      "commit": "35274996451f6a459c2679973e6b6c87197527c5",
-      "shortCommit": "3527499",
-      "attestation": "sha256:5d0cda8fecd9951fe4cc1828842d88d4580ea9106ac2166d9d77c3d84fec6e01",
+      "commit": "2f2adfa514f11b16028da46208014f90770e83cd",
+      "shortCommit": "2f2adfa",
+      "attestation": "sha256:c6839e7d7386606fd4af257bb649730004bc400a13527d579a1342fb9787d91d",
       "elements": 159
     },
     "priorElements": {
@@ -230,9 +230,9 @@
         "kind": "export",
         "at": "2026-12-19",
         "precision": "date",
-        "path": "continuum/exports/axiom/2026-12-19-2f2adfa",
-        "authoredDigest": "sha256:62bc1d6b6033f2a2272c902a2247fa5d778636942a852d3974a739b54b83bb0e",
-        "attestation": "sha256:c6839e7d7386606fd4af257bb649730004bc400a13527d579a1342fb9787d91d",
+        "path": "continuum/exports/axiom/2026-12-19-e69cc4d",
+        "authoredDigest": "sha256:823c3e2d8f7046d15165d16ba76e9dd669f1386739709313df8ee05399f60890",
+        "attestation": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069",
         "files": 17
       }
     ]

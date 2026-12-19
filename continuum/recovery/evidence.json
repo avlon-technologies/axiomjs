@@ -7,8 +7,8 @@
     "note": "Written by a Continuum architecture recovery. `status` is `derived` throughout: `verified` is a verifier-awarded state and an author must never write it.",
     "profile": "continuum-recovery/1",
     "repository": "axiom",
-    "commit": "2f2adfa514f11b16028da46208014f90770e83cd",
-    "treeDirty": true,
+    "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+    "treeDirty": false,
     "manifest": "model/axiom.adl-manifest.json"
   },
   "elements": {

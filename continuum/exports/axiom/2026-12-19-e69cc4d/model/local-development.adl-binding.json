@@ -1,0 +1,200 @@
+{
+  "adl-json": "adl-json/1.0",
+  "document": {
+    "universe": "binding",
+    "base": {
+      "package": "axiom",
+      "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+      "canonicalModel": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069"
+    },
+    "vocabularies": [
+      {
+        "name": "axiom.bindings.localdevelopment",
+        "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6"
+      }
+    ],
+    "environment": {
+      "ref": "efec0028-a92d-49cf-9106-b226830f6517",
+      "hint": "Axiom.LocalDevelopment"
+    },
+    "bindings": [
+      {
+        "kind": "Binding",
+        "id": "dc7f7acb-0093-47f8-9247-dee882899bcb",
+        "name": "B1",
+        "description": "Deployable ::Axiom.AdminDashboardSite",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "vite-static-site",
+          "configuration": {
+            "server": "vite preview",
+            "port": "5174"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "b6edc640-9069-47b9-a6a0-7735dd7ef1f0",
+            "hint": "Axiom.AdminDashboardSite"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "e283be4d-67cf-4e6f-84e4-801bb3c9457d",
+        "name": "B2",
+        "description": "Deployable ::Axiom.AxiomjsPackage",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "es-module-package",
+          "configuration": {
+            "build": "tsc",
+            "target": "ES2022"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "726d40e5-27a5-450c-a7c2-e5b23b4a4250",
+            "hint": "Axiom.AxiomjsPackage"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "fe8e51d8-5b4d-4ed0-a762-1dc5500e85ad",
+        "name": "B3",
+        "description": "Deployable ::Axiom.CounterSite",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "vite-static-site",
+          "configuration": {
+            "server": "vite preview",
+            "port": "5171"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "d4ffc9b2-0ab8-46be-bac0-019202fe34e4",
+            "hint": "Axiom.CounterSite"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "a04725d2-cdb0-485c-94e3-53aba9c88e3c",
+        "name": "B4",
+        "description": "Service ::Axiom.Framework.AsyncData.HttpClient",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "fetch-api",
+          "configuration": {
+            "transport": "fetch, replaceable"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "20a4d634-d427-408c-84e2-1b30400bdf9d",
+            "hint": "Axiom.Framework.AsyncData.HttpClient"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "08141917-af58-43a6-b98c-83bf5b93fd2d",
+        "name": "B13",
+        "description": "Service ::Axiom.Framework.Routing.Router",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "history-api",
+          "configuration": {
+            "events": "popstate, click"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "a99324ee-fbd7-4876-8a44-5970073680b6",
+            "hint": "Axiom.Framework.Routing.Router"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "67a853d5-a773-4bbd-afb0-20bb4aa92e42",
+        "name": "B14",
+        "description": "Event ::Axiom.Framework.StateManagement.ActionRecorded",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "in-page-callback",
+          "configuration": {
+            "delivery": "synchronous"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "8921890e-b95e-4ff4-9940-fdce98fc105d",
+            "hint": "Axiom.Framework.StateManagement.ActionRecorded"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "84119ab0-ee69-4f98-83db-647bff697506",
+        "name": "B16",
+        "description": "Resource ::Axiom.Framework.StateManagement.SavedState",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "web-storage",
+          "configuration": {
+            "default": "localStorage",
+            "format": "json"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "4d15c2bf-0734-4e7e-bdee-772201af6b6a",
+            "hint": "Axiom.Framework.StateManagement.SavedState"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "6c1c47ec-e227-4d81-ac05-06f42045aa61",
+        "name": "B18",
+        "description": "Deployable ::Axiom.ProductCatalogueSite",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "vite-static-site",
+          "configuration": {
+            "server": "vite preview",
+            "port": "5173"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "f334ce47-85ad-4a9e-958c-e3a65cab3d68",
+            "hint": "Axiom.ProductCatalogueSite"
+          }
+        }
+      },
+      {
+        "kind": "Binding",
+        "id": "32146397-d976-4454-830e-2900c66b63a9",
+        "name": "B24",
+        "description": "Deployable ::Axiom.TodoSite",
+        "attributes": {
+          "vocabulary": "axiom.bindings.localdevelopment",
+          "technology": "vite-static-site",
+          "configuration": {
+            "server": "vite preview",
+            "port": "5172"
+          }
+        },
+        "relationships": {
+          "binds": {
+            "ref": "07695d42-cce9-4595-882c-0a05a01ae9c1",
+            "hint": "Axiom.TodoSite"
+          }
+        }
+      }
+    ]
+  }
+}

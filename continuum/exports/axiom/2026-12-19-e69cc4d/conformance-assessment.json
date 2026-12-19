@@ -1,0 +1,700 @@
+{
+  "continuum-recovery-assessment": "continuum-recovery-assessment/1",
+  "normative": false,
+  "note": "The conformance of the implementation to a RECOVERED CANDIDATE that nobody has accepted, as `continuum conformance check` found it. Written by that command, never by hand. It is not conformance to an accepted architecture, and not fidelity to any original intent. It gates nothing.",
+  "subject": {
+    "kind": "recovered-candidate",
+    "recovered": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+    "context": "greenfield"
+  },
+  "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+  "implementation": {
+    "statement": "The implementation assessed is byte-identical to the recovered commit e69cc4d outside continuum/.",
+    "snapshot": {
+      "kind": "working-tree"
+    },
+    "application": "."
+  },
+  "model": {
+    "attestation": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069",
+    "changeState": "sha256:1f404a4059b3427f3bf2e11d99779d678a644c6c5f7f4d3365d85a93d4b75e30"
+  },
+  "inputs": {
+    "model/axiom.adl-manifest.json": "sha256:8ffc10f3f48a2a5882022934723210e9a97b8417ad4ab20200b394802f6e33dd",
+    "model/axiom.adl": "sha256:1b715594e20ac46222694327385fea82dbc642e4c09f345f6b99aa28c82f1a60",
+    "model/axiom.bindings.localdevelopment.vocabulary-claims.json": "sha256:a905332da131ec3ff864166e9f218bb9ca040456c07b934fd4ba697b46c7f9a2",
+    "model/local-development.adl-binding.json": "sha256:f1785ff12fc72312a2c563cb2b7406515d773c7e0a875b1b7752b78ec2a6ec29",
+    "evidence.json": "sha256:4d5c127230646e700bfa363b7b34e70a0a09d5401fe965ed1a1bc0170e39263e",
+    "gaps/gaps.json": "sha256:d5d13d87dd80c9b7f8e6c63bc70832edc3d3108f9cdd8c01d0e7f8e1ba80cc66"
+  },
+  "assessedBy": "continuum-cli 0.62.0",
+  "result": {
+    "status": "INCOMPLETE",
+    "contradictions": [],
+    "errors": [],
+    "gaps": [
+      {
+        "kind": "not-declared",
+        "source": "scenarios",
+        "detail": "the baseline carries no acceptance scenario (searched continuum/recovery/acceptance/)"
+      },
+      {
+        "kind": "unsupported",
+        "source": "tests",
+        "detail": "the test script in package.json is \"npm run test:unit && npm run test:browser && npm run test:e2e\" — several commands chained, which this assessor does not drive (it runs node --test and vitest); its results were not obtained and nothing else was run in its place"
+      },
+      {
+        "kind": "not-declared",
+        "source": "claims",
+        "detail": "no claim verification is declared"
+      },
+      {
+        "kind": "static-not-established",
+        "source": "static",
+        "detail": "INSUFFICIENT_EVIDENCE — 1 module cited for a Service could not be read as TypeScript/JavaScript"
+      },
+      {
+        "kind": "no-evidence",
+        "source": "report",
+        "detail": "6 commitments with no scenario or pinned test: OneInspectorAtATime, ReproducibleSetup, TypedMistakesAreReported, CoreSizeBudget, …"
+      },
+      {
+        "kind": "not-evaluated",
+        "source": "report",
+        "detail": "53 commitments with evidence that did not run to a conclusion: FailuresAreDistinguished, LatestLoadWins, RequestsAreNeverRepeated, RecordingIsOptIn"
+      }
+    ],
+    "coverage": {
+      "commitments": {
+        "total": 59,
+        "established": 0,
+        "byVerdict": {
+          "not-evaluated": 53,
+          "unsupported": 6
+        },
+        "notEstablished": [
+          {
+            "commitment": "::Axiom.Framework.AsyncData.FailuresAreDistinguished",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.AsyncData.LatestLoadWins",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.AsyncData.RequestsAreNeverRepeated",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.Diagnostics.OneInspectorAtATime",
+            "kind": "business-rule",
+            "verdict": "unsupported"
+          },
+          {
+            "commitment": "::Axiom.Framework.Diagnostics.RecordingIsOptIn",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.Diagnostics.ReplayUsesACopy",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.FormManagement.BrowserValidationIsGuidance",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.FormManagement.MessagesBelongToTheirValues",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.FormManagement.OneSubmissionAtATime",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.ChangesSettleTogether",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.ControlShowsActualState",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.EffectCyclesAreBounded",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.FailuresStayLocal",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.KeysCarryIdentity",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.OneApplicationPerHost",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.RenderingIsPure",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.ScriptUrlsAreBlocked",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.SetupRunsOnce",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveCore.TemplatesAreStaticMarkup",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.Routing.GuardsDecideFirst",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.Routing.GuardsDoNotProtectData",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.Routing.LatestNavigationWins",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.Routing.NativeLinksAreKept",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.Routing.SpecificRouteWins",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.StateManagement.ObserversCannotAlterATransition",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.StateManagement.OnlyActionsChangeState",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.StateManagement.PersistenceIsExplicit",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.StateManagement.StoreDataIsPlain",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.StateManagement.TransitionsAreAtomic",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.StateManagement.UnusableSavedDataIsIgnored",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.ReferenceApplications.Examples.CartKeepsWholeQuantities",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.ReferenceApplications.Examples.ServiceAuthorizesWrites",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.ReferenceApplications.Examples.TasksHaveTitles",
+            "kind": "business-rule",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ApplicationDevelopment.ReproducibleSetup",
+            "kind": "requirement",
+            "verdict": "unsupported"
+          },
+          {
+            "commitment": "::Axiom.Framework.ApplicationDevelopment.TypedMistakesAreReported",
+            "kind": "requirement",
+            "verdict": "unsupported"
+          },
+          {
+            "commitment": "::Axiom.Framework.ApplicationDiagnostics.ObservableActions",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ApplicationDiagnostics.SafeReplay",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ApplicationDiagnostics.SeparableTools",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.AsynchronousData.NoStaleData",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.CompactDelivery.AccessibleInteraction",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.CompactDelivery.CoreSizeBudget",
+            "kind": "requirement",
+            "verdict": "unsupported"
+          },
+          {
+            "commitment": "::Axiom.Framework.CompactDelivery.NoRuntimeDependencies",
+            "kind": "requirement",
+            "verdict": "unsupported"
+          },
+          {
+            "commitment": "::Axiom.Framework.CompactDelivery.UnusedModulesAreAbsent",
+            "kind": "requirement",
+            "verdict": "unsupported"
+          },
+          {
+            "commitment": "::Axiom.Framework.ComponentComposition.CleanLifecycle",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ComponentComposition.IndependentApplications",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ComponentComposition.IndependentComposition",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.DataBinding.HostileValuesDoNotExecute",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.DataBinding.StableIdentity",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.DataBinding.TwoWayAgreement",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.FormHandling.PredictableSubmission",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveState.AutomaticDependencies",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.SharedState.AtomicTransitions",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.SharedState.CompatiblePersistence",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.SharedState.IsolatedStores",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.SharedState.NamedActionsOnly",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.Framework.UrlNavigation.CorrectNavigation",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.ReferenceApplications.WorkingExamples.CatalogueAndDashboardWork",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          },
+          {
+            "commitment": "::Axiom.ReferenceApplications.WorkingExamples.CounterAndTodoWork",
+            "kind": "requirement",
+            "verdict": "not-evaluated"
+          }
+        ]
+      },
+      "static": {
+        "verified": 46,
+        "violated": 0,
+        "unverified": 0,
+        "unsupported": 84,
+        "outcome": "INSUFFICIENT_EVIDENCE"
+      },
+      "tests": null
+    },
+    "levels": {
+      "over": "subjects",
+      "subjects": 59,
+      "distribution": {
+        "L0": 59,
+        "L1": 0,
+        "L2": 0,
+        "L3": 0
+      },
+      "rubrics": [
+        "continuum-claim-rubric/4"
+      ],
+      "overall": {
+        "level": "L0",
+        "name": "Assessed",
+        "rubric": "continuum-claim-rubric/4",
+        "rule": "the lowest level across every subject"
+      }
+    },
+    "subjects": [
+      {
+        "subject": "::Axiom.Framework.ApplicationDevelopment.ReproducibleSetup",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ApplicationDevelopment.TypedMistakesAreReported",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ApplicationDiagnostics.ObservableActions",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ApplicationDiagnostics.SafeReplay",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ApplicationDiagnostics.SeparableTools",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.AsyncData.FailuresAreDistinguished",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.AsyncData.LatestLoadWins",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.AsyncData.RequestsAreNeverRepeated",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.AsynchronousData.NoStaleData",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.CompactDelivery.AccessibleInteraction",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.CompactDelivery.CoreSizeBudget",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.CompactDelivery.NoRuntimeDependencies",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.CompactDelivery.UnusedModulesAreAbsent",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ComponentComposition.CleanLifecycle",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ComponentComposition.IndependentApplications",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ComponentComposition.IndependentComposition",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.DataBinding.HostileValuesDoNotExecute",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.DataBinding.StableIdentity",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.DataBinding.TwoWayAgreement",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Diagnostics.OneInspectorAtATime",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Diagnostics.RecordingIsOptIn",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Diagnostics.ReplayUsesACopy",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.FormHandling.PredictableSubmission",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.FormManagement.BrowserValidationIsGuidance",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.FormManagement.MessagesBelongToTheirValues",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.FormManagement.OneSubmissionAtATime",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.ChangesSettleTogether",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.ControlShowsActualState",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.EffectCyclesAreBounded",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.FailuresStayLocal",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.KeysCarryIdentity",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.OneApplicationPerHost",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.RenderingIsPure",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.ScriptUrlsAreBlocked",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.SetupRunsOnce",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveCore.TemplatesAreStaticMarkup",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveState.AutomaticDependencies",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.ReactiveState.ConsistentUpdates",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Routing.GuardsDecideFirst",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Routing.GuardsDoNotProtectData",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Routing.LatestNavigationWins",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Routing.NativeLinksAreKept",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.Routing.SpecificRouteWins",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.SharedState.AtomicTransitions",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.SharedState.CompatiblePersistence",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.SharedState.IsolatedStores",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.SharedState.NamedActionsOnly",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.StateManagement.ObserversCannotAlterATransition",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.StateManagement.OnlyActionsChangeState",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.StateManagement.PersistenceIsExplicit",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.StateManagement.StoreDataIsPlain",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.StateManagement.TransitionsAreAtomic",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.StateManagement.UnusableSavedDataIsIgnored",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.Framework.UrlNavigation.CorrectNavigation",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.ReferenceApplications.Examples.CartKeepsWholeQuantities",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.ReferenceApplications.Examples.ServiceAuthorizesWrites",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.ReferenceApplications.Examples.TasksHaveTitles",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.ReferenceApplications.WorkingExamples.CatalogueAndDashboardWork",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      },
+      {
+        "subject": "::Axiom.ReferenceApplications.WorkingExamples.CounterAndTodoWork",
+        "verdict": "UNVERIFIED",
+        "level": "L0"
+      }
+    ],
+    "digest": "sha256:c52cfafe76d504087b3fa7cca37cc24a50453a6ff5b24046d0c7230c20fc3b01"
+  }
+}

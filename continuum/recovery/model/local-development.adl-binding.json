@@ -4,13 +4,13 @@
     "universe": "binding",
     "base": {
       "package": "axiom",
-      "version": "2f2adfa514f11b16028da46208014f90770e83cd",
-      "canonicalModel": "sha256:c6839e7d7386606fd4af257bb649730004bc400a13527d579a1342fb9787d91d"
+      "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
+      "canonicalModel": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069"
     },
     "vocabularies": [
       {
         "name": "axiom.bindings.localdevelopment",
-        "version": "2f2adfa514f11b16028da46208014f90770e83cd"
+        "version": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6"
       }
     ],
     "environment": {

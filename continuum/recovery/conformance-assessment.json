@@ -4,28 +4,28 @@
   "note": "The conformance of the implementation to a RECOVERED CANDIDATE that nobody has accepted, as `continuum conformance check` found it. Written by that command, never by hand. It is not conformance to an accepted architecture, and not fidelity to any original intent. It gates nothing.",
   "subject": {
     "kind": "recovered-candidate",
-    "recovered": "2f2adfa514f11b16028da46208014f90770e83cd",
+    "recovered": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
     "context": "greenfield"
   },
-  "commit": "2f2adfa514f11b16028da46208014f90770e83cd",
+  "commit": "e69cc4d5a7239070206a8d9bfbd93f25b17db7d6",
   "implementation": {
-    "statement": "The implementation assessed is byte-identical to the recovered commit 2f2adfa outside continuum/.",
+    "statement": "The implementation assessed is byte-identical to the recovered commit e69cc4d outside continuum/.",
     "snapshot": {
       "kind": "working-tree"
     },
     "application": "."
   },
   "model": {
-    "attestation": "sha256:c6839e7d7386606fd4af257bb649730004bc400a13527d579a1342fb9787d91d",
+    "attestation": "sha256:03fb60ab7eaf13e97125b5197d9e6e0714ad139d15df7f69ebeae63844b90069",
     "changeState": "sha256:1f404a4059b3427f3bf2e11d99779d678a644c6c5f7f4d3365d85a93d4b75e30"
   },
   "inputs": {
-    "model/axiom.adl-manifest.json": "sha256:b65ffe7fd1a1fef8ac2636ae32e20db1da735c46b30dd568555c88d0f7dcfc82",
+    "model/axiom.adl-manifest.json": "sha256:8ffc10f3f48a2a5882022934723210e9a97b8417ad4ab20200b394802f6e33dd",
     "model/axiom.adl": "sha256:1b715594e20ac46222694327385fea82dbc642e4c09f345f6b99aa28c82f1a60",
-    "model/axiom.bindings.localdevelopment.vocabulary-claims.json": "sha256:404fd8cca26114e79b24a08055ad554767031f158eebf4aecd5287a385af3c44",
-    "model/local-development.adl-binding.json": "sha256:05bd0ac837f0efb1cce12a89d0d9956033e8608cdf224ab3cd37f8099cdf322a",
-    "evidence.json": "sha256:0e4b32bfddb34c2ae0833fffe81d3020cbbf14537fde84206e3ff66ed34c91d7",
-    "gaps/gaps.json": "sha256:cbdc879e181118302d934d905bef1c31e35e1cde5878780abef13bde83689a8c"
+    "model/axiom.bindings.localdevelopment.vocabulary-claims.json": "sha256:a905332da131ec3ff864166e9f218bb9ca040456c07b934fd4ba697b46c7f9a2",
+    "model/local-development.adl-binding.json": "sha256:f1785ff12fc72312a2c563cb2b7406515d773c7e0a875b1b7752b78ec2a6ec29",
+    "evidence.json": "sha256:4d5c127230646e700bfa363b7b34e70a0a09d5401fe965ed1a1bc0170e39263e",
+    "gaps/gaps.json": "sha256:d5d13d87dd80c9b7f8e6c63bc70832edc3d3108f9cdd8c01d0e7f8e1ba80cc66"
   },
   "assessedBy": "continuum-cli 0.62.0",
   "result": {
