@@ -20,14 +20,16 @@ AxiomJS is an original framework, not a wrapper around React, Angular, or Redux.
 
 ## Design principles
 
-1. **Simplicity is a feature.** Every public API, abstraction, dependency, and configuration option must justify its existence. Prefer one obvious way to accomplish common tasks.
-2. **Small core, complete experience.** Keep the reactive runtime exceptional in its simplicity. Provide application capabilities as first-party, independently adoptable modules.
-3. **Reactivity by default.** Automatically track dependencies and update only the affected parts of the UI, without hook ordering rules or manual dependency arrays.
-4. **Predictable state.** Shared state changes through explicit, named actions. The state transition model is observable, testable, and suitable for replay.
-5. **Explicit behavior, minimal ceremony.** Keep business logic, side effects, application state, and presentation distinguishable without forcing excessive boilerplate or rigid file structures.
-6. **Web standards first.** Build on TypeScript, JavaScript, HTML, CSS, and native browser capabilities. Avoid requiring a proprietary language or a framework-specific compiler.
-7. **Safe by default.** Escape untrusted content, preserve accessible native semantics, and make lifecycle cleanup and error handling reliable.
-8. **AI-friendly by design.** Favor locally understandable code, predictable conventions, strong typing, a discoverable API, and deterministic behavior. Agents should be able to make changes without reconstructing hidden framework knowledge.
+1. **Simple to use comes first.** The common case is short and obvious, with one good way to do each common task.
+2. **Every byte earns its place.** Keep the core small and make everything else optional.
+3. **Do only the work that changed.** Update the affected DOM without manual tuning, dependency arrays or a virtual DOM.
+4. **Keep the memory footprint small.** Allocate little, retain less, and release everything on teardown.
+5. **Few concepts, composed well.** Build on one reactive foundation and web standards.
+6. **Explicit where it matters, quiet everywhere else.** Name shared state changes and automate the plumbing.
+7. **Safe and accessible by default.** The shortest way to write something is also a safe way.
+8. **Clear to people and coding agents.** Favor local reasoning, strong types and deterministic behavior.
+
+[Design principles](docs/DESIGN-PRINCIPLES.md) explains how to apply these, which wins when they conflict, and the budgets that make them measurable.
 
 ## Developer experience
 
@@ -138,6 +140,7 @@ These are initial targets, not claims about an existing implementation.
 | Runtime dependencies | Zero third-party runtime dependencies for the core |
 | Build tooling | No mandatory Axiom-specific compilation step; ordinary TypeScript tooling remains supported |
 | Performance | Targeted DOM updates, with performance verified by representative workloads |
+| Memory | Small retained footprint, with no continuing growth across repeated mount and unmount |
 | API | Small, consistent, strongly typed and discoverable |
 | Modularity | Tree-shakable first-party modules without forcing unused features into an application |
 | Quality | Observable behavior, automated unit and browser integration tests, and clear documentation |
